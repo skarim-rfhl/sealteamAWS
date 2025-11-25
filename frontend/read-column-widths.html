@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read Column Widths</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .result {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      margin-top: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .label {
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .code-block {
+      background: #263238;
+      color: #aed581;
+      padding: 20px;
+      border-radius: 4px;
+      margin-top: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+    .button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📏 Read Staff Workspace Column Widths</h1>
+    <p>This will read your current column widths from localStorage and generate the code to update the defaults.</p>
+    
+    <button class="button" onclick="readColumnWidths()">Read My Column Widths</button>
+    
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function readColumnWidths() {
+      const output = document.getElementById('output');
+      
+      try {
+        // Read from localStorage
+        const savedRatios = localStorage.getItem('staffPage_columnRatios');
+        
+        if (!savedRatios) {
+          output.innerHTML = `
+            <div class="result">
+              <div class="label">⚠️ No saved column widths found!</div>
+              <p>You haven't resized any columns yet, or localStorage is empty.</p>
+              <p>Please go to your Staff Workspace, resize the columns to your preferred widths, then come back here.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        // Parse the saved ratios
+        const ratios = JSON.parse(savedRatios);
+        
+        // Column labels (for reference)
+        const columnLabels = {
+          0: "Timer",
+          1: "Function",
+          2: "Report Type",
+          3: "Territory",
+          4: "Branch",
+          5: "Region",
+          6: "Status",
+          7: "RIM #",
+          8: "Customer Name",
+          9: "Ticket #",
+          10: "Amount",
+          11: "Currency",
+          12: "First Time",
+          13: "Inbox Date/Time",
+          14: "Comments"
+        };
+        
+        // Generate the new DEFAULT_COLUMN_CONFIG object
+        let configCode = 'const DEFAULT_COLUMN_CONFIG = {\n';
+        
+        Object.keys(ratios).forEach((key, index) => {
+          const ratio = parseFloat(ratios[key]).toFixed(1);
+          const label = columnLabels[key] || `Column ${key}`;
+          const comment = `// ${label}`;
+          
+          configCode += `  ${key}: { label: "${label}", ratio: ${ratio}, minRatio: 3, maxRatio: ${key === '8' || key === '14' ? '25' : '15'} },${comment}\n`;
+        });
+        
+        configCode += '};';
+        
+        // Display results
+        output.innerHTML = `
+          <div class="label">✅ Current Column Widths (from localStorage):</div>
+          <div class="result">${JSON.stringify(ratios, null, 2)}</div>
+          
+          <div class="label">📋 Copy this code and send it to AI:</div>
+          <div class="code-block">${escapeHtml(configCode)}</div>
+          
+          <div class="label" style="margin-top: 20px;">📝 Visual Reference:</div>
+          <div class="result">
+${Object.keys(ratios).map(key => {
+  const ratio = parseFloat(ratios[key]).toFixed(1);
+  const label = columnLabels[key] || `Column ${key}`;
+  return `${key.padStart(2)}: ${label.padEnd(18)} → ${ratio}%`;
+}).join('\n')}
+          </div>
+        `;
+        
+      } catch (error) {
+        output.innerHTML = `
+          <div class="result">
+            <div class="label">❌ Error reading localStorage:</div>
+            <p>${error.message}</p>
+          </div>
+        `;
+      }
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
+

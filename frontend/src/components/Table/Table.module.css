@@ -1,0 +1,319 @@
+/**
+ * @file Table.module.css - Scoped styles for Table component
+ * @purpose Provide consistent table styling with sorting and interaction states
+ */
+
+.tableContainer {
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-bg-primary, #ffffff);
+}
+
+/* Header */
+.header {
+  background-color: var(--color-bg-secondary, #f9fafb);
+}
+
+.headerRow {
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.headerCell {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #111827);
+  border-right: 1px solid var(--color-border, #e5e7eb);
+  position: relative;
+}
+
+.headerCell:last-child {
+  border-right: none;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.headerLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sortable Headers */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.sortable:hover {
+  background-color: var(--color-bg-hover, #f3f4f6);
+}
+
+.sortable:active {
+  background-color: var(--color-bg-active, #e5e7eb);
+}
+
+.sortIndicator {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sortIcon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-text-secondary, #6b7280);
+  transition: color 0.2s ease;
+}
+
+.sortable:hover .sortIcon {
+  color: var(--color-text-primary, #111827);
+}
+
+.active .sortIcon {
+  color: var(--color-primary, #1e99c6);
+}
+
+.asc {
+  transform: rotate(0deg);
+}
+
+.desc {
+  transform: rotate(180deg);
+}
+
+/* Body */
+.body {
+  /* No specific styles needed */
+}
+
+.row {
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  transition: background-color 0.2s ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.cell {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-text-primary, #111827);
+  border-right: 1px solid var(--color-border, #e5e7eb);
+  vertical-align: top;
+}
+
+.cell:last-child {
+  border-right: none;
+}
+
+/* Striped Rows */
+.striped .row:nth-child(even) {
+  background-color: var(--color-bg-secondary, #f9fafb);
+}
+
+/* Hoverable Rows */
+.hoverable .row:hover {
+  background-color: var(--color-bg-hover, #f3f4f6);
+}
+
+/* Clickable Rows */
+.clickable .row {
+  cursor: pointer;
+}
+
+.clickable .row:hover {
+  background-color: var(--color-bg-hover, #f3f4f6);
+}
+
+.clickable .row:active {
+  background-color: var(--color-bg-active, #e5e7eb);
+}
+
+/* Empty State */
+.emptyRow {
+  border-bottom: none;
+}
+
+.emptyCell {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-text-secondary, #6b7280);
+  font-style: italic;
+  border-right: none;
+}
+
+/* Variants */
+.default {
+  /* Default styling - already applied above */
+}
+
+.bordered {
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.bordered .headerCell,
+.bordered .cell {
+  border-right: 1px solid var(--color-border, #e5e7eb);
+}
+
+.bordered .headerCell:last-child,
+.bordered .cell:last-child {
+  border-right: none;
+}
+
+/* Sizes */
+.sm .headerCell,
+.sm .cell {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.md .headerCell,
+.md .cell {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.lg .headerCell,
+.lg .cell {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .tableContainer {
+    border-color: var(--color-border-dark, #374151);
+  }
+  
+  .table {
+    background-color: var(--color-bg-primary-dark, #1f2937);
+  }
+  
+  .header {
+    background-color: var(--color-bg-secondary-dark, #111827);
+  }
+  
+  .headerRow {
+    border-bottom-color: var(--color-border-dark, #374151);
+  }
+  
+  .headerCell {
+    color: var(--color-text-primary-dark, #f9fafb);
+    border-right-color: var(--color-border-dark, #374151);
+  }
+  
+  .headerCell:last-child {
+    border-right: none;
+  }
+  
+  .sortable:hover {
+    background-color: var(--color-bg-hover-dark, #374151);
+  }
+  
+  .sortable:active {
+    background-color: var(--color-bg-active-dark, #4b5563);
+  }
+  
+  .sortIcon {
+    color: var(--color-text-secondary-dark, #9ca3af);
+  }
+  
+  .sortable:hover .sortIcon {
+    color: var(--color-text-primary-dark, #f9fafb);
+  }
+  
+  .active .sortIcon {
+    color: var(--color-primary, #1e99c6);
+  }
+  
+  .row {
+    border-bottom-color: var(--color-border-dark, #374151);
+  }
+  
+  .cell {
+    color: var(--color-text-primary-dark, #f9fafb);
+    border-right-color: var(--color-border-dark, #374151);
+  }
+  
+  .cell:last-child {
+    border-right: none;
+  }
+  
+  .striped .row:nth-child(even) {
+    background-color: var(--color-bg-secondary-dark, #111827);
+  }
+  
+  .hoverable .row:hover {
+    background-color: var(--color-bg-hover-dark, #374151);
+  }
+  
+  .clickable .row:hover {
+    background-color: var(--color-bg-hover-dark, #374151);
+  }
+  
+  .clickable .row:active {
+    background-color: var(--color-bg-active-dark, #4b5563);
+  }
+  
+  .emptyCell {
+    color: var(--color-text-secondary-dark, #9ca3af);
+  }
+  
+  .bordered {
+    border-color: var(--color-border-dark, #374151);
+  }
+  
+  .bordered .headerCell,
+  .bordered .cell {
+    border-right-color: var(--color-border-dark, #374151);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .tableContainer {
+    border-radius: 0.375rem;
+  }
+  
+  .sm .headerCell,
+  .sm .cell {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .md .headerCell,
+  .md .cell {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+  
+  .lg .headerCell,
+  .lg .cell {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .headerContent {
+    gap: 0.25rem;
+  }
+  
+  .sortIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}

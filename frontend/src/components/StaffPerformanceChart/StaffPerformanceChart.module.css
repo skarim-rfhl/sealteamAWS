@@ -1,0 +1,43 @@
+/**
+ * @file StaffPerformanceChart.module.css - Styles for StaffPerformanceChart component
+ * @purpose Scoped styles for staff performance chart
+ */
+
+.container {
+  width: 100%;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.description {
+  padding: 1rem 1.5rem 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  color: #6B7280;
+  line-height: 1.5;
+  border-bottom: 1px solid #E5E7EB;
+  margin-bottom: 0;
+}
+
+/* Chart wrapper ensures proper height */
+.chartWrapper {
+  width: 100%;
+  padding: 1rem;
+  min-height: 350px;
+  height: 350px;
+}
+
+/* Chart container */
+.container :global(.echarts-for-react) {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .description {
+    padding: 0.75rem 1rem 0.5rem 1rem;
+    font-size: 0.8125rem;
+  }
+}

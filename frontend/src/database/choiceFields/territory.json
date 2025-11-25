@@ -1,0 +1,18 @@
+{
+  "fieldName": "sk_territory",
+  "displayName": "Territory",
+  "description": "Geographic territories for RFHL operations",
+  "options": [
+    { "value": 126480000, "label": "Anguilla" },
+    { "value": 126480001, "label": "BVI" },
+    { "value": 126480002, "label": "Dominica" },
+    { "value": 126480003, "label": "Grenada" },
+    { "value": 126480004, "label": "St Kitts and Nevis" },
+    { "value": 126480005, "label": "St Lucia" },
+    { "value": 126480006, "label": "St Maarten" },
+    { "value": 126480007, "label": "St Vincent and the Grenadines" },
+    { "value": 126480008, "label": "Trinidad and Tobago" },
+    { "value": 126480009, "label": "NA" }
+  ]
+}
+

@@ -1,0 +1,291 @@
+---
+description: "Complete field/table addition lifecycle. Load when: user says 'add field', 'add column', 'add table', 'create field', or when AI detects field addition intent."
+globs: src/**, configs/**
+alwaysApply: false
+---
+
+# FIELD ADDITION RULES - MANDATORY PROCESS
+
+## 🚨 CRITICAL: Missing Even ONE Step Causes Data Loss!
+
+**Based on real production experience:** The supervisor fields fix required updates in **10 touchpoints**. Missing any single touchpoint causes silent data loss or display failures.
+
+---
+
+## 📚 MANDATORY: Read This Guide FIRST
+
+**Before adding ANY field or table:**
+
+1. **Read:** `docs/reference/FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md` (5 min scan)
+2. **Check:** `docs/reference/FIELD-ADDITION-QUICK-REF.md` (1 min)
+3. **Understand:** The 10-step process is NON-NEGOTIABLE
+
+**If user reports field not working:** Check TROUBLESHOOTING-QUICK.md first!
+
+---
+
+## 🎯 The 10-Step Process (MANDATORY)
+
+**AI MUST follow ALL 10 steps for EVERY field addition:**
+
+1. **Create in Dataverse** - Field must exist in Dataverse first
+2. **Schema Definition** - Add to `configs/schema/fields/[entity].js`
+3. **Schema Mappings** - Add to `configs/schema/dataverseSchema.js` + SAFE_SELECT_FIELDS
+4. **Data Loading** - Add to `src/services/CentralizedDataManager.js` query
+5. **Data Transformation** - Add to `src/services/DataTransformers.js`
+6. **CRUD Operations** - Add to `src/services/EntryDataManager.js`
+7. **Add Form** - Add to `src/pages/AddEntry.jsx` (state + JSX + submission)
+8. **Edit Form** - Add to `src/pages/EditEntry.jsx` (state + JSX + load + save)
+9. **Details Display** - Add to `src/pages/EntryDetails.jsx`
+10. **Audit Trail** - Add to `src/services/AuditTrailService.js`
+
+**Missing ANY step = Silent data loss!**
+
+---
+
+## 🔧 Field Type Patterns
+
+### Text Fields
+```javascript
+// Schema
+fieldName: {
+  logicalName: Qe("fieldname"),
+  type: "Text",
+  dataverseType: "StringAttributeMetadata"
+}
+
+// Form
+<Input name="fieldName" value={formData.fieldName} onChange={handleInputChange} />
+
+// Transformation
+fieldName: entry.sk_fieldname || ''
+```
+
+### Choice Fields
+```javascript
+// Schema
+fieldName: {
+  logicalName: Qe("fieldname"),
+  type: "Choice",
+  options: qi.fieldNameChoices,
+  dataverseType: "PicklistAttributeMetadata"
+}
+
+// Form
+<SearchableDropdown value={formData.fieldName} onChange={(value) => setFormData(prev => ({ ...prev, fieldName: value }))} />
+
+// Transformation
+fieldName: getOptionSetValue(entry, F.staffEntry.fieldName, 'Not Set')
+```
+
+### Lookup Fields
+```javascript
+// Schema
+fieldName: {
+  logicalName: Qe("fieldname"),
+  type: "Lookup",
+  targetEntity: "sk_staff_management",
+  dataverseType: "LookupAttributeMetadata"
+}
+
+// Query (CRITICAL!)
+'sk_fieldname', '_sk_fieldname_value', // Add both!
+sk_fieldname($select=sk_name), // Add to $expand
+
+// Form
+<SearchableDropdown value={formData.fieldName} onChange={(value) => setFormData(prev => ({ ...prev, fieldName: value }))} />
+
+// Transformation
+fieldName: entry.sk_fieldname?.sk_name || ''
+
+// CRUD (CRITICAL!)
+if (entryData.fieldName && entryData.fieldName.trim() !== '') {
+  const matchingRecord = lookupCache.get(entryData.fieldName);
+  if (matchingRecord) {
+    dataverseData['sk_fieldname@odata.bind'] = `/sk_target_table(${matchingRecord.id})`;
+  }
+}
+```
+
+### DateTime Fields
+```javascript
+// Schema
+fieldName: {
+  logicalName: Qe("fieldname"),
+  type: "DateTime",
+  format: "DateAndTime",
+  dataverseType: "DateTimeAttributeMetadata"
+}
+
+// Form State
+fieldName: "",
+fieldNameDate: "",
+fieldNameTime: "",
+
+// Form JSX
+<DateInput value={formData.fieldNameDate} onChange={(value) => handleInputChange({ target: { name: 'fieldNameDate', value } })} />
+<SmartTimeInput name="fieldNameTime" value={formData.fieldNameTime} onChange={handleInputChange} />
+
+// Transformation
+fieldName: entry.sk_fieldname || ''
+```
+
+---
+
+## 🚨 Common Mistakes (AVOID THESE!)
+
+### Mistake 1: Missing from Query
+```javascript
+// ❌ WRONG - Field not in query
+const coreFields = ['sk_name', 'sk_date']; // Missing new field
+
+// ✅ CORRECT - Field in query
+const coreFields = ['sk_name', 'sk_date', 'sk_fieldname', '_sk_fieldname_value'];
+```
+
+### Mistake 2: Missing Lookup Expansion
+```javascript
+// ❌ WRONG - Lookup not expanded
+$expand=sk_Staff_Name($select=sk_name)
+
+// ✅ CORRECT - Lookup expanded
+$expand=sk_Staff_Name($select=sk_name),sk_fieldname($select=sk_name)
+```
+
+### Mistake 3: Wrong CRUD Format
+```javascript
+// ❌ WRONG - Sending string to lookup field
+dataverseData['sk_fieldname'] = entryData.fieldName; // String!
+
+// ✅ CORRECT - Using @odata.bind for lookup
+dataverseData['sk_fieldname@odata.bind'] = `/sk_target_table(${recordId})`;
+```
+
+### Mistake 4: Missing from Submission
+```javascript
+// ❌ WRONG - Field not in submission
+const submissionData = { ...formData }; // Missing field
+
+// ✅ CORRECT - Field explicitly included
+const submissionData = { 
+  ...formData,
+  fieldName: formData.fieldName // Explicit inclusion
+};
+```
+
+---
+
+## 🔍 Validation Checklist (AI MUST CHECK)
+
+**After each field addition:**
+
+- [ ] Field exists in Dataverse
+- [ ] Field defined in schema config
+- [ ] Field mapped in dataverseSchema.js
+- [ ] Field in SAFE_SELECT_FIELDS
+- [ ] Field in query $select
+- [ ] Field in query $expand (if lookup)
+- [ ] Field transformed in DataTransformers.js
+- [ ] Field handled in CRUD operations
+- [ ] Field added to AddEntry form
+- [ ] Field added to EditEntry form
+- [ ] Field displayed in EntryDetails
+- [ ] Field tracked in audit trail
+- [ ] Build passes (`pnpm build`)
+- [ ] Test in Dataverse
+
+---
+
+## 🚀 Quick Validation Commands
+
+```bash
+# Check all touchpoints
+grep -r "fieldName" configs/schema/
+grep -r "fieldName" src/services/CentralizedDataManager.js
+grep -r "fieldName" src/services/DataTransformers.js
+grep -r "fieldName" src/services/EntryDataManager.js
+grep -r "fieldName" src/pages/AddEntry.jsx
+grep -r "fieldName" src/pages/EditEntry.jsx
+grep -r "fieldName" src/pages/EntryDetails.jsx
+grep -r "fieldName" src/services/AuditTrailService.js
+
+# Validate build
+pnpm build
+```
+
+---
+
+## 🎯 AI Automation Rules
+
+### What AI Can Auto-Detect:
+- Field type from context ("add text field" → Text)
+- Entity name from request ("add to staff entries" → sk_staff_entry)
+- Display location from description ("in supervisor section")
+
+### What AI Must Do Manually:
+- Create fields in Dataverse (requires admin access)
+- Test in actual Dataverse environment
+- Verify field names match exactly
+
+### AI Response Pattern:
+```
+User: "Add a new field called 'reviewer' to staff entries"
+
+AI: "I'll add the 'reviewer' field following the 10-step process:
+1. ✅ Field type detected: Lookup (to staff management)
+2. ✅ Entity: sk_staff_entry
+3. ✅ Display: In main form section
+4. 🔄 Following FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md
+5. 🔄 Implementing all 10 touchpoints
+6. 🔄 Running validation after completion
+7. 🔄 Testing in Dataverse
+8. ✅ Will report results"
+```
+
+---
+
+## 📚 Documentation References
+
+- **Complete Guide:** `docs/reference/FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md`
+- **Quick Reference:** `docs/reference/FIELD-ADDITION-QUICK-REF.md`
+- **Form Fields:** `docs/reference/FORM-FIELD-CHECKLIST.md`
+- **Dataverse:** `docs/reference/DATAVERSE-COMPLETE-GUIDE.md`
+- **Troubleshooting:** `docs/reference/TROUBLESHOOTING-QUICK.md`
+
+---
+
+## ✅ Success Indicators
+
+**Field addition succeeds when:**
+
+- ✅ Field displays in EntryDetails (not "Not set")
+- ✅ Field saves from AddEntry form
+- ✅ Field loads in EditEntry form (pre-populated)
+- ✅ Field updates from EditEntry form
+- ✅ Field tracked in audit trail
+- ✅ Build passes without errors
+- ✅ No console errors
+- ✅ Data persists in Dataverse
+
+---
+
+## 🚨 Emergency Troubleshooting
+
+**If field not displaying:**
+1. Check steps 3-5 (schema, query, transformers)
+2. Check cache version bumped
+3. Check $expand for lookup fields
+
+**If field not saving:**
+1. Check steps 6-8 (CRUD, forms)
+2. Check lookup fields use @odata.bind
+3. Check field in submission payload
+
+**If build errors:**
+1. Check step 2 (schema definition)
+2. Check import statements
+3. Check field helpers
+
+---
+
+**Remember:** The 10-step process is NON-NEGOTIABLE. Missing even ONE step causes data loss!

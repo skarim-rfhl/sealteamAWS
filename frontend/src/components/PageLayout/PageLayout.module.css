@@ -1,0 +1,202 @@
+/**
+ * @file PageLayout.module.css - Scoped styles for PageLayout component
+ * @purpose Provide consistent page layout styling with responsive design
+ */
+
+.pageLayout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-primary, #ffffff);
+}
+
+/* Header */
+.header {
+  background-color: var(--color-bg-primary, #ffffff);
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  padding: 1.5rem 2rem;
+  flex-shrink: 0;
+}
+
+.headerContent {
+  max-width: 100%;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #111827);
+  line-height: 2.5rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary, #6b7280);
+  line-height: 1.75rem;
+  margin: 0;
+}
+
+/* Main Content Area */
+.main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 16rem;
+  background-color: var(--color-bg-secondary, #f9fafb);
+  border-right: 1px solid var(--color-border, #e5e7eb);
+  padding: 1.5rem;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.contentWithSidebar {
+  /* Additional styles when sidebar is present */
+}
+
+/* Variants */
+.default {
+  /* Default styling - already applied above */
+}
+
+.centered {
+  justify-content: center;
+  align-items: center;
+}
+
+.centered .main {
+  max-width: 28rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.centered .content {
+  padding: 3rem 2rem;
+}
+
+.fullWidth .content {
+  padding: 0;
+}
+
+.fullWidth .header {
+  padding: 1rem 2rem;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .pageLayout {
+    background-color: var(--color-bg-primary-dark, #111827);
+  }
+  
+  .header {
+    background-color: var(--color-bg-primary-dark, #111827);
+    border-bottom-color: var(--color-border-dark, #374151);
+  }
+  
+  .title {
+    color: var(--color-text-primary-dark, #f9fafb);
+  }
+  
+  .subtitle {
+    color: var(--color-text-secondary-dark, #9ca3af);
+  }
+  
+  .sidebar {
+    background-color: var(--color-bg-secondary-dark, #1f2937);
+    border-right-color: var(--color-border-dark, #374151);
+  }
+  
+  .content {
+    background-color: var(--color-bg-primary-dark, #111827);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .withSidebar .sidebar {
+    width: 14rem;
+  }
+  
+  .content {
+    padding: 1.5rem;
+  }
+  
+  .header {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .withSidebar {
+    flex-direction: column;
+  }
+  
+  .withSidebar .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+    padding: 1rem;
+  }
+  
+  .withSidebar .content {
+    padding: 1rem;
+  }
+  
+  .content {
+    padding: 1rem;
+  }
+  
+  .header {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  
+  .centered .content {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  
+  .content {
+    padding: 0.75rem;
+  }
+  
+  .header {
+    padding: 0.75rem;
+  }
+  
+  .centered .content {
+    padding: 1.5rem 0.75rem;
+  }
+}

@@ -1,0 +1,271 @@
+---
+description: React best practices for focus management, event handlers, and state management
+globs: **/*.jsx,**/*.js
+alwaysApply: true
+---
+
+# REACT BEST PRACTICES - Focus & Event Management
+
+## 🎯 CORE PRINCIPLE: SIMPLICITY OVER COMPLEXITY
+
+**Before adding ANY React logic, ask: "Is this the simplest solution that works?"**
+
+**Rule of Thumb:** If you're adding more than 3 lines to solve a problem, there's probably a simpler way.
+
+---
+
+## 🔍 FOCUS MANAGEMENT RULES
+
+### Rule 1: CONSISTENT FOCUS BEHAVIOR
+**All interactive elements should behave the same way.**
+
+```javascript
+// ✅ CORRECT - Single click focuses input
+<input
+  onClick={(e) => e.target.focus()}
+  onFocus={handleFocus}
+/>
+
+// ❌ WRONG - Double click required for focus
+<input
+  onDoubleClick={(e) => e.target.focus()}
+  onFocus={(e) => {
+    if (!isDoubleClick) e.target.blur(); // Complex logic!
+  }}
+/>
+```
+
+### Rule 2: AVOID CONDITIONAL FOCUS LOGIC
+**Don't blur inputs based on complex conditions - it creates chicken-and-egg problems.**
+
+```javascript
+// ❌ WRONG - Creates focus conflicts
+onFocus={(e) => {
+  if (focusedCell.rowIndex !== index || focusedCell.colIndex !== 8) {
+    e.target.blur(); // This prevents single-click focus!
+  }
+}}
+
+// ✅ CORRECT - Let focus work naturally
+onFocus={handleFocus} // Simple, predictable behavior
+```
+
+### Rule 3: USE REFS FOR PROGRAMMATIC FOCUS
+**When you need to control focus programmatically, use refs consistently.**
+
+```javascript
+// ✅ CORRECT - Centralized ref management
+const textInputRefs = useRef({});
+
+// Store ref
+<input ref={(el) => textInputRefs.current[`${row}-${col}`] = el} />
+
+// Focus programmatically
+const focusInput = (row, col) => {
+  const inputRef = textInputRefs.current[`${row}-${col}`];
+  if (inputRef) inputRef.focus();
+};
+```
+
+---
+
+## 🎯 EVENT HANDLER RULES
+
+### Rule 4: PREVENT DEFAULT BEHAVIOR CONSISTENTLY
+**Use preventDefault() and stopPropagation() strategically, not everywhere.**
+
+```javascript
+// ✅ CORRECT - Prevent only what you need to prevent
+<input
+  onMouseDown={(e) => e.preventDefault()} // Prevents single-click focus
+  onClick={handleClick} // Normal click behavior
+/>
+
+// ❌ WRONG - Over-preventing events
+<input
+  onMouseDown={(e) => e.preventDefault()}
+  onClick={(e) => e.stopPropagation()} // Blocks parent handlers!
+  onFocus={(e) => e.preventDefault()} // Blocks focus!
+/>
+```
+
+### Rule 5: KEEP EVENT HANDLERS SIMPLE
+**One responsibility per handler.**
+
+```javascript
+// ✅ CORRECT - Single responsibility
+const handleClick = (e) => {
+  e.stopPropagation();
+  selectCell(row, col);
+};
+
+const handleFocus = (e) => {
+  setForceCloseDropdowns(true);
+};
+
+// ❌ WRONG - Multiple responsibilities
+const handleClick = (e) => {
+  e.stopPropagation();
+  selectCell(row, col);
+  setForceCloseDropdowns(true);
+  blurAllTextInputs();
+  updateHistory();
+  // Too much!
+};
+```
+
+---
+
+## 🔄 STATE MANAGEMENT RULES
+
+### Rule 6: REPLACE COMPLEX LOGIC WITH SIMPLE FLAGS
+**Use boolean flags instead of complex conditional expressions.**
+
+```javascript
+// ❌ WRONG - Complex conditional logic
+forceClose={openDropdown && (openDropdown.rowIndex !== index || openDropdown.colIndex !== 1)}
+
+// ✅ CORRECT - Simple boolean flag
+const [forceCloseDropdowns, setForceCloseDropdowns] = useState(false);
+forceClose={forceCloseDropdowns}
+```
+
+### Rule 7: CENTRALIZE CROSS-COMPONENT LOGIC
+**When components need to interact, use simple cross-connections.**
+
+```javascript
+// ✅ CORRECT - Simple cross-connection
+// When text input focuses → close dropdowns
+onFocus={() => setForceCloseDropdowns(true)}
+
+// When dropdown opens → blur text inputs  
+onOpen={() => blurAllTextInputs()}
+```
+
+---
+
+## 🧹 CLEANUP RULES
+
+### Rule 8: RESET FLAGS WHEN DONE
+**Always reset boolean flags to prevent stale state.**
+
+```javascript
+const handleDropdownClose = () => {
+  setOpenDropdown(null);
+  setForceCloseDropdowns(false); // Reset flag
+};
+```
+
+### Rule 9: USE HELPER FUNCTIONS FOR REPETITIVE LOGIC
+**Extract common patterns into reusable functions.**
+
+```javascript
+// ✅ CORRECT - Reusable helper
+const blurAllTextInputs = () => {
+  Object.values(textInputRefs.current).forEach(inputRef => {
+    if (inputRef && document.activeElement === inputRef) {
+      inputRef.blur();
+    }
+  });
+};
+
+// Use everywhere
+onOpen={blurAllTextInputs}
+onClose={blurAllTextInputs}
+```
+
+---
+
+## 🚨 ANTI-PATTERNS TO AVOID
+
+### ❌ DON'T: Conditional Focus Logic
+```javascript
+// This creates focus conflicts
+onFocus={(e) => {
+  if (someComplexCondition) {
+    e.target.blur();
+  }
+}}
+```
+
+### ❌ DON'T: Over-Engineering Simple Problems
+```javascript
+// Don't add complex state for simple interactions
+const [focusState, setFocusState] = useState({
+  isFocused: false,
+  focusReason: null,
+  focusTimestamp: null
+});
+```
+
+### ❌ DON'T: Event Handler Soup
+```javascript
+// Don't chain too many responsibilities
+onClick={(e) => {
+  e.stopPropagation();
+  handleClick();
+  handleFocus();
+  handleBlur();
+  handleState();
+  handleHistory();
+}}
+```
+
+---
+
+## ✅ SUCCESS PATTERNS
+
+### ✅ DO: Simple Focus Management
+```javascript
+// Text input gets focus on single click
+<input onClick={(e) => e.target.focus()} />
+
+// Dropdown opens on single click  
+<Dropdown onClick={openDropdown} />
+```
+
+### ✅ DO: Clean Cross-Component Communication
+```javascript
+// Simple boolean flags for interaction
+const [forceClose, setForceClose] = useState(false);
+
+// Text input triggers dropdown close
+onFocus={() => setForceClose(true)}
+
+// Dropdown responds to flag
+forceClose={forceClose}
+```
+
+### ✅ DO: Consistent Event Handling
+```javascript
+// All cells use same event pattern
+<td
+  onClick={selectCell}
+  onDoubleClick={editCell}
+  onMouseDown={handleMouseDown}
+>
+```
+
+---
+
+## 🎯 QUICK DECISION TREE
+
+**When adding focus/event logic:**
+
+1. **Is it a single click?** → Use `onClick` + `focus()`
+2. **Is it a double click?** → Use `onDoubleClick` + `focus()`
+3. **Do components need to interact?** → Use simple boolean flags
+4. **Is the logic getting complex?** → Extract to helper function
+5. **Are you adding more than 3 lines?** → Look for simpler solution
+
+---
+
+## 📚 REFERENCE LINKS
+
+- **Focus Management:** [MDN Focus Management](https://developer.mozilla.org/en-US/docs/Web/API/Focus_management)
+- **React Events:** [React Event Handling](https://react.dev/learn/responding-to-events)
+- **Accessibility:** [WCAG Focus Guidelines](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html)
+
+---
+
+**Remember:** The best React code is the code that's easy to understand 6 months later. Keep it simple! 🎯

@@ -1,0 +1,33 @@
+{
+  "fieldName": "sk_reportfacilitytype",
+  "displayName": "Report / Facility Type",
+  "description": "Types of reports and facility operations (Function field)",
+  "options": [
+    { "value": 126480000, "label": "Audit Confirmations RRP" },
+    { "value": 126480001, "label": "Credit Checks" },
+    { "value": 126480002, "label": "CSU Reports" },
+    { "value": 126480003, "label": "DSX Reports" },
+    { "value": 126480004, "label": "Filing/E-Filing" },
+    { "value": 126480005, "label": "Letter Requests RRP" },
+    { "value": 126480006, "label": "Loan Funding" },
+    { "value": 126480007, "label": "Queries" },
+    { "value": 126480008, "label": "Staff Meeting" },
+    { "value": 126480009, "label": "System Downtime" },
+    { "value": 126480010, "label": "Team Building Exercise" },
+    { "value": 126480011, "label": "Uploading RRP Letters to Repository" },
+    { "value": 126480012, "label": "Printing Letters / Envelopes" },
+    { "value": 126480013, "label": "Follow up" },
+    { "value": 126480014, "label": "Cross Training" },
+    { "value": 126480015, "label": "ROLA" },
+    { "value": 126480016, "label": "Batches" },
+    { "value": 126480017, "label": "Emails" },
+    { "value": 126480018, "label": "Amendments" },
+    { "value": 126480019, "label": "Project Team Request" },
+    { "value": 126480020, "label": "Log on to system applications" },
+    { "value": 126480021, "label": "Emails" },
+    { "value": 126480022, "label": "PHX" },
+    { "value": 126480023, "label": "Stats" },
+    { "value": 126480024, "label": "PMR" },
+    { "value": 126480025, "label": "tests" }
+  ]
+}

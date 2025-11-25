@@ -1,0 +1,43 @@
+/**
+ * PageWrapper Component Styles
+ * Provides consistent page layout structure
+ */
+
+/* ===== PAGE CONTAINER ===== */
+.pageContainer {
+  min-height: 100vh;
+  background-color: #f9fafb; /* Light gray background for better contrast */
+}
+
+/* ===== CONTENT WRAPPER ===== */
+.contentWrapper {
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contentPadding {
+  padding-left: 1.5rem; /* px-6 */
+  padding-right: 1.5rem;
+  padding-top: 1.5rem; /* py-6 */
+  padding-bottom: 1.5rem;
+}
+
+/* Responsive padding */
+@media (min-width: 1024px) {
+  .contentPadding {
+    padding-left: 2rem; /* lg:px-8 */
+    padding-right: 2rem;
+  }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  .pageContainer {
+    background-color: #111827; /* dark:bg-gray-900 */
+  }
+}
+
+
+
+

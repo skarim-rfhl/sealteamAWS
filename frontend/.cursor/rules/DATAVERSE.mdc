@@ -1,0 +1,169 @@
+---
+description: "Dataverse integration rules including choice field transformation, CRUD patterns, audit trail, and common issues. Load when working with: Dataverse services, data loading, staff management, entries, choice fields, CentralizedDataManager, EntryDataManager, data services, or data-related bugs."
+globs: src/services/**, src/pages/**, configs/**
+alwaysApply: false
+---
+
+# DATAVERSE INTEGRATION RULES
+
+## 🚨 MANDATORY: Read These Docs BEFORE Any Dataverse Work
+
+**Before touching ANY Dataverse-related code:**
+
+1. **Read:** `docs/reference/DATAVERSE-COMPLETE-GUIDE.md` (5 min scan)
+2. **Check:** `docs/reference/TROUBLESHOOTING-QUICK.md` (1 min)
+3. **Understand:** How choice fields work (most common issue!)
+
+**If adding/modifying form fields:**
+→ **MUST READ:** `docs/reference/FORM-FIELD-CHECKLIST.md` (8 touchpoints!)
+
+**If adding NEW fields/tables:**
+→ **MUST READ:** `docs/reference/FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md` (10 steps!)
+
+**If user reports bug:** Check TROUBLESHOOTING-QUICK.md first!
+
+---
+
+## ⚠️ THE #1 KILLER ISSUE: Choice Fields
+
+### The Problem
+Dataverse stores choice fields as NUMBERS (126480000), not text ("Loan Officer").
+
+### The Rule
+**ALWAYS transform choice fields at the data loading boundary!**
+
+```javascript
+// ❌ NEVER return raw Dataverse data
+async loadStaffManagementData() {
+  const data = await webApi.retrieveMultipleRecords(...);
+  return data; // Users will see 126480000!
+}
+
+// ✅ ALWAYS transform before returning
+async loadStaffManagementData() {
+  const data = await webApi.retrieveMultipleRecords(...);
+  return data.map(staff => ({
+    ...staff,
+    position: getPositionLabel(staff.sk_position, ...),
+    department: getDepartmentLabel(staff.sk_department, ...)
+  }));
+}
+```
+
+### Where Transformation Happens
+- **Staff Management:** `CentralizedDataManager.loadStaffManagementData()` (lines 299-311)
+- **Staff Entries:** Already handled by `DynamicChoiceFieldService`
+- **Helper Functions:** `DataTransformers.js` → `getPositionLabel()`, `getDepartmentLabel()`
+
+---
+
+## 🎯 Quick Rules
+
+### Creating/Updating Records
+```javascript
+// ✅ DO: Use data managers (includes audit logging)
+import { createStaffEntry, updateStaffEntry } from './EntryDataManager.js';
+
+// ❌ DON'T: Use Xrm.WebApi directly (skips audit trail)
+await Xrm.WebApi.updateRecord(...); // NO!
+```
+
+### Finding Records by ID
+```javascript
+// ✅ DO: Check all ID field variations
+const found = data.find(item => 
+  item.id === searchId || 
+  item.sk_primary_id === searchId ||
+  String(item.id) === String(searchId)
+);
+
+// ❌ DON'T: Only check one field
+const found = data.find(item => item.id === searchId); // May fail!
+```
+
+### Forms & Choice Fields
+```javascript
+// Loading for edit: Use NUMERIC value
+formData.sk_position = staff.sk_position_value || staff.sk_position;
+
+// Displaying: Use TEXT label
+<div>{staff.position}</div>
+
+// Saving: Send NUMERIC value to Dataverse
+dataverseData.sk_position = formData.sk_position; // Number!
+```
+
+### Date Filtering
+```javascript
+// ✅ DO: Use user's input date
+defaultDateField: 'date' // User selected
+
+// ❌ DON'T: Use system timestamp
+defaultDateField: 'createdOn' // System generated
+```
+
+---
+
+## 🔍 Debugging
+
+### User Reports: "Staff table shows numbers"
+1. Open `CentralizedDataManager.js`
+2. Check `loadStaffManagementData()` lines 299-311
+3. Verify transformation is present
+4. See: TROUBLESHOOTING-QUICK.md
+
+### User Reports: "Edit staff not found"
+1. Open `EditStaff.jsx`
+2. Check ID lookup logic lines 90-95
+3. Ensure checking all ID variations
+4. Check console for logs
+
+### User Reports: "Audit trail not working"
+1. Open browser console (F12)
+2. Look for audit logs: `🔍 AUDIT TRAIL SERVICE:`
+3. Check if changes were detected
+4. See: TROUBLESHOOTING-QUICK.md
+
+---
+
+## 📚 Documentation Structure
+
+```
+docs/reference/
+├─ DATAVERSE-COMPLETE-GUIDE.md    ← Full technical reference
+└─ TROUBLESHOOTING-QUICK.md       ← Fast issue lookup
+```
+
+**When to use each:**
+- **Bug report?** → TROUBLESHOOTING-QUICK.md
+- **Building feature?** → DATAVERSE-COMPLETE-GUIDE.md
+- **Not sure?** → Check both!
+
+---
+
+## ✅ Before Committing Dataverse Changes
+
+- [ ] Transformed choice fields?
+- [ ] Checked all ID field variations?
+- [ ] Used data managers (not direct Xrm.WebApi)?
+- [ ] Tested in Dataverse (not just demo data)?
+- [ ] Checked browser console for errors?
+- [ ] Build passes? (`pnpm build`)
+- [ ] Reviewed relevant docs section?
+
+---
+
+## 🚀 Quick Reference
+
+| Task | File to Check |
+|------|---------------|
+| Load staff management | `CentralizedDataManager.js` lines 251-311 |
+| Transform choice fields | `DataTransformers.js` lines 317-391 |
+| Create/update entries | `EntryDataManager.js` |
+| Audit logging | `AuditTrailService.js` |
+| Field mappings | `configs/schema/fields/` |
+| Date filtering | `configs/business/dateFiltering.js` |
+
+---
+
+**Remember:** Dataverse integration is DOCUMENTED. Read the docs before making changes!

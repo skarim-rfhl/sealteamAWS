@@ -1,0 +1,71 @@
+---
+description: "Essential Dataverse type safety and audit patterns. Load when: working with Dataverse fields, audit trails, or type safety issues."
+globs: src/services/**, src/pages/**
+alwaysApply: false
+---
+
+# DATAVERSE BASICS
+
+## Dataverse Type Safety
+
+**Dataverse fields can be numbers, nulls, objects** - Never assume string.
+
+```javascript
+// DANGEROUS
+field.toLowerCase()  // Crashes if field is number
+
+// SAFE
+String(field || '').toLowerCase()
+typeof field === 'string' ? field.toLowerCase() : field
+```
+
+**Always use safe type handling for Dataverse fields.**
+
+---
+
+## Human-Readable Audits
+
+**Use text labels, not numeric IDs in audit trails.**
+
+```javascript
+// BAD - Numeric ID
+auditData = { branch: 126480001 }
+
+// GOOD - Text label
+auditData = { branch: "Arima" }
+```
+
+**Use `transformFieldChangesToLabels()`** before audit logging.
+
+---
+
+## Error Handling Pattern
+
+**Always log and rethrow errors:**
+
+```javascript
+try {
+  return await operation();
+} catch (error) {
+  console.error('[Component] Context:', error);
+  throw error;  // Always rethrow
+}
+```
+
+---
+
+## Common Dataverse Issues
+
+1. **Type Assumptions** - Fields can be numbers, strings, nulls, or objects
+2. **Lookup Fields** - Always handle expanded data format
+3. **Choice Fields** - Use getOptionSetValue() helper
+4. **Audit Trail** - Use human-readable labels, not IDs
+5. **Query Expansion** - Include $expand for lookup fields
+
+---
+
+## For Complete Dataverse Patterns
+
+**See:** `.cursor/rules/DATAVERSE.mdc` for integration rules  
+**See:** `.cursor/rules/FIELD-ADDITION.mdc` for adding new fields  
+**See:** `docs/reference/DATAVERSE-COMPLETE-GUIDE.md` for comprehensive guide

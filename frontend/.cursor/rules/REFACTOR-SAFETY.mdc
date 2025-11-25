@@ -1,0 +1,92 @@
+---
+description: Refactoring safety rules - PREVENT broken builds
+globs: **/*
+alwaysApply: true
+priority: 1
+---
+
+# 🚨 REFACTORING SAFETY RULES
+
+## ❌ NEVER DO LARGE REFACTORS MANUALLY
+
+Moving files/folders manually ALWAYS breaks imports. We've proven this.
+
+## ✅ SAFE REFACTORING PROCESS
+
+### 1. **Component Moves (ANY file relocation)**
+```bash
+# NEVER move files manually in file explorer
+# ALWAYS use git mv OR update imports immediately
+
+# Option A: Small moves (1-5 files)
+git mv src/components/Button.jsx src/components/ui/Button.jsx
+# Then IMMEDIATELY update all imports
+
+# Option B: Large refactors (6+ files)
+# DON'T DO IT - Too risky without automated tools
+```
+
+### 2. **MANDATORY: Build after EVERY change**
+```bash
+pnpm build  # MUST pass before proceeding
+```
+
+### 3. **If build breaks:**
+```bash
+git reset --hard HEAD  # Roll back immediately
+git clean -fd          # Clean untracked files
+pnpm build            # Verify it works
+```
+
+## 🔒 PROTECTION RULES
+
+### Rule 1: NO LAYERED ARCHITECTURE REFACTORS
+**FORBIDDEN:**
+- Moving to `ui/`, `forms/`, `layout/`, `features/` folders
+- "Organizing" by category
+- Creating new folder structures
+
+**WHY:** Breaks 47+ imports, takes hours to fix
+
+**ALLOWED:** Single component folder structure (ComponentName/)
+
+### Rule 2: IMMEDIATE BUILD CHECK
+After moving ANY file:
+```bash
+pnpm build  # If this fails, ROLLBACK
+```
+
+### Rule 3: ONE FILE AT A TIME
+- Move one component
+- Update ALL its imports
+- Build and test
+- Commit
+- Repeat
+
+### Rule 4: NO "IMPROVEMENTS" WITHOUT EXPLICIT REQUEST
+Don't refactor folder structure "for best practices" unless user specifically asks.
+
+## 🎯 WHAT TO DO INSTEAD
+
+### User wants consistent structure?
+1. **Ask first:** "This will move 50+ files and may break builds. Want me to proceed carefully with build checks after each step?"
+2. **Do incrementally:** One category at a time
+3. **Build between steps:** ALWAYS
+4. **Commit often:** So we can rollback
+
+### Stuck with broken imports?
+```bash
+# Don't fix one by one - ROLLBACK
+git reset --hard HEAD
+git clean -fd
+pnpm build  # Verify
+```
+
+## 📝 REMEMBER
+
+- Large refactors = High risk
+- Manual moves = Broken imports
+- Test build = Mandatory
+- Rollback = Best friend
+
+**If in doubt, DON'T REFACTOR**

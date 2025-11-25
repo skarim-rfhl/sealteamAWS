@@ -1,0 +1,46 @@
+{
+  "name": "ldc-portal",
+  "private": true,
+  "version": "1.0.1150",
+  "description": "LDC Portal - Loan Documentation Center Rejections Tracking",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/bump-version.js && vite build",
+    "build:prod": "node scripts/build-production.cjs",
+    "build:packages": "pnpm --filter './packages/@rfhl/*' build",
+    "build:all": "pnpm run build:packages && pnpm run build",
+    "preview": "vite preview",
+    "cms": "cd cms && npm install && npm run dev",
+    "cms:server": "cd cms && node server/index.js",
+    "lint": "biome check src/",
+    "lint:fix": "biome check --apply src/",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "amazon-cognito-identity-js": "^6.3.16",
+    "echarts": "^5.6.0",
+    "echarts-for-react": "^3.0.2",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.1",
+    "oidc-client-ts": "^3.4.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-grid-layout": "^1.5.2",
+    "react-oidc-context": "^3.3.0",
+    "react-resizable": "^3.0.5",
+    "react-router-dom": "^7.8.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.4.1",
+    "@tailwindcss/postcss": "^4.1.14",
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^4.0.0",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.0.0",
+    "vitest": "^1.0.4"
+  }
+}

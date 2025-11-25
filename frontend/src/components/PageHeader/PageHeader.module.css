@@ -1,0 +1,242 @@
+/**
+ * PageHeader.module.css - Scoped styles for PageHeader component
+ * Uses CSS Modules for component-scoped styling (no global conflicts)
+ * 
+ * @style InteractiveCharts Pattern
+ * Matches the original InteractiveCharts header style:
+ * - Clean white background with shadow-lg
+ * - Max-width container (max-w-7xl)
+ * - Horizontal padding (px-6 lg:px-8)
+ * - Icon in colored rounded box (w-12 h-12)
+ * - Icon and text side by side
+ * - No accent bar
+ */
+
+.header {
+  background-color: white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .header {
+    background-color: #1f2937;
+  }
+}
+
+/* Container - max-width pattern */
+.container {
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem; /* px-6 */
+  padding-right: 1.5rem;
+}
+
+/* Full-width container - removes max-width constraint */
+.container.fullWidth {
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem; /* lg:px-8 */
+    padding-right: 2rem;
+  }
+}
+
+/* Content wrapper - flex layout */
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem; /* py-6 */
+  padding-bottom: 1.5rem;
+}
+
+/* Left section (icon + text) */
+.leftSection {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem; /* space-x-4 */
+  flex: 1;
+}
+
+/* Icon wrapper (icon + accent bar) */
+.iconWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Icon container - colored box */
+.iconContainer {
+  width: 3rem; /* w-12 */
+  height: 3rem; /* h-12 */
+  border-radius: 0.5rem; /* rounded-lg */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.iconContainer svg {
+  width: 1.75rem; /* w-7 */
+  height: 1.75rem; /* h-7 */
+}
+
+/* Accent bar below icon */
+.accentBar {
+  width: 0.25rem;
+  height: 2.5rem;
+  border-radius: 0.125rem;
+  margin-top: 0.5rem;
+}
+
+/* ===== VARIANT COLORS (using CSS variables) ===== */
+.variant-primary {
+  background-color: var(--color-primary);
+}
+
+.variant-secondary {
+  background-color: var(--color-secondary);
+}
+
+.variant-tertiary {
+  background-color: var(--color-tertiary);
+}
+
+.variant-accent {
+  background-color: var(--color-accent);
+}
+
+.variant-tier-1 {
+  background-color: var(--color-tier-1);
+}
+
+.variant-tier-2 {
+  background-color: var(--color-tier-2);
+}
+
+.variant-tier-3 {
+  background-color: var(--color-tier-3);
+}
+
+.variant-tier-4 {
+  background-color: var(--color-tier-4);
+}
+
+/* Text content */
+.textContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0; /* Allow text to wrap */
+}
+
+/* Title */
+.title {
+  font-size: 1.5rem; /* text-2xl */
+  line-height: 2rem;
+  font-weight: 700; /* font-bold */
+  color: #111827;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .title {
+    color: #f9fafb;
+  }
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 0.875rem; /* text-sm */
+  line-height: 1.25rem;
+  color: #6b7280; /* text-gray-600 */
+  margin-top: 0.25rem; /* mt-1 */
+  margin-bottom: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .subtitle {
+    color: #9ca3af;
+  }
+}
+
+/* Badge (custom status/indicator) */
+.badge {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem; /* mt-2 */
+  font-size: 0.75rem; /* text-xs */
+  color: #6b7280; /* text-gray-500 */
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge {
+    color: #9ca3af;
+  }
+}
+
+/* Actions (right side) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* space-x-4 */
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .leftSection {
+    width: 100%;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .leftSection {
+    gap: 0.75rem;
+  }
+
+  .title {
+    font-size: 1.25rem; /* text-xl */
+  }
+
+  .subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .iconContainer {
+    width: 2.5rem; /* w-10 */
+    height: 2.5rem; /* h-10 */
+  }
+
+  .iconContainer svg {
+    width: 1.5rem; /* w-6 */
+    height: 1.5rem; /* h-6 */
+  }
+}
+

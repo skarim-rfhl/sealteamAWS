@@ -1,0 +1,86 @@
+/**
+ * @file Spacer.module.css - Scoped styles for Spacer component
+ * @purpose Provide consistent spacing utilities with size and direction options
+ */
+
+.spacer {
+  flex-shrink: 0;
+}
+
+/* Sizes */
+.xs {
+  height: 0.25rem;
+  width: 0.25rem;
+}
+
+.sm {
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.md {
+  height: 1rem;
+  width: 1rem;
+}
+
+.lg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.xl {
+  height: 2rem;
+  width: 2rem;
+}
+
+.xxl {
+  height: 3rem;
+  width: 3rem;
+}
+
+/* Directions */
+.vertical {
+  width: 0;
+  height: auto;
+}
+
+.horizontal {
+  height: 0;
+  width: auto;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  /* No specific dark mode styles needed for spacer */
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .xs { height: 0.125rem; width: 0.125rem; }
+  .sm { height: 0.375rem; width: 0.375rem; }
+  .md { height: 0.75rem; width: 0.75rem; }
+  .lg { height: 1rem; width: 1rem; }
+  .xl { height: 1.25rem; width: 1.25rem; }
+  .xxl { height: 1.5rem; width: 1.5rem; }
+  
+  .vertical.xs { height: 0.125rem; width: 0; }
+  .vertical.sm { height: 0.375rem; width: 0; }
+  .vertical.md { height: 0.75rem; width: 0; }
+  .vertical.lg { height: 1rem; width: 0; }
+  .vertical.xl { height: 1.25rem; width: 0; }
+  .vertical.xxl { height: 1.5rem; width: 0; }
+  
+  .horizontal.xs { height: 0; width: 0.125rem; }
+  .horizontal.sm { height: 0; width: 0.375rem; }
+  .horizontal.md { height: 0; width: 0.75rem; }
+  .horizontal.lg { height: 0; width: 1rem; }
+  .horizontal.xl { height: 0; width: 1.25rem; }
+  .horizontal.xxl { height: 0; width: 1.5rem; }
+}
+
+/* Print Styles */
+@media print {
+  .spacer {
+    display: none;
+  }
+}

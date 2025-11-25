@@ -1,0 +1,156 @@
+/**
+ * @file Grid.module.css - Scoped styles for Grid component
+ * @purpose Provide responsive grid layouts with flexible column configurations
+ */
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap, 1rem);
+  row-gap: var(--grid-row-gap, var(--grid-gap, 1rem));
+  column-gap: var(--grid-column-gap, var(--grid-gap, 1rem));
+  width: 100%;
+}
+
+/* Column Configurations */
+.columns1 { grid-template-columns: 1fr; }
+.columns2 { grid-template-columns: repeat(2, 1fr); }
+.columns3 { grid-template-columns: repeat(3, 1fr); }
+.columns4 { grid-template-columns: repeat(4, 1fr); }
+.columns5 { grid-template-columns: repeat(5, 1fr); }
+.columns6 { grid-template-columns: repeat(6, 1fr); }
+.columns7 { grid-template-columns: repeat(7, 1fr); }
+.columns8 { grid-template-columns: repeat(8, 1fr); }
+.columns9 { grid-template-columns: repeat(9, 1fr); }
+.columns10 { grid-template-columns: repeat(10, 1fr); }
+.columns11 { grid-template-columns: repeat(11, 1fr); }
+.columns12 { grid-template-columns: repeat(12, 1fr); }
+
+/* Alignment Options */
+.alignStart { align-items: start; }
+.alignCenter { align-items: center; }
+.alignEnd { align-items: end; }
+.alignStretch { align-items: stretch; }
+
+/* Justification Options */
+.justifyStart { justify-content: start; }
+.justifyCenter { justify-content: center; }
+.justifyEnd { justify-content: end; }
+.justifySpaceBetween { justify-content: space-between; }
+.justifySpaceAround { justify-content: space-around; }
+.justifySpaceEvenly { justify-content: space-evenly; }
+
+/* Equal Height */
+.equalHeight {
+  grid-auto-rows: 1fr;
+}
+
+/* Grid item styling */
+.grid > * {
+  min-width: 0; /* Prevent grid blowout */
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1536px) {
+  .columns12 { grid-template-columns: repeat(10, 1fr); }
+  .columns11 { grid-template-columns: repeat(9, 1fr); }
+  .columns10 { grid-template-columns: repeat(8, 1fr); }
+  .columns9 { grid-template-columns: repeat(7, 1fr); }
+  .columns8 { grid-template-columns: repeat(6, 1fr); }
+  .columns7 { grid-template-columns: repeat(5, 1fr); }
+}
+
+@media (max-width: 1280px) {
+  .columns12 { grid-template-columns: repeat(8, 1fr); }
+  .columns11 { grid-template-columns: repeat(7, 1fr); }
+  .columns10 { grid-template-columns: repeat(6, 1fr); }
+  .columns9 { grid-template-columns: repeat(5, 1fr); }
+  .columns8 { grid-template-columns: repeat(4, 1fr); }
+  .columns7 { grid-template-columns: repeat(4, 1fr); }
+  .columns6 { grid-template-columns: repeat(4, 1fr); }
+  .columns5 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .columns12 { grid-template-columns: repeat(6, 1fr); }
+  .columns11 { grid-template-columns: repeat(5, 1fr); }
+  .columns10 { grid-template-columns: repeat(4, 1fr); }
+  .columns9 { grid-template-columns: repeat(4, 1fr); }
+  .columns8 { grid-template-columns: repeat(4, 1fr); }
+  .columns7 { grid-template-columns: repeat(3, 1fr); }
+  .columns6 { grid-template-columns: repeat(3, 1fr); }
+  .columns5 { grid-template-columns: repeat(3, 1fr); }
+  .columns4 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .columns12 { grid-template-columns: repeat(4, 1fr); }
+  .columns11 { grid-template-columns: repeat(4, 1fr); }
+  .columns10 { grid-template-columns: repeat(3, 1fr); }
+  .columns9 { grid-template-columns: repeat(3, 1fr); }
+  .columns8 { grid-template-columns: repeat(3, 1fr); }
+  .columns7 { grid-template-columns: repeat(2, 1fr); }
+  .columns6 { grid-template-columns: repeat(2, 1fr); }
+  .columns5 { grid-template-columns: repeat(2, 1fr); }
+  .columns4 { grid-template-columns: repeat(2, 1fr); }
+  .columns3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .columns12,
+  .columns11,
+  .columns10,
+  .columns9,
+  .columns8,
+  .columns7,
+  .columns6,
+  .columns5,
+  .columns4,
+  .columns3,
+  .columns2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile-first responsive approach */
+@media (min-width: 640px) {
+  .columns2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .columns3 { grid-template-columns: repeat(3, 1fr); }
+  .columns4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .columns5 { grid-template-columns: repeat(5, 1fr); }
+  .columns6 { grid-template-columns: repeat(6, 1fr); }
+}
+
+@media (min-width: 1280px) {
+  .columns7 { grid-template-columns: repeat(7, 1fr); }
+  .columns8 { grid-template-columns: repeat(8, 1fr); }
+}
+
+@media (min-width: 1536px) {
+  .columns9 { grid-template-columns: repeat(9, 1fr); }
+  .columns10 { grid-template-columns: repeat(10, 1fr); }
+  .columns11 { grid-template-columns: repeat(11, 1fr); }
+  .columns12 { grid-template-columns: repeat(12, 1fr); }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  /* No specific dark mode styles needed for grid layout */
+}
+
+/* Print Styles */
+@media print {
+  .grid {
+    display: block;
+  }
+  
+  .grid > * {
+    margin-bottom: 1rem;
+    break-inside: avoid;
+  }
+}

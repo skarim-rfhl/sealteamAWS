@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Entry Field Discovery Tool</title>
+    <style>
+        body { 
+            font-family: monospace; 
+            background: #1a1a1a; 
+            color: #00ff00; 
+            padding: 20px; 
+            line-height: 1.4;
+        }
+        .header { 
+            color: #ffff00; 
+            font-size: 18px; 
+            margin-bottom: 20px; 
+            text-align: center;
+            border: 2px solid #ffff00;
+            padding: 10px;
+        }
+        .section { 
+            margin: 20px 0; 
+            border: 1px solid #333; 
+            padding: 15px; 
+            background: #0a0a0a;
+        }
+        .success { color: #00ff00; }
+        .error { color: #ff0000; }
+        .warning { color: #ffaa00; }
+        .info { color: #00aaff; }
+        .results { 
+            background: #222; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-left: 4px solid #00ff00;
+            white-space: pre-wrap;
+        }
+        .field-analysis {
+            background: #111;
+            border: 1px solid #444;
+            margin: 10px 0;
+            padding: 10px;
+        }
+        .field-found { border-left: 4px solid #00ff00; }
+        .field-missing { border-left: 4px solid #ff0000; }
+        .field-choice { border-left: 4px solid #ffaa00; }
+        .field-lookup { border-left: 4px solid #00aaff; }
+        button {
+            background: #333;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 5px;
+            font-family: monospace;
+        }
+        button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .code-block {
+            background: #000;
+            border: 1px solid #333;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        🔬 STAFF ENTRY FIELD DISCOVERY TOOL v2.2
+        <br>Enhanced Field Mapping & Navigation Property Discovery
+        <br><small>Updated: Full Table Discovery with ?$select=*</small>
+        </div>
+
+        <div class="section">
+        <h3 class="info">🎯 Purpose</h3>
+        <div>This tool discovers ALL fields used in the staff entry app:</div>
+        <div>• Complete field mapping for sk_staff_entry entity</div>
+        <div>• Navigation properties for staff name lookups</div>
+        <div>• Choice field values and option sets</div>
+        <div>• Working query patterns for the app</div>
+        <div>• Field name corrections and fixes</div>
+        </div>
+
+        <div class="section">
+        <h3 class="warning">⚡ Quick Actions</h3>
+        <button onclick="runStaffEntryDiscovery()">🚀 Discover Staff Entry Fields</button>
+        <button onclick="testNavigationProperties()">🧪 Test Navigation Properties</button>
+        <button onclick="analyzeFieldMappings()">📊 Analyze Field Mappings</button>
+        <button onclick="generateWorkingCode()">💻 Generate Working Code</button>
+        <button onclick="clearResults()">🧹 Clear Results</button>
+        </div>
+
+    <div id="status" class="section">
+        <h3 class="info">📊 Status</h3>
+        <div id="statusText">Ready to discover staff entry field mappings...</div>
+        </div>
+
+    <div id="results" class="section">
+        <h3 class="success">📋 Discovery Results</h3>
+        <div id="resultsText" class="results">Click "Discover Staff Entry Fields" to start...</div>
+            </div>
+
+    <div id="fieldAnalysis" class="section" style="display: none;">
+        <h3 class="warning">🔍 Field Analysis</h3>
+        <div id="fieldAnalysisText"></div>
+        </div>
+
+    <div id="codeGeneration" class="section" style="display: none;">
+        <h3 class="info">💻 Generated Code</h3>
+        <div id="codeGenerationText" class="code-block"></div>
+    </div>
+
+    <script>
+        let discoveryResults = {};
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const statusEl = document.getElementById('statusText');
+            const resultsEl = document.getElementById('resultsText');
+            
+            const colorClass = type === 'error' ? 'error' : 
+                              type === 'success' ? 'success' : 
+                              type === 'warning' ? 'warning' : 'info';
+            
+            statusEl.innerHTML = `<span class="${colorClass}">[${timestamp}] ${message}</span>`;
+            resultsEl.innerHTML += `<span class="${colorClass}">[${timestamp}] ${message}</span>\n`;
+            resultsEl.scrollTop = resultsEl.scrollHeight;
+        }
+
+        function clearResults() {
+            document.getElementById('resultsText').innerHTML = 'Results cleared.\n';
+            document.getElementById('fieldAnalysis').style.display = 'none';
+            document.getElementById('codeGeneration').style.display = 'none';
+            discoveryResults = {};
+        }
+
+        async function getXrmWebApi() {
+            // Try to get Xrm.WebApi from various contexts
+            if (typeof window.Xrm !== 'undefined' && window.Xrm.WebApi) {
+                return window.Xrm.WebApi;
+            }
+            
+            if (typeof parent !== 'undefined' && parent.Xrm && parent.Xrm.WebApi) {
+                window.Xrm = parent.Xrm;
+                return parent.Xrm.WebApi;
+            }
+            
+            throw new Error('Xrm.WebApi not available. Make sure this tool is running in a Dataverse context.');
+        }
+
+        async function runStaffEntryDiscovery() {
+            log('🚀 Starting comprehensive staff entry field discovery...', 'success');
+            clearResults();
+            discoveryResults = {};
+            
+            try {
+                const webApi = await getXrmWebApi();
+                log('✅ Xrm.WebApi access confirmed', 'success');
+                
+                // Define all fields we expect to find in the staff entry app
+                const expectedFields = {
+                    // Basic fields
+                    'sk_staff_entryid': 'Entry ID (GUID)',
+                    'sk_name': 'Entry Name',
+                    'sk_date': 'Date',
+                    
+                    // Lookup fields
+                    '_sk_staff_name_value': 'Staff Name GUID',
+                    
+                    // Choice fields (option sets)
+                    'sk_function': 'Function',
+                    'sk_territory': 'Territory', 
+                    'sk_branch': 'Branch',
+                    'sk_region': 'Region',
+                    'sk_reportfacilitystatus': 'Status',
+                    'sk_reportfacilitytype': 'Type',
+                    'sk_firsttimesubmissionloanfundingonly': 'First Time Submission',
+                    
+                    // Text fields
+                    'sk_customername': 'Customer Name',
+                    'sk_customerrim': 'Customer RIM',
+                    'sk_ticketnumberaccountnumberasapplicable': 'Ticket Number',
+                    'sk_actiontakencommentsreasonforrejectorfai': 'Action Taken Comments',
+                    
+                    // Time fields
+                    'sk_inboxtimeasapplicableeg105pm': 'Inbox Time',
+                    'sk_officerstarttime': 'Officer Start Time',
+                    'sk_officerworkingminutes': 'Officer Working Minutes',
+                    'sk_timecompletedsubmittedrejected': 'Time Completed',
+                    
+                    // System fields
+                    'createdon': 'Created On',
+                    'modifiedon': 'Modified On',
+                    'statecode': 'State Code',
+                    'statuscode': 'Status Code'
+                };
+
+                // Test entity name variations
+                const entityNames = [
+                    'sk_staff_entries',  // From your working API URL
+                    'sk_staff_entry',    // Singular logical name
+                    'sk_Staff_Entries',  // Schema name variation
+                    'sk_Staff_Entry'     // Schema name singular
+                ];
+                
+                let workingEntityName = null;
+                let sampleRecord = null;
+                
+                for (const entityName of entityNames) {
+                    try {
+                        log(`🧪 Testing entity name: ${entityName}`, 'info');
+                        
+                        // Use ?$select=* to get ALL fields from the table
+                        const testQuery = `?$select=*&$expand=sk_Staff_Name($select=sk_name)&$top=1`;
+                        log(`🔍 Querying with ?$select=* to get ALL fields from the table`, 'info');
+                        const result = await webApi.retrieveMultipleRecords(entityName, testQuery);
+                        
+                        if (result.entities.length > 0) {
+                            workingEntityName = entityName;
+                            sampleRecord = result.entities[0];
+                            log(`✅ SUCCESS with entity name: ${entityName}`, 'success');
+                            log(`📊 Found ${Object.keys(sampleRecord).length} total fields in the record`, 'info');
+                            break;
+                        }
+                    } catch (entityError) {
+                        log(`❌ ${entityName} failed: ${entityError.message}`, 'error');
+                    }
+                }
+                
+                if (!workingEntityName) {
+                    throw new Error('No working entity name found');
+                }
+                
+                discoveryResults.entityName = workingEntityName;
+                discoveryResults.sampleRecord = sampleRecord;
+                
+                // Analyze ALL fields found in the record
+                const fieldAnalysis = {
+                    found: [],
+                    missing: [],
+                    choiceFields: [],
+                    lookupFields: [],
+                    textFields: [],
+                    timeFields: [],
+                    systemFields: [],
+                    allFields: []
+                };
+                
+                // Get ALL fields from the actual record
+                Object.keys(sampleRecord).forEach(fieldName => {
+                    // Skip OData metadata fields
+                    if (fieldName.startsWith('@') || fieldName.includes('@OData') || fieldName.includes('@Microsoft')) {
+                        return;
+                    }
+                    
+                    const fieldInfo = {
+                        name: fieldName,
+                        description: expectedFields[fieldName] || 'Unknown field',
+                        exists: true, // We found it in the record
+                        value: sampleRecord[fieldName],
+                        type: typeof sampleRecord[fieldName],
+                        formattedValue: sampleRecord[`${fieldName}@OData.Community.Display.V1.FormattedValue`]
+                    };
+                    
+                    fieldAnalysis.found.push(fieldInfo);
+                    fieldAnalysis.allFields.push(fieldInfo);
+                    
+                    // Categorize fields
+                    if (fieldName.startsWith('_') && fieldName.endsWith('_value')) {
+                        fieldAnalysis.lookupFields.push(fieldInfo);
+                    } else if (['sk_function', 'sk_territory', 'sk_branch', 'sk_region', 'sk_reportfacilitystatus', 'sk_reportfacilitytype', 'sk_firsttimesubmissionloanfundingonly'].includes(fieldName)) {
+                        fieldAnalysis.choiceFields.push(fieldInfo);
+                    } else if (['sk_customername', 'sk_customerrim', 'sk_ticketnumberaccountnumberasapplicable', 'sk_actiontakencommentsreasonforrejectorfai'].includes(fieldName)) {
+                        fieldAnalysis.textFields.push(fieldInfo);
+                    } else if (['sk_inboxtimeasapplicableeg105pm', 'sk_officerstarttime', 'sk_officerworkingminutes', 'sk_timecompletedsubmittedrejected'].includes(fieldName)) {
+                        fieldAnalysis.timeFields.push(fieldInfo);
+                    } else if (['createdon', 'modifiedon', 'statecode', 'statuscode'].includes(fieldName)) {
+                        fieldAnalysis.systemFields.push(fieldInfo);
+                    }
+                });
+                
+                // Check for expected fields that might be missing
+                Object.keys(expectedFields).forEach(fieldName => {
+                    if (!sampleRecord.hasOwnProperty(fieldName)) {
+                        const fieldInfo = {
+                            name: fieldName,
+                            description: expectedFields[fieldName],
+                            exists: false,
+                            value: null,
+                            type: 'undefined',
+                            formattedValue: null
+                        };
+                        fieldAnalysis.missing.push(fieldInfo);
+                    }
+                });
+                
+                discoveryResults.fieldAnalysis = fieldAnalysis;
+                
+                // Test navigation properties
+                await testNavigationProperties(workingEntityName, sampleRecord);
+                
+                // Display results
+                displayFieldAnalysis(fieldAnalysis);
+                generateWorkingCode(fieldAnalysis);
+                
+                log('📋 STAFF ENTRY DISCOVERY COMPLETE!', 'success');
+                log(`✅ Found ${fieldAnalysis.found.length} fields, ${fieldAnalysis.missing.length} missing`, 'success');
+                
+            } catch (error) {
+                log(`❌ Discovery failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testAdditionalFields(entityName, sampleRecord) {
+            log('🔍 Testing additional fields incrementally...', 'info');
+            
+            try {
+                const webApi = await getXrmWebApi();
+                
+                const additionalFields = [
+                    'sk_function', 'sk_territory', 'sk_branch', 'sk_region',
+                    'sk_customername', 'sk_customerrim', 'sk_ticketnumberaccountnumberasapplicable',
+                    'sk_actiontakencommentsreasonforrejectorfai', 'sk_inboxtimeasapplicableeg105pm',
+                    'sk_officerstarttime', 'sk_officerworkingminutes', 'sk_timecompletedsubmittedrejected',
+                    'sk_reportfacilitystatus', 'sk_reportfacilitytype', 'sk_firsttimesubmissionloanfundingonly',
+                    'sk_phone', 'sk_notes', 'sk_rejection_reason', 'sk_department', 'sk_position', 'sk_active'
+                ];
+                
+                const workingFields = ['sk_staff_entryid', 'sk_name', 'sk_date', 'createdon', 'modifiedon', '_sk_staff_name_value', 'statecode', 'statuscode'];
+                const failedFields = [];
+                
+                for (const field of additionalFields) {
+                    try {
+                        const testQuery = `?$select=${[...workingFields, field].join(',')}&$expand=sk_Staff_Name($select=sk_name)&$top=1`;
+                        await webApi.retrieveMultipleRecords(entityName, testQuery);
+                        workingFields.push(field);
+                        log(`✅ Field ${field} exists`, 'success');
+                    } catch (error) {
+                        failedFields.push(field);
+                        log(`❌ Field ${field} does not exist: ${error.message}`, 'error');
+                    }
+                }
+                
+                log(`📊 Working fields: ${workingFields.length}`, 'info');
+                log(`📊 Failed fields: ${failedFields.length}`, 'info');
+                
+                // Update the sample record with all working fields
+                try {
+                    const finalQuery = `?$select=${workingFields.join(',')}&$expand=sk_Staff_Name($select=sk_name)&$top=1`;
+                    const finalResult = await webApi.retrieveMultipleRecords(entityName, finalQuery);
+                    if (finalResult.entities.length > 0) {
+                        sampleRecord = finalResult.entities[0];
+                        discoveryResults.sampleRecord = sampleRecord;
+                        discoveryResults.workingFields = workingFields;
+                        discoveryResults.failedFields = failedFields;
+                    }
+                } catch (error) {
+                    log(`❌ Error getting final record: ${error.message}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Error in testAdditionalFields: ${error.message}`, 'error');
+            }
+        }
+
+        async function testNavigationProperties(entityName, sampleRecord) {
+            log('🧪 Testing navigation properties...', 'info');
+            
+            if (!entityName) {
+                log('❌ No entity name provided for navigation testing', 'error');
+                return;
+            }
+            
+            try {
+                const webApi = await getXrmWebApi();
+                
+                const patterns = [
+                    'sk_staff_name',
+                    'sk_Staff_Name', 
+                    'sk_staffname',
+                    'sk_StaffName',
+                    'staffname',
+                    'sk_staff_management',
+                    'sk_StaffManagement'
+                ];
+                
+                const results = {};
+                
+                for (const pattern of patterns) {
+                    try {
+                        log(`🔬 Testing navigation: ${pattern}`, 'info');
+                        const testQuery = `?$select=sk_name&$expand=${pattern}($select=sk_name)&$top=1`;
+                        const result = await webApi.retrieveMultipleRecords(entityName, testQuery);
+                        
+                        if (result.entities.length > 0 && result.entities[0][pattern]) {
+                            const expandedData = result.entities[0][pattern];
+                            log(`✅ SUCCESS: ${pattern} works!`, 'success');
+                            log(`📊 Expanded fields: ${Object.keys(expandedData).join(', ')}`, 'info');
+                            
+                            results[pattern] = {
+                                success: true,
+                                expandedFields: Object.keys(expandedData),
+                                sampleData: expandedData
+                            };
+                            
+                            discoveryResults.workingNavigationProperty = pattern;
+                            break;
+                        }
+                    } catch (error) {
+                        log(`❌ FAILED: ${pattern} - ${error.message}`, 'error');
+                        results[pattern] = { success: false, error: error.message };
+                    }
+                }
+                
+                discoveryResults.navigationProperties = results;
+                
+            } catch (error) {
+                log(`❌ Navigation property testing failed: ${error.message}`, 'error');
+            }
+        }
+
+        function displayFieldAnalysis(fieldAnalysis) {
+            const analysisDiv = document.getElementById('fieldAnalysis');
+            const analysisText = document.getElementById('fieldAnalysisText');
+            
+            analysisDiv.style.display = 'block';
+            
+            let html = `<div class="success">✅ FOUND: ${fieldAnalysis.found.length} fields | ❌ MISSING: ${fieldAnalysis.missing.length} fields</div>`;
+
+            // ALL FIELDS FOUND
+            if (fieldAnalysis.allFields && fieldAnalysis.allFields.length > 0) {
+                html += '<h4 style="color: #28a745;">🔍 ALL FIELDS FOUND IN DATAVERSE:</h4>';
+                html += '<table border="1" style="width:100%; border-collapse: collapse; margin: 10px 0;">';
+                html += '<tr style="background-color: #d4edda;"><th>Field Name</th><th>Description</th><th>Value</th><th>Type</th><th>Formatted Value</th></tr>';
+                
+                fieldAnalysis.allFields.forEach(field => {
+                    html += '<tr>';
+                    html += `<td><strong>${field.name}</strong></td>`;
+                    html += `<td>${field.description}</td>`;
+                    html += `<td>${field.value || 'null'}</td>`;
+                    html += `<td>${field.type}</td>`;
+                    html += `<td>${field.formattedValue || 'null'}</td>`;
+                    html += '</tr>';
+                });
+                html += '</table>';
+            }
+            
+            // Missing fields (critical)
+            if (fieldAnalysis.missing.length > 0) {
+                html += '<h4 class="error">❌ MISSING FIELDS (CRITICAL):</h4>';
+                fieldAnalysis.missing.forEach(field => {
+                    html += `<div class="field-analysis field-missing">
+                        <strong>${field.name}</strong> - ${field.description}<br>
+                        <span class="error">❌ Field not found in Dataverse</span>
+                    </div>`;
+                });
+            }
+            
+            // Choice fields
+            if (fieldAnalysis.choiceFields.length > 0) {
+                html += '<h4 class="warning">✅ CHOICE FIELDS (Option Sets):</h4>';
+                fieldAnalysis.choiceFields.forEach(field => {
+                    html += `<div class="field-analysis field-choice">
+                        <strong>${field.name}</strong> - ${field.description}<br>
+                        <span class="info">Value: ${field.value || 'null'}</span><br>
+                        <span class="info">Formatted: ${field.formattedValue || 'null'}</span><br>
+                        <span class="info">Type: ${field.type}</span>
+                    </div>`;
+                });
+            }
+            
+            // Lookup fields
+            if (fieldAnalysis.lookupFields.length > 0) {
+                html += '<h4 class="info">🔗 LOOKUP FIELDS:</h4>';
+                fieldAnalysis.lookupFields.forEach(field => {
+                    html += `<div class="field-analysis field-lookup">
+                        <strong>${field.name}</strong> - ${field.description}<br>
+                        <span class="info">Value: ${field.value || 'null'}</span><br>
+                        <span class="info">Type: ${field.type}</span>
+                    </div>`;
+                });
+            }
+            
+            // Text fields
+            if (fieldAnalysis.textFields.length > 0) {
+                html += '<h4 class="info">📝 TEXT FIELDS:</h4>';
+                fieldAnalysis.textFields.forEach(field => {
+                    html += `<div class="field-analysis field-found">
+                        <strong>${field.name}</strong> - ${field.description}<br>
+                        <span class="info">Value: ${field.value || 'null'}</span><br>
+                        <span class="info">Type: ${field.type}</span>
+                    </div>`;
+                });
+            }
+            
+            // Time fields
+            if (fieldAnalysis.timeFields.length > 0) {
+                html += '<h4 class="warning">⏰ TIME FIELDS:</h4>';
+                fieldAnalysis.timeFields.forEach(field => {
+                    html += `<div class="field-analysis field-found">
+                        <strong>${field.name}</strong> - ${field.description}<br>
+                        <span class="info">Value: ${field.value || 'null'}</span><br>
+                        <span class="info">Type: ${field.type}</span>
+                    </div>`;
+                });
+            }
+            
+            analysisText.innerHTML = html;
+        }
+
+        function generateWorkingCode(fieldAnalysis) {
+            const codeDiv = document.getElementById('codeGeneration');
+            const codeText = document.getElementById('codeGenerationText');
+            
+            codeDiv.style.display = 'block';
+            
+            let code = '// 🚀 GENERATED CODE FOR STAFF ENTRY APP\n\n';
+            
+            // Working query pattern
+            code += '// ✅ WORKING QUERY PATTERN:\n';
+            const foundFields = fieldAnalysis.found.map(f => f.name).join(',');
+            code += `const query = "?$select=${foundFields}&$expand=sk_Staff_Name($select=sk_name)&$orderby=sk_date desc";\n`;
+            code += `const result = await Xrm.WebApi.retrieveMultipleRecords("${discoveryResults.entityName}", query);\n\n`;
+            
+            // Field mapping pattern
+            code += '// 📋 FIELD MAPPING PATTERN:\n';
+            code += 'const transformedEntry = {\n';
+            fieldAnalysis.found.forEach(field => {
+                if (field.name.startsWith('_') && field.name.endsWith('_value')) {
+                    code += `    staffName: record['${field.name}@OData.Community.Display.V1.FormattedValue'] || 'N/A',\n`;
+                } else if (fieldAnalysis.choiceFields.some(cf => cf.name === field.name)) {
+                    code += `    ${field.name.replace('sk_', '')}: record['${field.name}@OData.Community.Display.V1.FormattedValue'] || 'Unknown',\n`;
+                } else {
+                    code += `    ${field.name.replace('sk_', '')}: record.${field.name} || '',\n`;
+                }
+            });
+            code += '};\n\n';
+            
+            // Choice field conversion
+            if (fieldAnalysis.choiceFields.length > 0) {
+                code += '// 🎯 CHOICE FIELD CONVERSION:\n';
+                code += 'const choiceFieldMappings = {\n';
+                fieldAnalysis.choiceFields.forEach(field => {
+                    code += `    ${field.name.replace('sk_', '')}: await getChoiceOptions('${field.name}'),\n`;
+                });
+                code += '};\n\n';
+            }
+            
+            // Lookup field patterns
+            if (fieldAnalysis.lookupFields.length > 0) {
+                code += '// 🔗 LOOKUP FIELD PATTERNS:\n';
+                code += '// For creation:\n';
+                code += "dataverseData['sk_Staff_Name@odata.bind'] = `/sk_staff_managements(${staffId})`;\n\n";
+                code += '// For reading:\n';
+                code += 'const staffName = record.sk_Staff_Name?.sk_name || "Unknown";\n\n';
+            }
+            
+            // Missing fields warning
+            if (fieldAnalysis.missing.length > 0) {
+                code += '// ⚠️ MISSING FIELDS - CREATE THESE IN DATAVERSE:\n';
+                fieldAnalysis.missing.forEach(field => {
+                    code += `// ${field.name} - ${field.description}\n`;
+                });
+                code += '\n';
+            }
+            
+            codeText.textContent = code;
+        }
+
+        // Auto-run on page load if in Dataverse context
+        window.addEventListener('load', async () => {
+            try {
+                await getXrmWebApi();
+                log('🔍 Dataverse context detected - ready for staff entry discovery', 'success');
+            } catch (error) {
+                log(`⚠️ ${error.message}`, 'warning');
+                log('ℹ️ Upload this file as a Dataverse web resource to run discovery', 'info');
+            }
+        });
+    </script>
+</body>
+</html>

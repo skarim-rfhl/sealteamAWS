@@ -1,0 +1,334 @@
+---
+description: "Documentation placement rules with self-healing quality controls. Load when: creating/updating documentation, fixing documented solutions that failed, or determining where to place .md files."
+globs: docs/**/*.md, **/docs/**
+alwaysApply: false
+---
+
+# DOCUMENTATION PLACEMENT RULES
+
+## 🚨 **CRITICAL: Read Before Creating ANY .md File**
+
+---
+
+## 📋 **THE RULE: Where to Put Documentation**
+
+### **1. Behavioral Guides → `docs/guides/behavioral/`**
+**When:** AI behavior, workflows, processes, how AI should act
+
+**Examples:**
+- ✅ `docs/guides/behavioral/terminal-management.md`
+- ✅ `docs/guides/behavioral/file-creation.md`
+- ✅ `docs/guides/behavioral/memory-automation.md`
+
+---
+
+### **2. Technical Guides → `docs/guides/technical/`**
+**When:** Technical implementation, patterns, architecture, code standards
+
+**Examples:**
+- ✅ `docs/guides/technical/dataverse.md`
+- ✅ `docs/guides/technical/react-patterns.md`
+- ✅ `docs/guides/technical/config-driven.md`
+
+---
+
+### **3. Setup Guides → `docs/guides/setup/`**
+**When:** Getting started, installation, configuration, onboarding
+
+**Examples:**
+- ✅ `docs/guides/setup/BASELINE-REUSE-GUIDE.md`
+- ✅ `docs/guides/setup/local-development.md`
+- ✅ `docs/guides/setup/THEME-CUSTOMIZATION.md`
+
+---
+
+### **4. Development Guides → `docs/guides/development/`**
+**When:** Feature-specific development guides, implementation details
+
+**Examples:**
+- ✅ `docs/guides/development/interactive-charts.md`
+
+---
+
+### **5. Reference Docs → `docs/reference/`**
+**When:** Reference material, schemas, technical specs, examples, comprehensive technical guides
+
+**Examples:**
+- ✅ `docs/reference/DATAVERSE-COMPLETE-GUIDE.md` (CRITICAL - AI MUST USE!)
+- ✅ `docs/reference/TROUBLESHOOTING-QUICK.md` (For debugging)
+- ✅ `docs/reference/complete-field-inventory.md`
+- ✅ `docs/reference/dataverse-field-types.js`
+- ✅ `docs/reference/CHARTS-QUICK-EXAMPLE.md`
+
+**⚠️ IMPORTANT:** Reference docs are for AI to USE, not just read once!
+
+---
+
+### **6. Session Summaries → `docs/archive-session-summaries/`**
+**When:** Completion reports, session logs, status updates, analysis reports
+
+**Examples:**
+- ✅ `docs/archive-session-summaries/MODULARITY-COMPLETE.md`
+- ✅ `docs/archive-session-summaries/CONFIG-AUDIT-COMPLETE.md`
+
+**IMPORTANT:** These are ARCHIVED - not actively maintained!
+
+---
+
+### **7. Root Level → `docs/` (ONLY 8 files allowed!)**
+**When:** Core documentation ONLY
+
+**Allowed files:**
+1. ✅ `README.md` - Main documentation index
+2. ✅ `VISION-PORTAL-BUILDER.md` - Ultimate vision (Portal Builder Platform)
+3. ✅ `VISION-SETUP-APP.md` - Setup app vision
+4. ✅ `STRUCTURE.md` - Project structure
+5. ✅ `UI-UX-DESIGN-SYSTEM.md` - Design system
+6. ✅ `DOCUMENTATION-INDEX.md` - Quick nav
+7. ✅ `PROJECT-GOAL.md` - Project goals
+8. ✅ `NEXT-SESSION-HANDOFF.md` - Current session status
+
+**❌ NEVER create other files at root!**
+
+---
+
+## 🚫 **WHAT NOT TO DO**
+
+### **DON'T Create at Root:**
+```
+❌ docs/MY-NEW-ANALYSIS.md
+❌ docs/COMPONENT-AUDIT.md
+❌ docs/FEATURE-COMPLETE.md
+❌ docs/SESSION-SUMMARY.md
+```
+
+**INSTEAD:**
+```
+✅ docs/archive-session-summaries/MY-NEW-ANALYSIS.md
+✅ docs/archive-session-summaries/COMPONENT-AUDIT.md
+✅ docs/archive-session-summaries/FEATURE-COMPLETE.md
+✅ docs/archive-session-summaries/SESSION-SUMMARY.md
+```
+
+---
+
+## 🎯 **DECISION TREE**
+
+### **Ask yourself:**
+
+1. **Is it a vision document?**
+   - YES → Root level (if updating existing vision docs)
+   - NO → Continue
+
+2. **Is it about how AI should behave?**
+   - YES → `docs/guides/behavioral/`
+   - NO → Continue
+
+3. **Is it about technical implementation?**
+   - YES → `docs/guides/technical/`
+   - NO → Continue
+
+4. **Is it about setup/getting started?**
+   - YES → `docs/guides/setup/`
+   - NO → Continue
+
+5. **Is it feature-specific development?**
+   - YES → `docs/guides/development/`
+   - NO → Continue
+
+6. **Is it reference material/specs/examples?**
+   - YES → `docs/reference/`
+   - NO → Continue
+
+7. **Is it a session summary/completion report/analysis?**
+   - YES → `docs/archive-session-summaries/`
+   - NO → Ask user where to put it!
+
+---
+
+## ✅ **CHECKLIST Before Creating .md File**
+
+```
+□ I know which folder this goes in (see decision tree above)
+□ I checked if a similar file already exists (use grep or list_dir)
+□ If similar file exists, I'll UPDATE it instead of creating new one
+□ If creating new guide, I'll use AI-optimized structure (frontmatter + TOC)
+□ I'm NOT creating at docs/ root (unless it's one of the 8 allowed files)
+□ If it's a completion/summary, I'm putting it in archive-session-summaries/
+```
+
+---
+
+## 📊 **CURRENT DOCS STRUCTURE (Verified)**
+
+```
+docs/
+├── 8 root files (FULL - don't add more!)
+├── guides/
+│   ├── behavioral/ (9 files)
+│   ├── technical/ (13 files)
+│   ├── setup/ (9 files)
+│   └── development/ (2 files)
+├── reference/ (13 files: 11 MD + 2 JS)
+├── templates/ (2 JS files)
+└── archive-session-summaries/ (69 files)
+
+TOTAL: 125 files (121 MD + 4 JS)
+```
+
+---
+
+## 💡 **EXAMPLES OF CORRECT PLACEMENT**
+
+### **Example 1: You finished a feature**
+```
+❌ docs/FEATURE-X-COMPLETE.md
+✅ docs/archive-session-summaries/FEATURE-X-COMPLETE.md
+```
+
+### **Example 2: You want to document a new pattern**
+```
+❌ docs/NEW-PATTERN.md
+✅ docs/guides/technical/new-pattern.md
+```
+
+### **Example 3: You want to document AI workflow**
+```
+❌ docs/AI-WORKFLOW.md
+✅ docs/guides/behavioral/ai-workflow.md
+```
+
+### **Example 4: You want to document setup steps**
+```
+❌ docs/SETUP-STEPS.md
+✅ docs/guides/setup/setup-steps.md
+```
+
+### **Example 5: You want to update the vision**
+```
+✅ docs/VISION-PORTAL-BUILDER.md (update existing)
+❌ docs/VISION-NEW-FEATURE.md (don't create new!)
+```
+
+---
+
+## 🎯 **WHY THIS MATTERS**
+
+### **Before These Rules:**
+- 50+ files at docs/ root
+- Hard to find anything
+- Duplicates everywhere
+- Unprofessional appearance
+
+### **After These Rules:**
+- 8 files at docs/ root
+- Easy to find what you need
+- No duplicates
+- Production-ready baseline
+
+---
+
+## 🚨 **ENFORCEMENT**
+
+### **If AI Creates File at Wrong Location:**
+1. User will ask to move it
+2. Move to correct location
+3. Update any links
+4. Remember the rule!
+
+### **If Unsure Where to Put It:**
+1. Ask user: "Should this go in guides/technical/ or guides/behavioral/?"
+2. Don't guess!
+3. Follow user's direction
+
+---
+
+## SELF-HEALING DOCUMENTATION SYSTEM
+
+**When a documented solution doesn't work, update the docs with what DID work.**
+
+### When to Trigger Self-Healing
+
+1. **Documented fix doesn't work** - User tried documented solution, it failed
+2. **Pattern changed** - Followed documented pattern, code doesn't work as expected
+3. **New bug pattern discovered** - Error not documented, debugged and fixed
+
+### Quality Checklist (MANDATORY Before Updating)
+
+- [ ] Fix has been tested and confirmed working
+- [ ] Build passes after applying fix
+- [ ] No new errors introduced
+- [ ] Fix is reproducible (not random/lucky)
+- [ ] Identified WHY documented approach failed
+- [ ] New approach follows project patterns
+- [ ] No side effects
+- [ ] Documentation quality maintained
+- [ ] Added ADR to memory/decisions.md
+
+### Red Flags (DON'T Update If You See These)
+
+- Can't explain why old approach failed
+- Fix is a workaround/hack
+- Not reproducible
+- Breaks other features
+- Violates project patterns
+
+### Self-Healing Workflow
+
+1. Detect discrepancy - Documented solution doesn't work
+2. Find working solution - Debug and test
+3. Run quality checklist - All items must pass
+4. Update documentation - Follow update patterns
+5. Log the change - Add ADR to memory/decisions.md
+6. Inform user - Mention doc update
+
+### Documentation Update Patterns
+
+**When updating troubleshooting:**
+```markdown
+### Issue: [Issue Name]
+
+**Last Updated:** 2025-10-11 (UPDATED - previous fix no longer works)
+
+**OLD Solution (Before v1.0.300):**
+~~Do this old thing~~
+
+**NEW Solution (v1.0.300+):**
+```javascript
+// Working code
+```
+
+**Why Changed:** [Explain what made old solution obsolete]
+```
+
+**When updating complete guide:**
+```markdown
+## [Section] (UPDATED v1.0.300)
+
+Current pattern:
+```javascript
+// New pattern
+```
+
+Previous pattern (deprecated):
+```javascript
+// Old pattern
+```
+```
+
+### Commit Messages for Doc Updates
+
+```
+docs: Fix [component/system] [issue] - [reason]
+
+OLD SOLUTION: [What was documented]
+WHY IT FAILED: [Root cause]
+NEW SOLUTION: [What works now]
+TESTED: Version v1.0.312, Date 2025-10-11, Status ✅ Build passes
+UPDATED: docs/reference/TROUBLESHOOTING-QUICK.md
+Related: ADR-XXX in memory/decisions.md
+```
+
+---
+
+**Summary: Keep docs/ root clean (8 files max), use subfolders for everything else, and self-heal documentation when fixes fail!**

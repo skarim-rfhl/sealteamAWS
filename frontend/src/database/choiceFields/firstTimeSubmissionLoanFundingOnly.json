@@ -1,0 +1,12 @@
+{
+  "fieldName": "sk_firsttimesubmissionloanfundingonly",
+  "displayName": "First Time Submission (Loan funding ONLY)",
+  "description": "First time submission tracking for loan funding",
+  "options": [
+    { "value": 126480000, "label": "1st" },
+    { "value": 126480001, "label": "2nd" },
+    { "value": 126480002, "label": "More than 2 times" },
+    { "value": 126480003, "label": "N/A" }
+  ]
+}
+

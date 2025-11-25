@@ -1,0 +1,149 @@
+---
+description: "Centralized debug logging control system. Load when: debugging specific components or enabling debug output."
+globs: src/**
+alwaysApply: false
+---
+
+# DEBUG CONTROL SYSTEM
+
+## Purpose
+
+Centralized system for controlling debug logging across the application. Enables quick debugging without cluttering production builds.
+
+---
+
+## When to Use
+
+**Trigger this rule when:**
+- User reports a bug and you need to debug
+- Debugging specific component behavior
+- Troubleshooting data loading issues
+- Investigating chart filtering problems
+- Need to enable debug output quickly
+
+---
+
+## Quick Debug Enablement
+
+### Method 1: Main Console Control (Recommended)
+
+```javascript
+// In src/main.jsx - Set these flags to true
+window.DEV_CONSOLE = {
+  DEBUG: true,           // General debug logs
+  STAFF_PAGE: true,      // StaffPage debug logs
+  DASHBOARD: true,       // Dashboard debug logs
+  DATA_SERVICE: true,    // DataService debug logs
+  RELATIONSHIPS: true,   // Relationship debug logs
+  CHOICE_FIELDS: true,   // Choice field debug logs
+  POWERAPPS: true,       // PowerApps integration debug logs
+};
+```
+
+### Method 2: DataService Debug Mode
+
+```javascript
+// In src/services/DataService.js - Set debug mode
+this.debugMode = true;  // Enable DataService debug logs
+```
+
+---
+
+## Debug Categories
+
+| Category | Flag | What It Enables |
+|----------|------|-----------------|
+| **General** | `DEBUG: true` | All debug logs across the app |
+| **StaffPage** | `STAFF_PAGE: true` | Selection, copy, mouse events, grid interactions |
+| **Dashboard** | `DASHBOARD: true` | Filtering, metrics, currency conversion |
+| **DataService** | `DATA_SERVICE: true` | API calls, caching, data loading |
+| **Relationships** | `RELATIONSHIPS: true` | Relationship filtering, configuration loading |
+| **Choice Fields** | `CHOICE_FIELDS: true` | Choice field loading, option fetching |
+| **PowerApps** | `POWERAPPS: true` | UI removal, integration monitoring |
+
+---
+
+## Usage Patterns
+
+### For Quick Debugging:
+1. Open `src/main.jsx`
+2. Set `DEBUG: true` in `window.DEV_CONSOLE`
+3. Refresh page
+4. Debug logs will appear in console
+5. Set back to `false` when done
+
+### For Specific Component Debugging:
+1. Open `src/main.jsx`
+2. Set specific flag (e.g., `STAFF_PAGE: true`)
+3. Refresh page
+4. Only that component's debug logs will show
+
+---
+
+## Debug Message Formats
+
+### Standard Debug Format:
+```javascript
+if (window.DEV_CONSOLE?.DEBUG) {
+  console.log('[DEBUG] ComponentName: Description', data);
+}
+```
+
+### Category-Specific Format:
+```javascript
+if (window.DEV_CONSOLE?.STAFF_PAGE) {
+  console.log('[DEBUG] StaffPage: Selection changed', { selectionStart, selectionEnd });
+}
+```
+
+### DataService Format:
+```javascript
+this.log('Debug message', 'debug', data);
+// Only shows if this.debugMode = true
+```
+
+---
+
+## Common Debug Scenarios
+
+### Grid Selection Issues:
+```javascript
+window.DEV_CONSOLE.STAFF_PAGE = true;
+```
+
+### API Call Problems:
+```javascript
+window.DEV_CONSOLE.DATA_SERVICE = true;
+// OR in DataService.js
+this.debugMode = true;
+```
+
+### Relationship Filtering Issues:
+```javascript
+window.DEV_CONSOLE.RELATIONSHIPS = true;
+```
+
+### Choice Field Loading Problems:
+```javascript
+window.DEV_CONSOLE.CHOICE_FIELDS = true;
+```
+
+---
+
+## Best Practices
+
+**DO:**
+- Use the main console control system (`window.DEV_CONSOLE`)
+- Enable only the specific category you need
+- Set flags back to `false` when done debugging
+- Use descriptive debug messages with `[DEBUG]` prefix
+
+**DON'T:**
+- Leave debug flags enabled in production
+- Add debug logs without the control system
+- Use `console.log` directly without checking debug flags
+- Enable all debug categories at once (too noisy)
+
+---
+
+**Remember:** Always set debug flags back to `false` when done debugging to keep the console clean!

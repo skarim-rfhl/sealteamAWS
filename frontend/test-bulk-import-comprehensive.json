@@ -1,0 +1,159 @@
+{
+  "version": "1.0",
+  "publisher": "sk",
+  "description": "Comprehensive Bulk Import Test - All CRUD Operations",
+  "solution": "LDC_Rejected",
+  
+  "choiceFields": [
+    {
+      "logicalName": "test_priority",
+      "displayName": "Test Priority",
+      "description": "Priority levels for testing",
+      "options": [
+        { "value": 126480000, "label": "Low" },
+        { "value": 126480001, "label": "Medium" },
+        { "value": 126480002, "label": "High" },
+        { "value": 126480003, "label": "Critical" }
+      ]
+    },
+    {
+      "logicalName": "test_status",
+      "displayName": "Test Status",
+      "description": "Status options for testing",
+      "options": [
+        { "value": 126480010, "label": "Draft" },
+        { "value": 126480011, "label": "Active" },
+        { "value": 126480012, "label": "Completed" },
+        { "value": 126480013, "label": "Cancelled" }
+      ]
+    }
+  ],
+  
+  "tables": [
+    {
+      "schemaName": "test_bulk_import",
+      "displayName": "Bulk Import Test Table",
+      "pluralName": "Bulk Import Test Records",
+      "description": "Test table for comprehensive bulk import testing",
+      "fields": [
+        {
+          "schemaName": "test_name",
+          "displayName": "Test Name",
+          "type": "String",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "schemaName": "test_description",
+          "displayName": "Test Description",
+          "type": "String",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "schemaName": "test_priority",
+          "displayName": "Test Priority",
+          "type": "Picklist",
+          "required": false,
+          "options": [
+            { "value": 126480000, "label": "Low" },
+            { "value": 126480001, "label": "Medium" },
+            { "value": 126480002, "label": "High" }
+          ]
+        },
+        {
+          "schemaName": "test_global_priority",
+          "displayName": "Test Global Priority",
+          "type": "Picklist",
+          "required": false,
+          "globalOptionSetName": "sk_priority"
+        },
+        {
+          "schemaName": "test_amount",
+          "displayName": "Test Amount",
+          "type": "Decimal",
+          "required": false,
+          "precision": 2,
+          "minValue": 0,
+          "maxValue": 1000000
+        },
+        {
+          "schemaName": "test_quantity",
+          "displayName": "Test Quantity",
+          "type": "Integer",
+          "required": false,
+          "minValue": 0,
+          "maxValue": 10000
+        },
+        {
+          "schemaName": "test_date",
+          "displayName": "Test Date",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "schemaName": "test_datetime",
+          "displayName": "Test Date Time",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateAndTime"
+        },
+        {
+          "schemaName": "test_active",
+          "displayName": "Test Active",
+          "type": "Boolean",
+          "required": false,
+          "trueLabel": "Yes",
+          "falseLabel": "No"
+        },
+        {
+          "schemaName": "test_approved",
+          "displayName": "Test Approved",
+          "type": "Boolean",
+          "required": false,
+          "trueLabel": "Approved",
+          "falseLabel": "Rejected"
+        }
+      ]
+    },
+    {
+      "schemaName": "test_related_table",
+      "displayName": "Test Related Table",
+      "pluralName": "Test Related Records",
+      "description": "Related table for testing relationships",
+      "fields": [
+        {
+          "schemaName": "test_related_name",
+          "displayName": "Test Related Name",
+          "type": "String",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "schemaName": "test_status",
+          "displayName": "Test Status",
+          "type": "Picklist",
+          "required": false,
+          "options": [
+            { "value": 126480010, "label": "Draft" },
+            { "value": 126480011, "label": "Active" },
+            { "value": 126480012, "label": "Completed" }
+          ]
+        }
+      ]
+    }
+  ],
+  
+  "relationships": [
+    {
+      "schemaName": "sk_test_bulk_import_test_related_table",
+      "displayName": "Test Bulk Import to Related Table",
+      "type": "OneToMany",
+      "referencedEntity": "sk_test_bulk_import",
+      "referencingEntity": "sk_test_related_table",
+      "referencedAttribute": "sk_test_bulk_importid",
+      "referencingAttribute": "sk_test_bulk_import_test_related_tableid"
+    }
+  ]
+}

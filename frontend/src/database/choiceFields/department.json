@@ -1,0 +1,17 @@
+{
+  "fieldName": "sk_department",
+  "displayName": "Department",
+  "description": "Organizational departments within RFHL",
+  "options": [
+    { "value": 126480000, "label": "LDC" },
+    { "value": 126480001, "label": "ATS" },
+    { "value": 126480002, "label": "CCU" },
+    { "value": 126480003, "label": "BSS" },
+    { "value": 126480004, "label": "CCSC" },
+    { "value": 126480005, "label": "DPS" },
+    { "value": 126480006, "label": "CSU" },
+    { "value": 126480007, "label": "ECSS" },
+    { "value": 126480008, "label": "Other" }
+  ]
+}
+

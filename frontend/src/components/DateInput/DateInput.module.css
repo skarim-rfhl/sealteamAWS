@@ -1,0 +1,157 @@
+/**
+ * @file DateInput.module.css - Scoped styles for DateInput component
+ * @purpose Provide consistent date input styling with validation states
+ */
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 0.25rem;
+}
+
+.dateField {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background-color: #ffffff;
+  color: #111827;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  margin: 0;
+}
+
+.dateField::placeholder {
+  color: #9ca3af;
+}
+
+.dateField:focus {
+  outline: none;
+  border-color: #6366f1;
+  ring: 2px;
+  ring-color: rgba(99, 102, 241, 0.5);
+}
+
+.dateField:hover:not(:disabled) {
+  border-color: #9ca3af;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  color: var(--color-danger, #ef4444);
+  line-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.errorMessage::before {
+  content: "!";
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+/* Error State */
+.errorInput {
+  border-color: #ef4444 !important;
+}
+
+.errorInput:focus {
+  border-color: #ef4444 !important;
+  ring-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+/* Disabled State */
+.disabled .label {
+  color: var(--color-text-disabled, #9ca3af);
+}
+
+.disabled .dateField {
+  background-color: var(--color-bg-disabled, #f9fafb);
+  color: var(--color-text-disabled, #9ca3af);
+  cursor: not-allowed;
+  border-color: #e5e7eb;
+}
+
+.disabled .dateField:hover {
+  border-color: #e5e7eb;
+}
+
+/* Focus State */
+.dateInput:focus-within .label {
+  color: var(--color-primary, #1e99c6);
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .dateField {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  .dateField::placeholder {
+    color: #9ca3af;
+  }
+  
+  .dateField:focus {
+    border-color: #6366f1;
+    ring-color: rgba(99, 102, 241, 0.5);
+  }
+  
+  .dateField:hover:not(:disabled) {
+    border-color: #6b7280;
+  }
+  
+  .label {
+    color: #d1d5db;
+  }
+  
+  .error .label {
+    color: #ef4444;
+  }
+  
+  .disabled .label {
+    color: #6b7280;
+  }
+  
+  .disabled .dateField {
+    background-color: #374151;
+    color: #6b7280;
+    border-color: #4b5563;
+  }
+  
+  .dateInput:focus-within .label {
+    color: #6366f1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .dateInput {
+    gap: 0.375rem;
+  }
+  
+  .label {
+    font-size: 0.8125rem;
+  }
+  
+  .dateField {
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem; /* Prevent zoom on iOS */
+  }
+  
+  .errorMessage {
+    font-size: 0.6875rem;
+  }
+}

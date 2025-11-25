@@ -1,0 +1,157 @@
+---
+alwaysApply: true
+---
+# UI/UX RULES
+
+## Modern UI/UX Guidelines (Oct 2025)
+
+- **Light backgrounds** (#f9fafb) + **dark text** (#111827)
+- **2px borders** (#e5e7eb) with **proper padding** (0.75rem/1rem)
+- **CSS Grid** for layouts (no shifting)
+- **Fixed heights** where needed (no jumping)
+- **WCAG 2.1 AA** contrast (4.5:1 minimum)
+
+---
+
+## Icon Rules: NO EMOJIS!
+
+**NEVER use emoji icons in the application!**
+
+```jsx
+// NEVER use emojis
+<Button>📥 Download</Button>
+<div>✅ Success!</div>
+<span>🔄 Loading...</span>
+
+// ALWAYS use Heroicons SVG
+<Button icon={<DownloadIcon />}>Download</Button>
+<div className="text-green-600">Success!</div>
+<span>Loading...</span>
+```
+
+**Why no emojis:**
+- Not professional
+- Inconsistent rendering across platforms
+- Accessibility issues (screen readers)
+- Not part of design system
+- Can't be styled/colored
+- Unpredictable sizing
+
+**Use instead:**
+- **Heroicons SVG** for all icons
+- **Text labels** for status messages
+- **CSS classes** for colors (text-green-600, text-red-600)
+- **Badge components** for visual indicators
+
+**Icon sources:** https://heroicons.com/
+
+---
+
+## Page Layout Pattern (MANDATORY!)
+
+**ALL pages MUST use PageWrapper component with correct props.**
+
+```jsx
+// WRONG - Never do this!
+return (
+  <div className="p-8">
+    <h1>My Page</h1>
+  </div>
+);
+
+// CORRECT - Always use PageWrapper
+return (
+  <PageWrapper
+    title="Page Title"
+    subtitle="Page description"
+    icon={<YourIcon />}
+    badge={<StatusBadge />}
+    actions={<Button>Add New</Button>}
+  >
+    {/* Page content goes here */}
+  </PageWrapper>
+);
+```
+
+**PageWrapper provides:**
+- Consistent header styling with icon
+- Max-width container (max-w-7xl)
+- Proper padding and spacing
+- Status badges
+- Action buttons in header
+- Responsive design
+- Dark mode support
+
+**Reference Examples:**
+- `src/pages/Entries.jsx` - Full CRUD page pattern
+- `src/pages/Dashboard.jsx` - Dashboard with metrics
+- `src/pages/StaffManagement.jsx` - Admin page pattern
+
+---
+
+## Form Input Pattern (NO WRAPPERS!)
+
+**DO NOT wrap simple inputs in FormField!**
+
+```jsx
+// WRONG - Unnecessary wrapper
+<FormField label="Name" required>
+  <Input value={name} onChange={e => setName(e.target.value)} />
+</FormField>
+
+// CORRECT - Direct label + input
+<div>
+  <label className="block text-sm font-medium text-gray-700 mb-2">
+    Name <span className="text-red-500">*</span>
+  </label>
+  <Input
+    value={name}
+    onChange={e => setName(e.target.value)}
+    placeholder="Enter name"
+  />
+</div>
+```
+
+**FormField is ONLY for complex form layouts inside FormSection.**
+
+**For simple modals/forms:**
+- Use plain `<label>` + component
+- Use `<div>` for spacing (`space-y-4`)
+- Keep it simple and direct
+
+---
+
+## Auto-Generate Names from Display Names
+
+**ALWAYS auto-generate technical names from user-friendly input:**
+
+```jsx
+// CORRECT - Display name first, auto-generate logical name
+<Input
+  value={displayName}
+  onChange={(e) => {
+    const val = e.target.value;
+    setDisplayName(val);
+    // Auto-generate logical name
+    const sanitized = val.toLowerCase().replace(/[^a-z0-9]/g, '');
+    setLogicalName(sanitized);
+  }}
+  placeholder="My Field"
+/>
+```
+
+**Benefits:**
+- Better UX (user types once)
+- Prevents typos
+- Consistent naming
+- User can still override if needed
+
+**Apply to:**
+- Table names → Schema names
+- Field display names → Field logical names
+- Choice field labels → Logical names
+- Any user-facing → technical name conversion
+
+---
+
+**See also:** `.cursor/rules/CORE.mdc` for config-driven patterns

@@ -1,0 +1,12 @@
+{
+  "fieldName": "sk_region",
+  "displayName": "Branch Region",
+  "description": "Geographic regions for branch organization",
+  "options": [
+    { "value": 126480000, "label": "Central & Tobago" },
+    { "value": 126480001, "label": "N/A" },
+    { "value": 126480002, "label": "North" },
+    { "value": 126480003, "label": "South" }
+  ]
+}
+

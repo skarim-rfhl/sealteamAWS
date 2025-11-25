@@ -1,0 +1,196 @@
+/**
+ * @file AdvancedDataGrid.module.css - Styles for Excel-like data grid
+ */
+
+.gridContainer {
+  width: 100%;
+  background: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Dark mode */
+:global(.dark) .gridContainer {
+  background: #1f2937;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+:global(.dark) .toolbar {
+  border-color: #374151;
+  background: #111827;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.helpText {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+:global(.dark) .helpText {
+  color: #9ca3af;
+}
+
+/* Table Wrapper */
+.tableWrapper {
+  overflow: auto;
+  max-height: 600px;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  color: #374151;
+  background: #f3f4f6;
+  border-bottom: 2px solid #d1d5db;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+:global(.dark) .header {
+  color: #e5e7eb;
+  background: #1f2937;
+  border-color: #4b5563;
+}
+
+/* Row */
+.row {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  background: #f9fafb;
+}
+
+:global(.dark) .row {
+  border-color: #374151;
+}
+
+:global(.dark) .row:hover {
+  background: #1f2937;
+}
+
+/* Cells */
+.cell {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #111827;
+  border-right: 1px solid #e5e7eb;
+  cursor: pointer;
+  position: relative;
+  min-width: 120px;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global(.dark) .cell {
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+/* Selected cell */
+.cell.selected {
+  background: #dbeafe;
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+:global(.dark) .cell.selected {
+  background: #1e3a8a;
+  outline-color: #60a5fa;
+}
+
+/* Modified cell */
+.cell.modified {
+  background: #fef3c7;
+  border-left: 3px solid #f59e0b;
+}
+
+:global(.dark) .cell.modified {
+  background: #78350f;
+  border-color: #fbbf24;
+}
+
+/* Saved cell */
+.cell.saved {
+  background: #d1fae5;
+}
+
+:global(.dark) .cell.saved {
+  background: #064e3b;
+}
+
+/* Index cell */
+.indexCell {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  background: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+  text-align: center;
+  min-width: 50px;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+:global(.dark) .indexCell {
+  color: #9ca3af;
+  background: #111827;
+  border-color: #374151;
+}
+
+
+/* Input inside cell */
+.input {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid #3b82f6;
+  border-radius: 0.25rem;
+  background: white;
+  color: #111827;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+:global(.dark) .input {
+  background: #111827;
+  color: #f3f4f6;
+  border-color: #60a5fa;
+}
+
+.input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+

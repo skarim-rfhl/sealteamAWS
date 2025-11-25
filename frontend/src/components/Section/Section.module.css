@@ -1,0 +1,254 @@
+/**
+ * @file Section.module.css - Scoped styles for Section component
+ * @purpose Provide consistent section styling with variants and collapsible functionality
+ */
+
+.section {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #111827);
+  line-height: 1.75rem;
+  margin: 0 0 0.25rem 0;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #6b7280);
+  line-height: 1.25rem;
+  margin: 0;
+}
+
+/* Toggle Button */
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: none;
+  border-radius: 0.375rem;
+  color: var(--color-text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toggleButton:hover {
+  background-color: var(--color-bg-hover, #f3f4f6);
+  color: var(--color-text-primary, #111827);
+}
+
+.toggleButton:focus {
+  outline: 2px solid var(--color-primary, #1e99c6);
+  outline-offset: 2px;
+}
+
+.toggleIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.toggleIcon.collapsed {
+  transform: rotate(-90deg);
+}
+
+/* Content */
+.content {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Footer */
+.footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border, #e5e7eb);
+}
+
+/* Collapsible State */
+.collapsible .content {
+  transition: all 0.3s ease;
+}
+
+.collapsed .content {
+  max-height: 0;
+  opacity: 0;
+  margin-top: -1rem;
+}
+
+/* Variants */
+.default {
+  /* Default styling - no additional styles */
+}
+
+.card {
+  background-color: var(--color-bg-card, #ffffff);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.bordered {
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.filled {
+  background-color: var(--color-bg-secondary, #f9fafb);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+/* Sizes */
+.sm {
+  margin-bottom: 1rem;
+}
+
+.sm .header {
+  margin-bottom: 0.75rem;
+}
+
+.sm .title {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.sm .description {
+  font-size: 0.8125rem;
+}
+
+.sm.card,
+.sm.bordered,
+.sm.filled {
+  padding: 1rem;
+}
+
+.md {
+  /* Medium size - default styling */
+}
+
+.lg {
+  margin-bottom: 3rem;
+}
+
+.lg .header {
+  margin-bottom: 1.5rem;
+}
+
+.lg .title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.lg .description {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.lg.card,
+.lg.bordered,
+.lg.filled {
+  padding: 2rem;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .title {
+    color: var(--color-text-primary-dark, #f9fafb);
+  }
+  
+  .description {
+    color: var(--color-text-secondary-dark, #9ca3af);
+  }
+  
+  .toggleButton {
+    color: var(--color-text-secondary-dark, #9ca3af);
+  }
+  
+  .toggleButton:hover {
+    background-color: var(--color-bg-hover-dark, #374151);
+    color: var(--color-text-primary-dark, #f9fafb);
+  }
+  
+  .footer {
+    border-top-color: var(--color-border-dark, #374151);
+  }
+  
+  .card {
+    background-color: var(--color-bg-card-dark, #1f2937);
+    border-color: var(--color-border-dark, #374151);
+  }
+  
+  .bordered {
+    border-color: var(--color-border-dark, #374151);
+  }
+  
+  .filled {
+    background-color: var(--color-bg-secondary-dark, #111827);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .section {
+    margin-bottom: 1.5rem;
+  }
+  
+  .header {
+    gap: 0.75rem;
+  }
+  
+  .title {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+  
+  .description {
+    font-size: 0.8125rem;
+  }
+  
+  .card,
+  .bordered,
+  .filled {
+    padding: 1rem;
+  }
+  
+  .lg.card,
+  .lg.bordered,
+  .lg.filled {
+    padding: 1.25rem;
+  }
+  
+  .toggleButton {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .toggleIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+}

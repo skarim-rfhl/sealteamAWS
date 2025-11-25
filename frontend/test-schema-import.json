@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "publisher": "sk_",
+  "description": "Test schema for Asset Tracking System",
+  "choiceFields": [
+    {
+      "logicalName": "assetstatus",
+      "displayName": "Asset Status",
+      "description": "Current status of the asset",
+      "options": [
+        { "value": 126480000, "label": "Active" },
+        { "value": 126480001, "label": "Retired" },
+        { "value": 126480002, "label": "In Maintenance" },
+        { "value": 126480003, "label": "Disposed" }
+      ]
+    },
+    {
+      "logicalName": "assetcategory",
+      "displayName": "Asset Category",
+      "description": "Type of asset",
+      "options": [
+        { "value": 126480000, "label": "IT Equipment" },
+        { "value": 126480001, "label": "Furniture" },
+        { "value": 126480002, "label": "Vehicles" },
+        { "value": 126480003, "label": "Office Equipment" },
+        { "value": 126480004, "label": "Tools" }
+      ]
+    },
+    {
+      "logicalName": "assetcondition",
+      "displayName": "Asset Condition",
+      "description": "Physical condition of the asset",
+      "options": [
+        { "value": 126480000, "label": "Excellent" },
+        { "value": 126480001, "label": "Good" },
+        { "value": 126480002, "label": "Fair" },
+        { "value": 126480003, "label": "Poor" }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "schemaName": "AssetManagement",
+      "displayName": "Asset",
+      "pluralName": "Assets",
+      "description": "Company asset tracking",
+      "fields": [
+        {
+          "schemaName": "assettag",
+          "displayName": "Asset Tag",
+          "type": "String",
+          "required": true,
+          "maxLength": 50
+        },
+        {
+          "schemaName": "assetname",
+          "displayName": "Asset Name",
+          "type": "String",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "schemaName": "serialnumber",
+          "displayName": "Serial Number",
+          "type": "String",
+          "required": false,
+          "maxLength": 100
+        },
+        {
+          "schemaName": "purchasedate",
+          "displayName": "Purchase Date",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "schemaName": "purchasevalue",
+          "displayName": "Purchase Value",
+          "type": "Decimal",
+          "required": false
+        },
+        {
+          "schemaName": "currentvalue",
+          "displayName": "Current Value",
+          "type": "Decimal",
+          "required": false
+        },
+        {
+          "schemaName": "warrantyexpiry",
+          "displayName": "Warranty Expiry",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "schemaName": "isinsured",
+          "displayName": "Is Insured",
+          "type": "Boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "schemaName": "AssetMaintenance",
+      "displayName": "Asset Maintenance Record",
+      "pluralName": "Asset Maintenance Records",
+      "description": "Maintenance and service records for assets",
+      "fields": [
+        {
+          "schemaName": "maintenancedate",
+          "displayName": "Maintenance Date",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "schemaName": "maintenancetype",
+          "displayName": "Maintenance Type",
+          "type": "String",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "schemaName": "description",
+          "displayName": "Description",
+          "type": "String",
+          "required": false,
+          "maxLength": 500
+        },
+        {
+          "schemaName": "cost",
+          "displayName": "Cost",
+          "type": "Decimal",
+          "required": false
+        },
+        {
+          "schemaName": "performedby",
+          "displayName": "Performed By",
+          "type": "String",
+          "required": false,
+          "maxLength": 200
+        }
+      ]
+    },
+    {
+      "schemaName": "AssetAssignment",
+      "displayName": "Asset Assignment",
+      "pluralName": "Asset Assignments",
+      "description": "Track who is using which asset",
+      "fields": [
+        {
+          "schemaName": "assignedto",
+          "displayName": "Assigned To",
+          "type": "String",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "schemaName": "assignmentdate",
+          "displayName": "Assignment Date",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "schemaName": "returndate",
+          "displayName": "Return Date",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "schemaName": "notes",
+          "displayName": "Notes",
+          "type": "String",
+          "required": false,
+          "maxLength": 500
+        }
+      ]
+    }
+  ]
+}
+
+

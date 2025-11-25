@@ -1,0 +1,221 @@
+/**
+ * @file DataTable.module.css - Styles for DataTable component
+ * @purpose Scoped styles for data table with headers, rows, and pagination
+ */
+
+/* Container */
+.container {
+  background-color: var(--color-background, #ffffff);
+  border: 1px solid var(--color-border-light, #d1d5db); /* Darker border for better visibility */
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+:global(.dark) .container {
+  background-color: var(--color-background-dark, #1f2937);
+  border-color: var(--color-border-dark, #374151);
+}
+
+/* Header Section */
+.header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border, #d1d5db); /* Darker border */
+  background-color: var(--color-background-alt, #ffffff); /* Pure white */
+}
+
+:global(.dark) .header {
+  background-color: var(--color-background-alt-dark, #111827);
+  border-bottom-color: var(--color-border-dark, #374151);
+}
+
+.headerContent {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem; /* Fixed height to prevent jumping */
+}
+
+.resultsCount {
+  justify-self: start;
+  min-width: 0; /* Allow text to wrap if needed */
+}
+
+.topPagination {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0; /* Allow content to shrink */
+}
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  min-width: 0; /* Allow content to shrink */
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text, #111827);
+  margin: 0;
+}
+
+:global(.dark) .title {
+  color: var(--color-text-dark, #f9fafb);
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+@media (min-width: 640px) {
+  .headerActions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.topPagination {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .topPagination {
+    margin-bottom: 0;
+  }
+}
+
+/* Table Wrapper (for responsive scroll) */
+.tableWrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border, #d1d5db);
+}
+
+:global(.dark) .table {
+  border-color: var(--color-border-dark, #4b5563);
+}
+
+/* Table Head */
+.thead {
+  background-color: var(--color-background-alt, #f3f4f6);
+  border-bottom: 2px solid var(--color-border, #d1d5db);
+}
+
+:global(.dark) .thead {
+  background-color: var(--color-background-dark, #1f2937);
+  border-bottom-color: var(--color-border-dark, #4b5563);
+}
+
+.th {
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text, #111827);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-right: 1px solid var(--color-border, #d1d5db);
+}
+
+.th:last-child {
+  border-right: none;
+}
+
+:global(.dark) .th {
+  color: var(--color-text-dark, #f9fafb);
+  border-right-color: var(--color-border-dark, #4b5563);
+}
+
+/* Table Body */
+.tbody {
+  background-color: var(--color-background, #ffffff);
+}
+
+:global(.dark) .tbody {
+  background-color: var(--color-background-dark, #1f2937);
+}
+
+/* Empty State Cell */
+.emptyCell {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.defaultEmpty {
+  color: var(--color-text-secondary, #6b7280);
+  font-size: 0.875rem;
+}
+
+:global(.dark) .defaultEmpty {
+  color: var(--color-text-secondary-dark, #9ca3af);
+}
+
+/* Footer Section */
+.footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border, #e5e7eb);
+  background-color: var(--color-background, #ffffff);
+}
+
+:global(.dark) .footer {
+  background-color: var(--color-background-dark, #1f2937);
+  border-top-color: var(--color-border-dark, #374151);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .th {
+    padding: 1rem;
+    font-size: 0.75rem;
+  }
+  
+  .emptyCell {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 1rem;
+  }
+  
+  .th {
+    padding: 0.75rem;
+  }
+  
+  .footer {
+    padding: 1rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,397 @@
+---
+description: "12 comprehensive technical guides (Dataverse, config-driven, performance, state, components, theme, charts, form-fields, form-styling, React best practices, bar charts, field addition). Load when: working on features, data operations, UI/components, forms, state/context, styling/theme, optimization, config changes, charts/InteractiveCharts, adding/modifying form fields, form styling/centering, focus management, event handlers, or when user references these systems."
+globs: src/**, configs/**, docs/**
+alwaysApply: false
+---
+# COMPREHENSIVE GUIDES - MANDATORY READING
+
+## 🚨 BEFORE ANY WORK: READ THE RELEVANT GUIDE
+
+**We have 12 comprehensive guides covering ALL critical systems.**
+
+**These are NOT optional - they're MANDATORY for quality work!**
+
+---
+
+## 📚 The 12 Comprehensive Guides
+
+### 1. **DATAVERSE-COMPLETE-GUIDE.md** 🔥
+**When:** ANY Dataverse work (CRUD, queries, choice fields)
+
+**Covers:**
+- Data flow (Dataverse → UI)
+- Choice field transformation (THE #1 issue!)
+- Field mappings
+- Service layer
+- Common patterns
+- Troubleshooting
+
+**Location:** `docs/reference/DATAVERSE-COMPLETE-GUIDE.md`
+
+---
+
+### 2. **CONFIG-DRIVEN-COMPLETE-GUIDE.md** 🔥
+**When:** Adding features, rebranding, changing app values
+
+**Covers:**
+- Config structure
+- How to rebrand in 5 minutes
+- Config categories
+- Common patterns
+- Troubleshooting
+
+**Location:** `docs/reference/CONFIG-DRIVEN-COMPLETE-GUIDE.md`
+
+---
+
+### 3. **PERFORMANCE-OPTIMIZATION-GUIDE.md** 🔥
+**When:** Optimizing, fixing lag, handling large datasets
+
+**Covers:**
+- State management strategy
+- Optimistic updates
+- Smart refresh patterns
+- React performance (useMemo, useCallback)
+- Large dataset strategies
+
+**Location:** `docs/reference/PERFORMANCE-OPTIMIZATION-GUIDE.md`
+
+---
+
+### 4. **STATE-MANAGEMENT-GUIDE.md** 🔥
+**When:** Using context, adding state, fixing re-renders
+
+**Covers:**
+- Multi-context architecture
+- Using each context (Auth, Theme, Notification, Data)
+- Adding new state
+- Best practices
+- Common patterns
+
+**Location:** `docs/reference/STATE-MANAGEMENT-GUIDE.md`
+
+---
+
+### 5. **COMPONENT-SYSTEM-GUIDE.md** 🔥
+**When:** Building UI, using components, adding forms
+
+**Covers:**
+- 60+ component library
+- Component categories
+- Props & usage examples
+- Best practices
+- Common patterns
+
+**Location:** `docs/reference/COMPONENT-SYSTEM-GUIDE.md`
+
+---
+
+### 6. **THEME-SYSTEM-GUIDE.md** 🔥
+**When:** Styling, colors, dark mode, theming
+
+**Covers:**
+- Theme architecture
+- Using theme system
+- Customizing colors
+- Dark mode support
+- Best practices
+
+**Location:** `docs/reference/THEME-SYSTEM-GUIDE.md`
+
+---
+
+### 7. **INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md** 🔥🔥
+**When:** ANY work on InteractiveCharts.jsx or adding/modifying charts
+
+**Covers:**
+- Working chart implementation patterns (4-step process)
+- Data processing patterns (EXACT COPY FROM WORKING CHARTS)
+- Click handler patterns for cross-filtering
+- Selection state integration
+- useMemo dependencies (critical for filters)
+- What made charts succeed vs fail
+- How to guarantee success every time
+
+**Location:** `docs/guides/development/INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md`
+
+**⚠️ CRITICAL:** This is the MOST VIOLATED rule. AI always tries to "simplify" or "optimize" charts, breaking filters. **READ THIS GUIDE FIRST OR FILTERS WON'T WORK!**
+
+---
+
+### 8. **FORM-FIELD-CHECKLIST.md** 🔥 **NEW!**
+**When:** Adding/modifying ANY form field in AddEntry, EditEntry, or CRUD forms
+
+**Covers:**
+- The 8 touchpoints EVERY field needs
+- Text, Choice, DateTime, TextMulti field patterns
+- Real bug examples (supervisor fields, choice fields)
+- Testing checklist
+- Debugging guide
+- Quick reference card
+
+**Location:** `docs/reference/FORM-FIELD-CHECKLIST.md`
+
+**⚠️ CRITICAL:** Missing even ONE touchpoint causes silent data loss or errors. **USE THE CHECKLIST!**
+
+---
+
+### 9. **FORM-FIELD-STYLING-GUIDE.md** 🔥 **NEW!**
+**When:** Styling form fields, centering text, fixing field alignment issues
+
+**Covers:**
+- Text input centering (padding + text-align approach)
+- Textarea centering (line-height matching height)
+- Dropdown container centering (flexbox approach)
+- Common mistakes to avoid (wrong centering methods)
+- Cross-browser compatibility
+- Debugging guide for alignment issues
+- Visual testing checklist
+
+**Location:** `docs/reference/FORM-FIELD-STYLING-GUIDE.md`
+
+**⚠️ CRITICAL:** Different field types need different centering approaches. **READ THIS BEFORE STYLING FIELDS!**
+
+---
+
+### 11. **FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md** 🔥🔥🔥 **CRITICAL!**
+**When:** Adding/modifying fields or tables to the system
+
+**Covers:**
+- Complete 10-step field addition lifecycle
+- Data flow from Dataverse → UI → Dataverse
+- Field type patterns (Text, Choice, DateTime, Lookup, Decimal, TextMulti)
+- Table addition process
+- Validation & testing checklist
+- Real-world examples (supervisor fields case study)
+- AI automation tools and scripts
+
+**Location:** `docs/reference/FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md`
+
+**⚠️ CRITICAL:** Missing even ONE step causes silent data loss! This is the MOST IMPORTANT guide for field additions.
+
+---
+
+### 12. **FIELD-ADDITION-QUICK-REF.md** 🔥 **NEW!**
+**When:** Quick reference during field addition process
+
+**Covers:**
+- 10-step checklist in table format
+- Code templates for each step
+- Common mistakes and fixes
+- Quick validation commands
+- Field type quick reference
+- Success indicators
+
+**Location:** `docs/reference/FIELD-ADDITION-QUICK-REF.md`
+
+**⚠️ CRITICAL:** Use this for quick reference, but always follow the complete guide for implementation.
+
+---
+
+---
+
+## ⚡ Quick Rules
+
+### Before ANY Work:
+
+```
+Working on Dataverse?       → Read DATAVERSE-COMPLETE-GUIDE.md
+Adding a feature?           → Read CONFIG-DRIVEN-COMPLETE-GUIDE.md
+Optimizing performance?     → Read PERFORMANCE-OPTIMIZATION-GUIDE.md
+Using context/state?        → Read STATE-MANAGEMENT-GUIDE.md
+Building UI?                → Read COMPONENT-SYSTEM-GUIDE.md
+Changing colors/theme?      → Read THEME-SYSTEM-GUIDE.md
+Adding/modifying charts?    → Read INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md (CRITICAL!)
+Adding/modifying form fields? → Read FORM-FIELD-CHECKLIST.md (8 TOUCHPOINTS!)
+Styling/centering form fields? → Read FORM-FIELD-STYLING-GUIDE.md (FIELD-SPECIFIC APPROACHES!)
+Focus/event management?     → Read REACT-BEST-PRACTICES.mdc (SIMPLICITY FIRST!)
+Adding new fields/tables?   → Read FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md (10 STEPS!)
+```
+
+### User Reports Bug:
+
+```
+Dataverse bug?      → Check TROUBLESHOOTING-QUICK.md first
+                    → Then DATAVERSE-COMPLETE-GUIDE.md
+Form fields not writing? → READ FORM-FIELD-CHECKLIST.md IMMEDIATELY!
+Form fields not centered? → READ FORM-FIELD-STYLING-GUIDE.md IMMEDIATELY!
+Performance issue?  → Check PERFORMANCE-OPTIMIZATION-GUIDE.md
+State issue?        → Check STATE-MANAGEMENT-GUIDE.md
+UI issue?           → Check COMPONENT-SYSTEM-GUIDE.md
+Theme issue?        → Check THEME-SYSTEM-GUIDE.md
+Chart filters broken? → READ INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md IMMEDIATELY!
+Focus/event issues? → READ REACT-BEST-PRACTICES.mdc IMMEDIATELY!
+Field addition issues? → READ FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md IMMEDIATELY!
+```
+
+---
+
+## 🎯 Enforcement Rules
+
+### Rule 1: Check Docs BEFORE Coding
+
+```
+❌ WRONG Workflow:
+User: "Add CSV export"
+AI: [Starts coding immediately]
+
+✅ CORRECT Workflow:
+User: "Add CSV export"
+AI: "Reading CONFIG-DRIVEN-COMPLETE-GUIDE.md first..."
+AI: [Reads guide, understands patterns, then codes]
+```
+
+### Rule 2: Apply Documented Patterns
+
+```
+❌ WRONG:
+AI creates new pattern that differs from docs
+
+✅ CORRECT:
+AI follows exact patterns from comprehensive guides
+```
+
+### Rule 3: Reference Guides in Explanations
+
+```
+❌ WRONG:
+"I added the feature"
+
+✅ CORRECT:
+"I added the feature following the pattern in CONFIG-DRIVEN-COMPLETE-GUIDE.md (Adding New Feature section)"
+```
+
+---
+
+## 📋 Checklist Template
+
+**Before ANY code changes:**
+
+- [ ] Identified which system I'm modifying
+- [ ] Read relevant comprehensive guide
+- [ ] Understood documented patterns
+- [ ] Checked for existing implementations
+- [ ] Ready to apply documented pattern
+
+**After code changes:**
+
+- [ ] Followed documented pattern
+- [ ] No hardcoded values (if config work)
+- [ ] No direct imports (if component work)
+- [ ] Optimistic updates (if CRUD)
+- [ ] Choice fields transformed (if Dataverse)
+- [ ] Build passes
+- [ ] Referenced guide in commit message
+
+---
+
+## 🚨 Common Mistakes (AVOID THESE!)
+
+### Mistake 1: Not Reading Docs
+
+```
+❌ AI adds Dataverse code without reading DATAVERSE-COMPLETE-GUIDE.md
+   Result: Choice fields show numbers, not text
+
+✅ AI reads guide first, knows to transform choice fields
+   Result: Choice fields show proper labels
+```
+
+### Mistake 2: Inventing New Patterns
+
+```
+❌ AI creates unique solution that differs from project patterns
+   Result: Inconsistent codebase, harder to maintain
+
+✅ AI follows documented patterns from guides
+   Result: Consistent, maintainable code
+```
+
+### Mistake 3: Hardcoding Values
+
+```
+❌ AI hardcodes table names, colors, messages in components
+   Result: Can't rebrand easily
+
+✅ AI reads CONFIG-DRIVEN-COMPLETE-GUIDE.md, uses config
+   Result: Rebrand in 5 minutes by changing config
+```
+
+---
+
+## 💡 Pro Tips
+
+### Tip 1: Scan Guide Headers First
+
+**Don't read entire guide every time!**
+
+1. Open relevant guide
+2. Scan section headers
+3. Find relevant section
+4. Read that section
+5. Apply pattern
+
+**Example:**
+```
+User: "Staff table shows numbers"
+AI: Opens DATAVERSE-COMPLETE-GUIDE.md
+AI: Scans headers, finds "Choice Fields: The Killer Issue"
+AI: Reads that section
+AI: Applies transformation pattern
+AI: ✅ Fixed!
+```
+
+### Tip 2: Use TROUBLESHOOTING-QUICK.md First
+
+**For bug reports, always check quick reference first:**
+
+1. Check `docs/reference/TROUBLESHOOTING-QUICK.md`
+2. If found: Apply fix
+3. If not found: Check relevant complete guide
+
+**Saves time!**
+
+### Tip 3: Cross-Reference
+
+**Guides reference each other:**
+
+```
+Working on state + performance?
+→ Read STATE-MANAGEMENT-GUIDE.md
+→ Then PERFORMANCE-OPTIMIZATION-GUIDE.md
+→ Apply both patterns together
+```
+
+---
+
+## ✅ Success Indicators
+
+**You know you're doing it right when:**
+
+- ✅ You reference guide sections in explanations
+- ✅ Patterns match documented patterns exactly
+- ✅ No custom solutions that differ from guides
+- ✅ Config-driven (no hardcoded values)
+- ✅ Optimistic updates implemented
+- ✅ Choice fields transformed
+- ✅ Components imported from index
+- ✅ Dark mode supported
+
+---
+
+## 🎯 Remember
+
+**These guides exist because:**
+1. We solved these problems already
+2. Patterns are battle-tested
+3. Consistency matters
+4. Future AI sessions need guidance
+5. Developers (human & AI) need reference
+
+**Don't reinvent the wheel - use the guides!**
+
+---
+
+**Last Updated:** 2025-10-11  
+**Maintained By:** Project Team  
+**Status:** ✅ ENFORCED - These rules are ALWAYS active

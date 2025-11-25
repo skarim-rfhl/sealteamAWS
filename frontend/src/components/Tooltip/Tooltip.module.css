@@ -1,0 +1,199 @@
+/**
+ * @file Tooltip.module.css - Scoped styles for Tooltip component
+ * @purpose Provide consistent tooltip styling with positioning and animations
+ */
+
+.tooltipContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: inline-block;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.tooltip.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.content {
+  background-color: var(--color-bg-tooltip, #1f2937);
+  color: var(--color-text-tooltip, #f9fafb);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+}
+
+/* Position-specific arrow styles */
+.tooltip.top .arrow {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-top-color: var(--color-bg-tooltip, #1f2937);
+}
+
+.tooltip.bottom .arrow {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-color: var(--color-bg-tooltip, #1f2937);
+}
+
+.tooltip.left .arrow {
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left-color: var(--color-bg-tooltip, #1f2937);
+}
+
+.tooltip.right .arrow {
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-right-color: var(--color-bg-tooltip, #1f2937);
+}
+
+/* Variants */
+.default {
+  /* Default styling - already applied above */
+}
+
+.dark .content {
+  background-color: var(--color-bg-tooltip-dark, #111827);
+  color: var(--color-text-tooltip-dark, #f9fafb);
+}
+
+.dark.top .arrow {
+  border-top-color: var(--color-bg-tooltip-dark, #111827);
+}
+
+.dark.bottom .arrow {
+  border-bottom-color: var(--color-bg-tooltip-dark, #111827);
+}
+
+.dark.left .arrow {
+  border-left-color: var(--color-bg-tooltip-dark, #111827);
+}
+
+.dark.right .arrow {
+  border-right-color: var(--color-bg-tooltip-dark, #111827);
+}
+
+.light .content {
+  background-color: var(--color-bg-tooltip-light, #ffffff);
+  color: var(--color-text-tooltip-light, #374151);
+  border: 1px solid var(--color-border-tooltip, #e5e7eb);
+}
+
+.light.top .arrow {
+  border-top-color: var(--color-bg-tooltip-light, #ffffff);
+}
+
+.light.bottom .arrow {
+  border-bottom-color: var(--color-bg-tooltip-light, #ffffff);
+}
+
+.light.left .arrow {
+  border-left-color: var(--color-bg-tooltip-light, #ffffff);
+}
+
+.light.right .arrow {
+  border-right-color: var(--color-bg-tooltip-light, #ffffff);
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .content {
+    background-color: var(--color-bg-tooltip-dark, #111827);
+    color: var(--color-text-tooltip-dark, #f9fafb);
+  }
+  
+  .top .arrow {
+    border-top-color: var(--color-bg-tooltip-dark, #111827);
+  }
+  
+  .bottom .arrow {
+    border-bottom-color: var(--color-bg-tooltip-dark, #111827);
+  }
+  
+  .left .arrow {
+    border-left-color: var(--color-bg-tooltip-dark, #111827);
+  }
+  
+  .right .arrow {
+    border-right-color: var(--color-bg-tooltip-dark, #111827);
+  }
+  
+  .light .content {
+    background-color: var(--color-bg-tooltip-light-dark, #374151);
+    color: var(--color-text-tooltip-light-dark, #f9fafb);
+    border-color: var(--color-border-tooltip-dark, #4b5563);
+  }
+  
+  .light.top .arrow {
+    border-top-color: var(--color-bg-tooltip-light-dark, #374151);
+  }
+  
+  .light.bottom .arrow {
+    border-bottom-color: var(--color-bg-tooltip-light-dark, #374151);
+  }
+  
+  .light.left .arrow {
+    border-left-color: var(--color-bg-tooltip-light-dark, #374151);
+  }
+  
+  .light.right .arrow {
+    border-right-color: var(--color-bg-tooltip-light-dark, #374151);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .content {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.625rem;
+    max-width: 250px;
+  }
+  
+  .arrow {
+    border-width: 3px;
+  }
+  
+  .tooltip.top .arrow {
+    bottom: -6px;
+  }
+  
+  .tooltip.bottom .arrow {
+    top: -6px;
+  }
+  
+  .tooltip.left .arrow {
+    right: -6px;
+  }
+  
+  .tooltip.right .arrow {
+    left: -6px;
+  }
+}

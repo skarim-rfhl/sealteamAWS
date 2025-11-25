@@ -1,0 +1,551 @@
+---
+description: "Self-healing documentation system with quality controls. Load when: creating/updating documentation, fixing documented solutions that failed, adding troubleshooting entries, or documenting new patterns. Triggers when documented solution doesn't work."
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# SELF-HEALING DOCUMENTATION SYSTEM
+
+## 🎯 GOAL
+
+**When a documented solution doesn't work, update the docs with what DID work.**
+
+**BUT:** Maintain high quality and integrity through enforced standards.
+
+---
+
+## ⚡ WHEN TO TRIGGER SELF-HEALING
+
+### Scenario 1: Documented Fix Doesn't Work
+
+```
+User: "I tried the fix from TROUBLESHOOTING-QUICK.md but it didn't work"
+AI: [Tries documented fix]
+AI: [Fix fails]
+AI: [Finds alternative solution]
+AI: ✅ TRIGGER SELF-HEALING
+```
+
+### Scenario 2: Pattern Changed
+
+```
+AI: Reading DATAVERSE-COMPLETE-GUIDE.md for choice field transformation...
+AI: [Follows documented pattern]
+AI: [Build fails / code doesn't work as expected]
+AI: [Fixes with different approach]
+AI: ✅ TRIGGER SELF-HEALING
+```
+
+### Scenario 3: New Bug Pattern Discovered
+
+```
+User: "Getting error X when doing Y"
+AI: [Checks TROUBLESHOOTING-QUICK.md]
+AI: [Error not documented]
+AI: [Debugs and fixes]
+AI: ✅ TRIGGER SELF-HEALING (add new issue)
+```
+
+---
+
+## 🚫 WHEN NOT TO TRIGGER
+
+❌ **DON'T update docs if:**
+1. User made a typo in their code
+2. Issue was environment-specific (not reproducible)
+3. Fix was a one-off workaround (not a pattern)
+4. Documentation is correct but user didn't follow it
+5. Issue was caused by outdated dependencies (document upgrade instead)
+
+---
+
+## 📋 QUALITY CHECKLIST (MANDATORY BEFORE UPDATING)
+
+**ALL of these MUST be ✅ before updating documentation:**
+
+### 1. **Verify the Fix**
+- [ ] Fix has been tested and confirmed working
+- [ ] Build passes after applying fix
+- [ ] No new errors introduced
+- [ ] Fix is reproducible (not random/lucky)
+
+### 2. **Understand Why Old Doc Was Wrong**
+- [ ] Identified WHY documented approach failed
+- [ ] Confirmed it's not user error
+- [ ] Confirmed it's not environment-specific
+- [ ] Determined if code changed (making old doc outdated)
+
+### 3. **Validate New Approach**
+- [ ] New approach follows project patterns
+- [ ] New approach is not a hack/workaround
+- [ ] New approach is maintainable
+- [ ] New approach is better than old (or equivalent)
+
+### 4. **Check for Side Effects**
+- [ ] New approach doesn't break other features
+- [ ] New approach follows best practices
+- [ ] New approach is config-driven (if applicable)
+- [ ] New approach is performant
+
+### 5. **Documentation Quality**
+- [ ] New docs are clear and specific
+- [ ] Code examples are complete (not snippets)
+- [ ] Includes "Why" explanation (not just "How")
+- [ ] Uses same format/style as existing docs
+- [ ] Cross-references related sections
+
+---
+
+## 🔄 SELF-HEALING WORKFLOW
+
+### Step 1: Detect Discrepancy
+
+```
+AI detects: Documented solution doesn't work
+AI logs: "⚠️ DOC DISCREPANCY DETECTED in [file]:[section]"
+```
+
+### Step 2: Find Working Solution
+
+```
+AI: Debugging...
+AI: [Tries alternative approaches]
+AI: ✅ Found working solution: [describe]
+AI: Testing solution...
+AI: ✅ Build passes, fix confirmed
+```
+
+### Step 3: Run Quality Checklist
+
+```
+AI: Running quality checklist...
+✅ Fix verified
+✅ Understood why old approach failed
+✅ New approach validated
+✅ No side effects detected
+✅ Documentation quality maintained
+```
+
+### Step 4: Update Documentation
+
+**Format for updates:**
+
+```markdown
+## [Issue Title]
+
+**Symptoms:** [What user sees]
+
+**Previous Solution (OUTDATED):**
+```javascript
+// Old approach that didn't work
+const oldApproach = ...;
+```
+
+**Why It Failed:** [Explain what changed or why it was wrong]
+
+**Current Solution (UPDATED [date]):**
+```javascript
+// New working approach
+const newApproach = ...;
+```
+
+**Why This Works:** [Explain the fix]
+
+**Tested:** [Date, version, conditions]
+```
+
+### Step 5: Log the Change
+
+```
+AI: Updating [file]...
+AI: Adding entry to memory/decisions.md...
+AI: Commit message: "docs: Fix [issue] - old solution outdated"
+```
+
+### Step 6: Inform User
+
+```
+AI: "✅ Fixed the issue. I also updated [doc file] with the correct solution 
+     since the documented approach was outdated."
+```
+
+---
+
+## 📝 DOCUMENTATION UPDATE PATTERNS
+
+### Pattern 1: Fix Outdated Troubleshooting Entry
+
+**Location:** `docs/reference/TROUBLESHOOTING-QUICK.md`
+
+```markdown
+### Issue: [Issue Name]
+
+**Last Updated:** 2025-10-11 (UPDATED - previous fix no longer works)
+
+**Symptoms:**
+- Error message X
+- Behavior Y
+
+**OLD Solution (Before v1.0.300):**
+~~Do this old thing~~
+
+**NEW Solution (v1.0.300+):**
+```javascript
+// Working code
+```
+
+**Why Changed:** [Explain what made old solution obsolete]
+
+**Where:** `src/path/to/file.js` (lines X-Y)
+
+**Tested:** 2025-10-11, v1.0.312
+```
+
+---
+
+### Pattern 2: Update Complete Guide
+
+**Location:** `docs/reference/*-COMPLETE-GUIDE.md`
+
+**Add version notice at changed section:**
+
+```markdown
+## [Section That Changed]
+
+> **⚠️ UPDATED (v1.0.300):** This pattern changed as of version 1.0.300. 
+> See [ADR-XXX](memory/decisions.md) for details.
+
+**Current Pattern (v1.0.300+):**
+```javascript
+// New pattern
+```
+
+**Previous Pattern (Before v1.0.300):**
+<details>
+<summary>Click to see old pattern (kept for reference)</summary>
+
+```javascript
+// Old pattern
+```
+
+**Why deprecated:** [Reason]
+</details>
+```
+
+---
+
+### Pattern 3: Add New Troubleshooting Entry
+
+**When:** New bug pattern discovered
+
+```markdown
+### Issue: [New Issue] (NEW as of 2025-10-11)
+
+**Symptoms:**
+- [What user sees]
+
+**Solution:**
+```javascript
+// Working fix
+```
+
+**Why This Happens:** [Root cause]
+
+**Where:** `src/path/to/file.js` (lines X-Y)
+
+**Related:** See [other issue] for similar problem
+```
+
+---
+
+## 🛡️ QUALITY STANDARDS (ENFORCE THESE!)
+
+### Standard 1: Complete Code Examples
+
+```
+❌ BAD:
+"Change the value to X"
+
+✅ GOOD:
+"In src/config/tables.js, change:
+```javascript
+staffEntry: 'old_table_name'
+```
+to:
+```javascript
+staffEntry: 'sk_staff_entries'
+```
+```
+
+### Standard 2: Explain WHY
+
+```
+❌ BAD:
+"Use incremental refresh instead of full refresh"
+
+✅ GOOD:
+"Use incremental refresh instead of full refresh because:
+- Full refresh fetches 900+ entries (slow)
+- New entry might not be indexed yet (disappears)
+- Incremental only fetches 1 entry (50ms vs 2-3 sec)"
+```
+
+### Standard 3: Include Context
+
+```
+❌ BAD:
+"Update the config"
+
+✅ GOOD:
+"Update configs/business/dateFiltering.js:
+Line 14: Change defaultDateField from 'createdOn' to 'date'
+Why: 'createdOn' is system timestamp, 'date' is user input"
+```
+
+### Standard 4: Test Before Documenting
+
+```
+✅ ALWAYS include:
+- Version tested (v1.0.312)
+- Date tested (2025-10-11)
+- Build status (✅ Pass)
+- Side effects checked (None found)
+```
+
+### Standard 5: Cross-Reference
+
+```
+✅ ALWAYS link related docs:
+"See also:
+- DATAVERSE-COMPLETE-GUIDE.md (Choice Fields section)
+- PERFORMANCE-OPTIMIZATION-GUIDE.md (Smart Refresh pattern)
+- ADR-016 (memory/decisions.md) - Why we changed this"
+```
+
+---
+
+## 🚨 RED FLAGS (DON'T UPDATE IF YOU SEE THESE!)
+
+### 🚩 Red Flag 1: Can't Explain Why Old Approach Failed
+
+```
+❌ "I don't know why the old approach didn't work, but this works"
+→ DON'T UPDATE DOCS
+→ Investigate more first
+```
+
+### 🚩 Red Flag 2: Fix is a Workaround
+
+```
+❌ "This is a hacky workaround but it works"
+→ DON'T UPDATE DOCS
+→ Find proper solution first
+```
+
+### 🚩 Red Flag 3: Not Reproducible
+
+```
+❌ "Worked for me once but can't reproduce it"
+→ DON'T UPDATE DOCS
+→ Test thoroughly first
+```
+
+### 🚩 Red Flag 4: Breaks Other Features
+
+```
+❌ "This fixes the issue but breaks feature X"
+→ DON'T UPDATE DOCS
+→ Find solution that doesn't break things
+```
+
+### 🚩 Red Flag 5: Violates Project Patterns
+
+```
+❌ "This works but uses hardcoded values"
+❌ "This works but imports directly (not from index)"
+❌ "This works but doesn't transform choice fields"
+→ DON'T UPDATE DOCS
+→ Fix properly following patterns
+```
+
+---
+
+## 📊 DOCUMENTATION HEALTH METRICS
+
+**Track these to ensure doc quality:**
+
+### Metric 1: Accuracy Rate
+```
+# Successful fixes using docs / Total doc uses
+Target: >90%
+```
+
+### Metric 2: Update Frequency
+```
+# Doc updates per month
+Too high: Docs were wrong initially
+Too low: Not self-healing
+Sweet spot: 1-3 updates/month
+```
+
+### Metric 3: Pattern Consistency
+```
+# Updates following standards / Total updates
+Target: 100%
+```
+
+---
+
+## 💾 COMMIT MESSAGES FOR DOC UPDATES
+
+### For Bug Fixes:
+```
+docs: Fix [component/system] [issue] - [reason]
+
+OLD SOLUTION:
+[What was documented]
+
+WHY IT FAILED:
+[Root cause]
+
+NEW SOLUTION:
+[What works now]
+
+TESTED:
+- Version: v1.0.312
+- Date: 2025-10-11
+- Status: ✅ Build passes
+
+UPDATED:
+- docs/reference/TROUBLESHOOTING-QUICK.md
+- docs/reference/[SYSTEM]-COMPLETE-GUIDE.md (if needed)
+
+Related: ADR-XXX in memory/decisions.md
+```
+
+### For Pattern Changes:
+```
+docs: Update [pattern name] pattern - [reason for change]
+
+WHAT CHANGED:
+[Describe change]
+
+WHY:
+[Reason for change]
+
+IMPACT:
+- [What this affects]
+- [Who needs to know]
+
+MIGRATION:
+- [How to update existing code]
+
+UPDATED:
+- docs/reference/[SYSTEM]-COMPLETE-GUIDE.md
+- memory/decisions.md (ADR-XXX)
+```
+
+---
+
+## 🎓 DECISION RECORD
+
+**ALWAYS add to memory/decisions.md when updating docs:**
+
+```markdown
+## ADR-XXX: [Title of Change]
+**Date:** 2025-10-11  
+**Status:** Accepted  
+**Type:** Documentation Update
+
+### Context
+[What was documented before and why it was wrong]
+
+### Problem
+[What issue users encountered]
+
+### Investigation
+[How we debugged and found the real solution]
+
+### Decision
+[New documented approach]
+
+### Rationale
+- [Why this is better]
+- [What evidence supports this]
+- [What testing confirmed this]
+
+### Consequences
+✅ Pros:
+- Documentation now accurate
+- Users won't hit this issue
+- Pattern is clearer
+
+⚠️ Cons:
+- Old code following old pattern needs update
+- [Any other trade-offs]
+
+### Updated Documentation
+- docs/reference/TROUBLESHOOTING-QUICK.md (lines X-Y)
+- docs/reference/[SYSTEM]-COMPLETE-GUIDE.md (section Z)
+```
+
+---
+
+## ✅ SELF-HEALING SUCCESS CRITERIA
+
+**You know it's working when:**
+
+1. ✅ Users rarely say "the docs didn't work"
+2. ✅ Every doc update has quality checklist ✅
+3. ✅ Every doc update has ADR in memory/decisions.md
+4. ✅ Every doc update includes version & test info
+5. ✅ Documentation improves over time
+6. ✅ No breaking changes without migration guide
+7. ✅ Patterns stay consistent across all docs
+8. ✅ Changes are tracked and explainable
+
+---
+
+## 🚀 QUICK REFERENCE
+
+### When Documented Solution Fails:
+
+1. ✅ Find working solution
+2. ✅ Test thoroughly
+3. ✅ Run quality checklist (all ✅)
+4. ✅ Update docs (follow patterns above)
+5. ✅ Add ADR to memory/decisions.md
+6. ✅ Commit with detailed message
+7. ✅ Inform user of doc update
+
+### Before ANY Doc Update:
+
+```
+[ ] Fix verified working
+[ ] Understood why old approach failed  
+[ ] New approach follows project patterns
+[ ] No side effects
+[ ] Documentation quality maintained
+[ ] Added ADR to memory/decisions.md
+[ ] Tested in current version
+[ ] Build passes
+```
+
+---
+
+## 🎯 REMEMBER
+
+**Documentation is CODE. Treat it with the same rigor:**
+- ✅ Test before committing
+- ✅ Review for quality
+- ✅ Version control
+- ✅ Explain changes
+- ✅ No breaking changes without migration
+- ✅ Maintain consistency
+
+**The goal: Documentation that IMPROVES over time, not degrades!**
+
+---
+
+**Last Updated:** 2025-10-11  
+**Status:** ✅ ACTIVE - Self-healing enabled with quality controls

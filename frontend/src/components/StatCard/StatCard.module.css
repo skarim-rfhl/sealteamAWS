@@ -1,0 +1,218 @@
+/**
+ * StatCard.module.css - Scoped styles for StatCard component
+ * Uses CSS Modules for component-scoped styling (no global conflicts)
+ */
+
+.card {
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  border: 2px solid #e5e7eb;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
+}
+
+/* Clickable card state */
+.card.clickable {
+  cursor: pointer;
+}
+
+.card.clickable:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .card.clickable:hover {
+    border-color: #4b5563;
+  }
+}
+
+/* Loading state */
+.card.loading {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Active/selected state */
+.card.active {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  .card.active {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Content wrapper */
+.content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Icon container */
+.iconContainer {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Value (main metric) */
+.value {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* Label */
+.label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #374151;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+  .label {
+    color: #d1d5db;
+  }
+}
+
+/* Description */
+.description {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  .description {
+    color: #9ca3af;
+  }
+}
+
+/* Footer text */
+.footer {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .footer {
+    color: #9ca3af;
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 9999px;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .value {
+    font-size: 1.25rem;
+  }
+
+  .iconContainer {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* ===== SIZE VARIANTS ===== */
+
+/* Default size (already defined above) */
+.default {
+  /* Uses default styles */
+}
+
+/* Compact size - Remove descriptions and tighten spacing */
+.compact {
+  padding: 1rem 1.25rem; /* Slightly reduced from 1.5rem */
+}
+
+.compact .iconContainer {
+  width: 2.5rem; /* Slightly reduced from 3rem */
+  height: 2.5rem; /* Slightly reduced from 3rem */
+}
+
+.compact .icon {
+  width: 1.25rem; /* Slightly reduced from 1.5rem */
+  height: 1.25rem; /* Slightly reduced from 1.5rem */
+}
+
+.compact .value {
+  font-size: 1.5rem; /* Match original size */
+  font-weight: 600; /* Match original weight */
+  margin: 0.25rem 0; /* Reduced from 0.5rem */
+}
+
+.compact .label {
+  font-size: 0.875rem; /* Match original size */
+  font-weight: 500; /* Reduced from 700 (bold) to 500 (medium) */
+  margin: 0.125rem 0; /* Reduced from 0.25rem */
+}
+
+/* Hide description in compact mode */
+.compact .description {
+  display: none;
+}
+
+.compact .footer {
+  font-size: 0.875rem; /* Keep original size */
+  margin-top: 0.25rem; /* Reduced from 0.5rem */
+}
+

@@ -1,0 +1,79 @@
+<!--
+  @file index.html - Root HTML template for RFHL Portal application
+  @purpose Serve as the static HTML shell for the React SPA (Single Page Application)
+  
+  @description
+  This is the entry point HTML file for the entire application. It provides the minimal
+  HTML structure required to bootstrap the React application. The React app is mounted
+  to the #root div element, and all content is dynamically rendered by React.
+  
+  Key features:
+  - Minimal static HTML (just a shell for React)
+  - Loads the main React entry point (src/main.jsx)
+  - Sets viewport for responsive mobile design
+  - Document title is dynamically updated by React from config
+  - Built by Vite into a single-file production bundle
+  
+  @build
+  During production build (npm run build):
+  - Vite bundles all JS/CSS into this single HTML file
+  - All assets are inlined (no external dependencies)
+  - Results in dist/index.html (deployable to Dataverse)
+  
+  @deployment
+  The built dist/index.html is deployed as a Web Resource in Dataverse:
+  - Path: WebResources/sk_ldc_portal.html
+  - Fully self-contained (no external file dependencies)
+  - Loads instantly within Dataverse iframe
+  
+  @see src/main.jsx - React application entry point
+  @see vite.config.js - Build configuration for single-file output
+  @see docs/LOCAL-DEVELOPMENT-GUIDE.md - Development setup
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <!-- Favicon: Uses RFHL logo from Web Resources -->
+    <link rel="icon" type="image/svg+xml" href="/rfhl_logo.svg" />
+    
+    <!-- Viewport for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Meta description for bookmarks and SEO -->
+    <meta name="description" content="RFHL Portal - Business application for data management and analytics powered by Microsoft Dataverse" />
+    
+    <!-- Theme color for mobile browsers (dynamically set from config) -->
+    <meta name="theme-color" content="#1e99c6" />
+    <!-- Note: This will be dynamically updated by React from config on app load -->
+    
+    <!-- Initial page title (updated dynamically by React from config) -->
+    <title>Loading Application...</title>
+  </head>
+  <body>
+    <!-- React mount point -->
+    <div id="root"></div>
+    
+    <!-- Polyfill: Global for Node.js libraries (amazon-cognito-identity-js) -->
+    <script>
+      // Must run before any module scripts
+      // Provide 'global' for Node.js libraries that expect it
+      if (typeof global === 'undefined') {
+        if (typeof globalThis !== 'undefined') {
+          globalThis.global = globalThis;
+        } else if (typeof window !== 'undefined') {
+          window.global = window;
+        } else if (typeof self !== 'undefined') {
+          self.global = self;
+        }
+      }
+    </script>
+    
+    <!-- React application entry point -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+

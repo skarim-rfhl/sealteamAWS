@@ -1,0 +1,6138 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "timestamp": "2025-10-20T07:15:39.539Z",
+    "source": "DataverseSchemaInspector",
+    "environment": "dataverse",
+    "solution": "LDC_Rejected",
+    "publisher": "sk",
+    "projectName": "LDC Portal",
+    "filters": {
+      "searchTerm": "",
+      "prefixFilter": "sk",
+      "solutionFilter": "LDC_Rejected",
+      "publisherName": "sk",
+      "solutionName": "LDC_Rejected"
+    }
+  },
+  "choiceFields": [
+    {
+      "logicalName": "sk_report_facilitytype",
+      "displayName": "Report_Facility Type",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Emails - MODIFIED LABEL"
+        },
+        {
+          "value": 126480001,
+          "label": "RBEC Appraisal Payments"
+        },
+        {
+          "value": 126480002,
+          "label": "Queries"
+        },
+        {
+          "value": 126480003,
+          "label": "Amendments"
+        },
+        {
+          "value": 126480004,
+          "label": "Batches"
+        },
+        {
+          "value": 126480005,
+          "label": "Project team requests"
+        },
+        {
+          "value": 126480006,
+          "label": "Audit Confirmation"
+        },
+        {
+          "value": 126480007,
+          "label": "Balance Report"
+        },
+        {
+          "value": 126480008,
+          "label": "Incoming"
+        },
+        {
+          "value": 126480009,
+          "label": "Outgoing"
+        },
+        {
+          "value": 126480010,
+          "label": "LIENS"
+        },
+        {
+          "value": 126480011,
+          "label": "FIRE - Lapsed"
+        },
+        {
+          "value": 126480012,
+          "label": "FIRE - Expired"
+        },
+        {
+          "value": 126480013,
+          "label": "MBS - Duplicate Vehicle#"
+        },
+        {
+          "value": 126480014,
+          "label": "LIFE - Lapsed"
+        },
+        {
+          "value": 126480015,
+          "label": "LIFE - Expired"
+        },
+        {
+          "value": 126480016,
+          "label": "MBS - Re-Registration"
+        },
+        {
+          "value": 126480017,
+          "label": "LIFE - Zero Face value"
+        },
+        {
+          "value": 126480018,
+          "label": "MBS - Greater than 2 Mths"
+        },
+        {
+          "value": 126480019,
+          "label": "RBL110L / RB110L Closed Loan Report"
+        },
+        {
+          "value": 126480020,
+          "label": "RBL230 / RB230 Automatic Transfer Exception"
+        },
+        {
+          "value": 126480021,
+          "label": "RBL 301"
+        },
+        {
+          "value": 126480022,
+          "label": "RBL 302"
+        },
+        {
+          "value": 126480023,
+          "label": "Filing"
+        },
+        {
+          "value": 126480024,
+          "label": "Certificate of Balance"
+        },
+        {
+          "value": 126480025,
+          "label": "Embassy Statement"
+        },
+        {
+          "value": 126480026,
+          "label": "Integrity Letter"
+        },
+        {
+          "value": 126480027,
+          "label": "Interest Paid Letter"
+        },
+        {
+          "value": 126480028,
+          "label": "Loan Detail Letter"
+        },
+        {
+          "value": 126480029,
+          "label": "Non-indebted Letter CC"
+        },
+        {
+          "value": 126480030,
+          "label": "Credit Card"
+        },
+        {
+          "value": 126480032,
+          "label": "Paid Out Letter"
+        },
+        {
+          "value": 126480033,
+          "label": "Probate Letter"
+        },
+        {
+          "value": 126480034,
+          "label": "Reference Letter"
+        },
+        {
+          "value": 126480035,
+          "label": "Settlement Letter"
+        },
+        {
+          "value": 126480036,
+          "label": "Standing Order"
+        },
+        {
+          "value": 126480037,
+          "label": "Credit Report"
+        },
+        {
+          "value": 126480038,
+          "label": "Account Verification"
+        },
+        {
+          "value": 126480039,
+          "label": "Personal Demand/Amortised Loan"
+        },
+        {
+          "value": 126480040,
+          "label": "Personal Ordinary Loan"
+        },
+        {
+          "value": 126480041,
+          "label": "Residential Bridging Loan"
+        },
+        {
+          "value": 126480042,
+          "label": "Residential Mortgage Loan"
+        },
+        {
+          "value": 126480043,
+          "label": "Commercial Bridging Loan"
+        },
+        {
+          "value": 126480044,
+          "label": "Commercial Demand/Amortized Loan"
+        },
+        {
+          "value": 126480045,
+          "label": "Commercial Ordinary Loan"
+        },
+        {
+          "value": 126480046,
+          "label": "Commercial Mortgage Loan"
+        },
+        {
+          "value": 126480047,
+          "label": "Staff Demand"
+        },
+        {
+          "value": 126480048,
+          "label": "Staff Bridging / Mortgage Loan"
+        },
+        {
+          "value": 126480049,
+          "label": "N/A"
+        },
+        {
+          "value": 126480050,
+          "label": "Staff report"
+        },
+        {
+          "value": 126480051,
+          "label": "snaps"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_firsttimesubmissionloanfundingonly",
+      "displayName": "First Time Submission (Loan funding ONLY)",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "1st"
+        },
+        {
+          "value": 126480001,
+          "label": "2nd "
+        },
+        {
+          "value": 126480002,
+          "label": "More than 2 times"
+        },
+        {
+          "value": 126480003,
+          "label": "N/A"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_reportfacilitystatus",
+      "displayName": "Report / Facility Status",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Completed"
+        },
+        {
+          "value": 126480002,
+          "label": "Rejected"
+        },
+        {
+          "value": 126480004,
+          "label": "Pending"
+        },
+        {
+          "value": 126480003,
+          "label": "N/A"
+        },
+        {
+          "value": 126480005,
+          "label": "Deleted"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_territory",
+      "displayName": "Territory",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Anguilla"
+        },
+        {
+          "value": 126480001,
+          "label": "BVI"
+        },
+        {
+          "value": 126480002,
+          "label": "Dominica"
+        },
+        {
+          "value": 126480003,
+          "label": "Grenada"
+        },
+        {
+          "value": 126480004,
+          "label": "St Kitts and Nevis"
+        },
+        {
+          "value": 126480005,
+          "label": "St Lucia"
+        },
+        {
+          "value": 126480006,
+          "label": "St Maarten"
+        },
+        {
+          "value": 126480007,
+          "label": "St Vincent and the Grenadines"
+        },
+        {
+          "value": 126480008,
+          "label": "Trinidad and Tobago"
+        },
+        {
+          "value": 126480009,
+          "label": "NA"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_branch",
+      "displayName": "Branch",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Arima"
+        },
+        {
+          "value": 126480001,
+          "label": "Atlantic Plaza"
+        },
+        {
+          "value": 126480002,
+          "label": "Auchenskeoch, Tobago"
+        },
+        {
+          "value": 126480003,
+          "label": "Centre City"
+        },
+        {
+          "value": 126480004,
+          "label": "Couva"
+        },
+        {
+          "value": 126480005,
+          "label": "Crown Point Agency"
+        },
+        {
+          "value": 126480006,
+          "label": "Main Street, Tobago"
+        },
+        {
+          "value": 126480007,
+          "label": "San Juan"
+        },
+        {
+          "value": 126480008,
+          "label": "Sangre Grande"
+        },
+        {
+          "value": 126480009,
+          "label": "Shops of Arima"
+        },
+        {
+          "value": 126480010,
+          "label": "Trincity"
+        },
+        {
+          "value": 126480011,
+          "label": "Tunapuna"
+        },
+        {
+          "value": 126480012,
+          "label": "UWI"
+        },
+        {
+          "value": 126480013,
+          "label": "Valpark/Grand Bazaar"
+        },
+        {
+          "value": 126480014,
+          "label": "Basseterre"
+        },
+        {
+          "value": 126480015,
+          "label": "Bird Rock"
+        },
+        {
+          "value": 126480016,
+          "label": "Castries"
+        },
+        {
+          "value": 126480017,
+          "label": "Charlestown"
+        },
+        {
+          "value": 126480018,
+          "label": "Grand Anse"
+        },
+        {
+          "value": 126480019,
+          "label": "Halifax/Republic Business Centre"
+        },
+        {
+          "value": 126480020,
+          "label": "Kingstown"
+        },
+        {
+          "value": 126480021,
+          "label": "NA"
+        },
+        {
+          "value": 126480022,
+          "label": "Philipsburg"
+        },
+        {
+          "value": 126480023,
+          "label": "Road Town"
+        },
+        {
+          "value": 126480024,
+          "label": "Rodney Bay"
+        },
+        {
+          "value": 126480025,
+          "label": "Roseau"
+        },
+        {
+          "value": 126480026,
+          "label": "Simpsons Bay"
+        },
+        {
+          "value": 126480027,
+          "label": "The Valley"
+        },
+        {
+          "value": 126480028,
+          "label": "Vieux Fort"
+        },
+        {
+          "value": 126480029,
+          "label": "Melville"
+        },
+        {
+          "value": 126480030,
+          "label": "Grenville"
+        },
+        {
+          "value": 126480031,
+          "label": "Gouyave"
+        },
+        {
+          "value": 126480032,
+          "label": "Carriacou"
+        },
+        {
+          "value": 126480033,
+          "label": "Republic House"
+        },
+        {
+          "value": 126480034,
+          "label": "Diego Martin"
+        },
+        {
+          "value": 126480035,
+          "label": "Ellerslie Court"
+        },
+        {
+          "value": 126480036,
+          "label": "Glencoe"
+        },
+        {
+          "value": 126480037,
+          "label": "Independence Square"
+        },
+        {
+          "value": 126480038,
+          "label": "Long Circular Mall"
+        },
+        {
+          "value": 126480039,
+          "label": "Park Street"
+        },
+        {
+          "value": 126480040,
+          "label": "Promenade Centre"
+        },
+        {
+          "value": 126480041,
+          "label": "Tragarete Road"
+        },
+        {
+          "value": 126480042,
+          "label": "Westmall / Crews Inn"
+        },
+        {
+          "value": 126480043,
+          "label": "Woodbrook"
+        },
+        {
+          "value": 126480044,
+          "label": "Cipero Street"
+        },
+        {
+          "value": 126480045,
+          "label": "Fyzabad"
+        },
+        {
+          "value": 126480046,
+          "label": "Gulf View"
+        },
+        {
+          "value": 126480047,
+          "label": "Harris Promenade"
+        },
+        {
+          "value": 126480048,
+          "label": "High Street"
+        },
+        {
+          "value": 126480049,
+          "label": "Marabella"
+        },
+        {
+          "value": 126480050,
+          "label": "Mayaro"
+        },
+        {
+          "value": 126480051,
+          "label": "Penal"
+        },
+        {
+          "value": 126480052,
+          "label": "Point Fortin"
+        },
+        {
+          "value": 126480053,
+          "label": "Princes Town"
+        },
+        {
+          "value": 126480054,
+          "label": "Rio Claro"
+        },
+        {
+          "value": 126480055,
+          "label": "Siparia"
+        },
+        {
+          "value": 126480056,
+          "label": "South Park"
+        },
+        {
+          "value": 126480057,
+          "label": "Hilton Agency"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_reportfacilitytype",
+      "displayName": "Function",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Audit Confirmations RRP"
+        },
+        {
+          "value": 126480001,
+          "label": "Credit Checks"
+        },
+        {
+          "value": 126480002,
+          "label": "CSU Reports"
+        },
+        {
+          "value": 126480003,
+          "label": "DSX Reports"
+        },
+        {
+          "value": 126480004,
+          "label": "Filing/E-Filing"
+        },
+        {
+          "value": 126480005,
+          "label": "Letter Requests RRP"
+        },
+        {
+          "value": 126480006,
+          "label": "Loan Funding"
+        },
+        {
+          "value": 126480007,
+          "label": "Queries"
+        },
+        {
+          "value": 126480008,
+          "label": "Staff Meeting"
+        },
+        {
+          "value": 126480009,
+          "label": "System Downtime"
+        },
+        {
+          "value": 126480010,
+          "label": "Team Building Exercise"
+        },
+        {
+          "value": 126480011,
+          "label": "Uploading RRP Letters to Repository"
+        },
+        {
+          "value": 126480012,
+          "label": "Printing Letters/Envelopes"
+        },
+        {
+          "value": 126480013,
+          "label": "Follow up"
+        },
+        {
+          "value": 126480014,
+          "label": "Cross Training"
+        },
+        {
+          "value": 126480015,
+          "label": "ROLA"
+        },
+        {
+          "value": 126480016,
+          "label": "Batches"
+        },
+        {
+          "value": 126480017,
+          "label": "Emails"
+        },
+        {
+          "value": 126480018,
+          "label": "Amendments"
+        },
+        {
+          "value": 126480019,
+          "label": "Project Team Request"
+        },
+        {
+          "value": 126480020,
+          "label": "Log on to system applications"
+        },
+        {
+          "value": 126480021,
+          "label": "Emails"
+        },
+        {
+          "value": 126480022,
+          "label": "PHX"
+        },
+        {
+          "value": 126480023,
+          "label": "Stats"
+        },
+        {
+          "value": 126480024,
+          "label": "PMR"
+        },
+        {
+          "value": 126480025,
+          "label": "tests"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_region",
+      "displayName": "Branch Region",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Central & Tobago"
+        },
+        {
+          "value": 126480001,
+          "label": "N/A"
+        },
+        {
+          "value": 126480002,
+          "label": "North"
+        },
+        {
+          "value": 126480003,
+          "label": "South"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_position",
+      "displayName": "Position",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Clerical"
+        },
+        {
+          "value": 126480002,
+          "label": "Manager"
+        },
+        {
+          "value": 126480003,
+          "label": "Supervisor"
+        },
+        {
+          "value": 126480004,
+          "label": "Developer"
+        },
+        {
+          "value": 126480005,
+          "label": "General Manager"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_department",
+      "displayName": "Department",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "LDC"
+        },
+        {
+          "value": 126480001,
+          "label": "ATS"
+        },
+        {
+          "value": 126480002,
+          "label": "CCU"
+        },
+        {
+          "value": 126480003,
+          "label": "BSS"
+        },
+        {
+          "value": 126480004,
+          "label": "CCSC"
+        },
+        {
+          "value": 126480005,
+          "label": "DPS"
+        },
+        {
+          "value": 126480006,
+          "label": "CSU"
+        },
+        {
+          "value": 126480007,
+          "label": "ECSS"
+        },
+        {
+          "value": 126480008,
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_currency",
+      "displayName": "Currency",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "USD"
+        },
+        {
+          "value": 126480001,
+          "label": "TTD"
+        },
+        {
+          "value": 126480002,
+          "label": "XCD"
+        },
+        {
+          "value": 126480003,
+          "label": "XCG"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_testingchoice",
+      "displayName": "TestingChoice",
+      "description": "",
+      "options": [
+        {
+          "value": 126480000,
+          "label": "Potato"
+        },
+        {
+          "value": 126480001,
+          "label": "Notato"
+        },
+        {
+          "value": 126480002,
+          "label": "another"
+        }
+      ]
+    },
+    {
+      "logicalName": "sk_new_test_choice",
+      "displayName": "NEW Test Choice Field - CREATE",
+      "description": "",
+      "options": [
+        {
+          "value": 126480400,
+          "label": "Create Option 1 - EDITED"
+        },
+        {
+          "value": 126480401,
+          "label": "Create Option 2 - MODIFIED"
+        },
+        {
+          "value": 126480402,
+          "label": "NEW Option 3 - ADDED"
+        },
+        {
+          "value": 126480403,
+          "label": "NEW Option 4 - ADDED"
+        },
+        {
+          "value": 126480404,
+          "label": "FINAL Option 5 - ADDED"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "logicalName": "sk_function_choice",
+      "displayName": "Function_Choice - EDITED",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_Function_Choice",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10569,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_reportfunctiontype",
+      "displayName": "Report / Function Type",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_ReportFunctionType",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10566,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_staff_entry",
+      "displayName": "Staff_Entry",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_Staff_Entry",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10523,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_staff_management",
+      "displayName": "Staff_Management",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_Staff_Management",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10465,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_relationshipconfiguration",
+      "displayName": "Relationship Configuration",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_RelationshipConfiguration",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10583,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_ldcaudittrail",
+      "displayName": "LDC Audit Trail",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_LDCAuditTrail",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10679,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_testingghy",
+      "displayName": "testingghy",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_testingghy",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10828,
+      "exists": true
+    },
+    {
+      "logicalName": "sk_newtabletest",
+      "displayName": "NEW Table Test - CREATE",
+      "description": "",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "name",
+      "solutionUniqueName": "LDC_Rejected",
+      "schemaName": "sk_NewTableTest",
+      "prefix": "sk",
+      "isCustom": true,
+      "objectTypeCode": 10844,
+      "exists": true
+    }
+  ],
+  "fields": [
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number - UPDATED",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_function_choiceid",
+      "displayName": "Function_Choice",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "Function",
+      "type": "String",
+      "required": true,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_choice_field",
+      "displayName": "TEST Choice Field - CREATE",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_choice_fieldname",
+      "displayName": "sk_test_choice_fieldname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_datetime_field",
+      "displayName": "TEST DateTime Field - CREATE",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_decimal_field",
+      "displayName": "TEST Decimal Field - CREATE",
+      "type": "Decimal",
+      "required": false,
+      "maxLength": null,
+      "precision": 2,
+      "minValue": 0.01,
+      "maxValue": 999.99,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_branch",
+      "displayName": "TEST Global Branch Field - CREATE",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_branchh",
+      "displayName": "TEST Global Branch Field - CREATEh",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_branchhname",
+      "displayName": "sk_test_global_branchhname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_branchname",
+      "displayName": "sk_test_global_branchname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_choice",
+      "displayName": "TEST Global Choice - CREATE",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_choicename",
+      "displayName": "sk_test_global_choicename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_currency",
+      "displayName": "TEST Global Currency Field - CREATE",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_global_currencyname",
+      "displayName": "sk_test_global_currencyname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_integer_field",
+      "displayName": "TEST Integer Field - CREATE",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 1000,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "sk_test_string_field",
+      "displayName": "TEST String Field - CREATE",
+      "type": "String",
+      "required": false,
+      "maxLength": 255,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_function_choice",
+      "entityDisplayName": "Function_Choice - EDITED"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "sk_function",
+      "displayName": "Function",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "sk_functionname",
+      "displayName": "sk_functionname",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "Report / Function Type",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "sk_reportfunctiontypeid",
+      "displayName": "Report / Function Type",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_reportfunctiontype",
+      "entityDisplayName": "Report / Function Type"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_actiontakencommentsreasonforrejectorfai",
+      "displayName": "Action Taken/Comments/Reason for Reject or Failed",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 1048576,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_amount",
+      "displayName": "Amount",
+      "type": "Decimal",
+      "required": false,
+      "maxLength": null,
+      "precision": 2,
+      "minValue": -100000000000,
+      "maxValue": 100000000000,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_branch",
+      "displayName": "Branch",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_branchname",
+      "displayName": "sk_branchname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_currency",
+      "displayName": "Currency",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_currencyname",
+      "displayName": "sk_currencyname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_customername",
+      "displayName": "Customer Name",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 2000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_customerrim",
+      "displayName": "Customer Rim",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_date",
+      "displayName": "Date",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_endsup1",
+      "displayName": "End sup1",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_endsup2",
+      "displayName": "End sup2",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_favorite",
+      "displayName": "Favorite",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_firsttimesubmissionloanfundingonly",
+      "displayName": "First Time Submission (Loan funding ONLY)",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_firsttimesubmissionloanfundingonlyname",
+      "displayName": "sk_firsttimesubmissionloanfundingonlyname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_function",
+      "displayName": "Function",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_functionname",
+      "displayName": "sk_functionname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_inboxsup1",
+      "displayName": "Inbox sup1",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_inboxsup2",
+      "displayName": "Inbox sup2",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_inboxtimeasapplicableeg105pm",
+      "displayName": "Inbox Time  (as applicable) e.g. 1:05 pm",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "Entry_ID",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_officerstarttime",
+      "displayName": "Officer Start Time",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_officerworkingminutes",
+      "displayName": "Officer Working Minutes",
+      "type": "Decimal",
+      "required": false,
+      "maxLength": null,
+      "precision": 2,
+      "minValue": -100000000000,
+      "maxValue": 100000000000,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_officerworkingminutesmain",
+      "displayName": "Officer Working Minutes (main)",
+      "type": "Decimal",
+      "required": false,
+      "maxLength": null,
+      "precision": 2,
+      "minValue": -100000000000,
+      "maxValue": 100000000000,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_region",
+      "displayName": "Branch Region",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_regionname",
+      "displayName": "sk_regionname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_reportfacilitystatus",
+      "displayName": "Report / Facility Status",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_reportfacilitystatusname",
+      "displayName": "sk_reportfacilitystatusname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_reportfacilitytype",
+      "displayName": "Report / Facility Type",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_reportfacilitytypename",
+      "displayName": "sk_reportfacilitytypename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_staff_entryid",
+      "displayName": "Staff_Entry",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_staff_name",
+      "displayName": "Staff Name",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_staff_namename",
+      "displayName": "sk_staff_namename",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_staffname",
+      "displayName": "Staff Name",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_staffnamename",
+      "displayName": "sk_staffnamename",
+      "type": "String",
+      "required": false,
+      "maxLength": 200,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_staffnameyominame",
+      "displayName": "sk_staffnameyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 200,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_startsup1",
+      "displayName": "Start sup1",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_startsup2",
+      "displayName": "Start sup2",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_sup1comment",
+      "displayName": "Sup1 comment",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 200000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_sup2comment",
+      "displayName": "Sup2 comment",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 200000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_territory",
+      "displayName": "Territory",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_territoryname",
+      "displayName": "sk_territoryname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_ticketnumberaccountnumberasapplicable",
+      "displayName": "Ticket Number / Account Number (As applicable)",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 4000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "sk_timecompletedsubmittedrejected",
+      "displayName": "Time Completed / Submitted / Rejected",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_staff_entry",
+      "entityDisplayName": "Staff_Entry"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_active",
+      "displayName": "Active",
+      "type": "Boolean",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_activename",
+      "displayName": "sk_activename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_department",
+      "displayName": "Department",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_departmentname",
+      "displayName": "sk_departmentname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_email",
+      "displayName": "Email",
+      "type": "String",
+      "required": false,
+      "maxLength": 1000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "Staff_Name",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_position",
+      "displayName": "Position",
+      "type": "Picklist",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_positionname",
+      "displayName": "sk_positionname",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_staff_managementid",
+      "displayName": "Staff_Management",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "sk_tasks",
+      "displayName": "Tasks",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 1048576,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_staff_management",
+      "entityDisplayName": "Staff_Management"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_active",
+      "displayName": "Active",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_childfield",
+      "displayName": "Child Field",
+      "type": "String",
+      "required": false,
+      "maxLength": 4000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_childlabel",
+      "displayName": "Child Label",
+      "type": "String",
+      "required": false,
+      "maxLength": 4000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_mappings",
+      "displayName": "Mappings",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 200000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "Name",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_parentfield",
+      "displayName": "Parent Field",
+      "type": "String",
+      "required": false,
+      "maxLength": 4000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_parentlabel",
+      "displayName": "Parent Label",
+      "type": "String",
+      "required": false,
+      "maxLength": 4000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "sk_relationshipconfigurationid",
+      "displayName": "Relationship Configuration",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_relationshipconfiguration",
+      "entityDisplayName": "Relationship Configuration"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_actiontype",
+      "displayName": "Action Type",
+      "type": "String",
+      "required": false,
+      "maxLength": 1000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_entry_id",
+      "displayName": "Entry_ID",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_entry_idname",
+      "displayName": "sk_entry_idname",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_fieldchanges",
+      "displayName": "Field Changes",
+      "type": "Memo",
+      "required": false,
+      "maxLength": 1048576,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_ldcaudittrailid",
+      "displayName": "LDC Audit Trail",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "Name",
+      "type": "String",
+      "required": false,
+      "maxLength": 850,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_user",
+      "displayName": "User",
+      "type": "String",
+      "required": false,
+      "maxLength": 1000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "sk_userrole",
+      "displayName": "User Role",
+      "type": "String",
+      "required": false,
+      "maxLength": 1000,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_ldcaudittrail",
+      "entityDisplayName": "LDC Audit Trail"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "organizationid",
+      "displayName": "Organization Id",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "organizationidname",
+      "displayName": "organizationidname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "testingghy Name",
+      "type": "String",
+      "required": true,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "sk_testingghyid",
+      "displayName": "testingghy",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_testingghy",
+      "entityDisplayName": "testingghy"
+    },
+    {
+      "logicalName": "createdby",
+      "displayName": "Created By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "createdbyname",
+      "displayName": "createdbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "createdbyyominame",
+      "displayName": "createdbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "createdon",
+      "displayName": "Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "createdonbehalfby",
+      "displayName": "Created By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "createdonbehalfbyname",
+      "displayName": "createdonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "createdonbehalfbyyominame",
+      "displayName": "createdonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "importsequencenumber",
+      "displayName": "Import Sequence Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -2147483648,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedby",
+      "displayName": "Modified By",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedbyname",
+      "displayName": "modifiedbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedbyyominame",
+      "displayName": "modifiedbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedon",
+      "displayName": "Modified On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedonbehalfby",
+      "displayName": "Modified By (Delegate)",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyname",
+      "displayName": "modifiedonbehalfbyname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "modifiedonbehalfbyyominame",
+      "displayName": "modifiedonbehalfbyyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "overriddencreatedon",
+      "displayName": "Record Created On",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "ownerid",
+      "displayName": "Owner",
+      "type": "Owner",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owneridname",
+      "displayName": "owneridname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owneridtype",
+      "displayName": "owneridtype",
+      "type": "EntityName",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owneridyominame",
+      "displayName": "owneridyominame",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owningbusinessunit",
+      "displayName": "Owning Business Unit",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owningbusinessunitname",
+      "displayName": "owningbusinessunitname",
+      "type": "String",
+      "required": false,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owningteam",
+      "displayName": "Owning Team",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "owninguser",
+      "displayName": "Owning User",
+      "type": "Lookup",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "sk_name",
+      "displayName": "NEW Table Test - CREATE Name",
+      "type": "String",
+      "required": true,
+      "maxLength": 100,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "sk_new_field_2",
+      "displayName": "NEW Field 2 - Integer",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": 1,
+      "maxValue": 100,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "sk_new_field_3",
+      "displayName": "NEW Field 3 - DateTime",
+      "type": "DateTime",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "sk_newtabletestid",
+      "displayName": "NEW Table Test - CREATE",
+      "type": "Uniqueidentifier",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "statecode",
+      "displayName": "Status",
+      "type": "State",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "statecodename",
+      "displayName": "statecodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "statuscode",
+      "displayName": "Status Reason",
+      "type": "Status",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "statuscodename",
+      "displayName": "statuscodename",
+      "type": "Virtual",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": null,
+      "maxValue": null,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "timezoneruleversionnumber",
+      "displayName": "Time Zone Rule Version Number",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "utcconversiontimezonecode",
+      "displayName": "UTC Conversion Time Zone Code",
+      "type": "Integer",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -1,
+      "maxValue": 2147483647,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    },
+    {
+      "logicalName": "versionnumber",
+      "displayName": "Version Number",
+      "type": "BigInt",
+      "required": false,
+      "maxLength": null,
+      "precision": null,
+      "minValue": -9223372036854776000,
+      "maxValue": 9223372036854776000,
+      "entityLogicalName": "sk_newtabletest",
+      "entityDisplayName": "NEW Table Test - CREATE"
+    }
+  ],
+  "relationships": [
+    {
+      "schemaName": "business_unit_sk_staff_entry",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "business_unit_sk_reportfunctiontype",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "business_unit_sk_function_choice",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "business_unit_sk_staff_management",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "business_unit_sk_relationshipconfiguration",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "business_unit_sk_ldcaudittrail",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "business_unit_sk_newtabletest",
+      "referencedEntity": "businessunit",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "businessunitid",
+      "referencingAttribute": "owningbusinessunit",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "organization_sk_testingghy",
+      "referencedEntity": "organization",
+      "referencingEntity": "sk_testingghy",
+      "referencedAttribute": "organizationid",
+      "referencingAttribute": "organizationid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_staff_entry",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_reportfunctiontype",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_function_choice",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_staff_management",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_relationshipconfiguration",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_ldcaudittrail",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "owner_sk_newtabletest",
+      "referencedEntity": "owner",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "ownerid",
+      "referencingAttribute": "ownerid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_Function_sk_function_choice",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "sk_function",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_SyncErrors",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_DuplicateMatchingRecord",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "duplicaterecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_DuplicateBaseRecord",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "baserecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_AsyncOperations",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_MailboxTrackingFolders",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_UserEntityInstanceDatas",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_ProcessSession",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_BulkDeleteFailures",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_function_choice_DeletedItemReferences",
+      "referencedEntity": "sk_function_choice",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_function_choiceid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_SyncErrors",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_DuplicateMatchingRecord",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "duplicaterecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_DuplicateBaseRecord",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "baserecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_AsyncOperations",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_MailboxTrackingFolders",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_UserEntityInstanceDatas",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_ProcessSession",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_BulkDeleteFailures",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_reportfunctiontype_DeletedItemReferences",
+      "referencedEntity": "sk_reportfunctiontype",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_reportfunctiontypeid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_SyncErrors",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_DuplicateMatchingRecord",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "duplicaterecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_DuplicateBaseRecord",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "baserecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_AsyncOperations",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_MailboxTrackingFolders",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_UserEntityInstanceDatas",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_ProcessSession",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_BulkDeleteFailures",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_DeletedItemReferences",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_Entry_ID_sk_staff_entry",
+      "referencedEntity": "sk_staff_entry",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "sk_staff_entryid",
+      "referencingAttribute": "sk_entry_id",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_entry_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_entry_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_entry_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_entry_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_staff_entry",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_reportfunctiontype_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_reportfunctiontype_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_reportfunctiontype_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_reportfunctiontype_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_reportfunctiontype",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_function_choice_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_function_choice_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_function_choice_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_function_choice_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_function_choice",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_StaffName_systemuser",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "sk_staffname",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_management_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_management_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_management_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_staff_management_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_staff_management",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_relationshipconfiguration_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_relationshipconfiguration_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_relationshipconfiguration_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_relationshipconfiguration_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_relationshipconfiguration",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_ldcaudittrail_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_ldcaudittrail_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_ldcaudittrail_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_ldcaudittrail_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_ldcaudittrail",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_testingghy_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_testingghy",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_testingghy_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_testingghy",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_testingghy_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_testingghy",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_testingghy_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_testingghy",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_newtabletest_createdby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_newtabletest_createdonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "createdonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_newtabletest_modifiedby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "lk_sk_newtabletest_modifiedonbehalfby",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "modifiedonbehalfby",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "user_sk_newtabletest",
+      "referencedEntity": "systemuser",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "systemuserid",
+      "referencingAttribute": "owninguser",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_staff_entry",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_reportfunctiontype",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_reportfunctiontype",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_function_choice",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_function_choice",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_staff_management",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_staff_management",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_relationshipconfiguration",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_relationshipconfiguration",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_ldcaudittrail",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_ldcaudittrail",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "team_sk_newtabletest",
+      "referencedEntity": "team",
+      "referencingEntity": "sk_newtabletest",
+      "referencedAttribute": "teamid",
+      "referencingAttribute": "owningteam",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_SyncErrors",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_DuplicateMatchingRecord",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "duplicaterecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_DuplicateBaseRecord",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "baserecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_AsyncOperations",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_MailboxTrackingFolders",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_UserEntityInstanceDatas",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_ProcessSession",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_BulkDeleteFailures",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_management_DeletedItemReferences",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_staff_entry_Staff_Name_sk_staff_management",
+      "referencedEntity": "sk_staff_management",
+      "referencingEntity": "sk_staff_entry",
+      "referencedAttribute": "sk_staff_managementid",
+      "referencingAttribute": "sk_staff_name",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_SyncErrors",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_DuplicateMatchingRecord",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "duplicaterecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_DuplicateBaseRecord",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "baserecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_AsyncOperations",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_MailboxTrackingFolders",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_UserEntityInstanceDatas",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_ProcessSession",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_BulkDeleteFailures",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_relationshipconfiguration_DeletedItemReferences",
+      "referencedEntity": "sk_relationshipconfiguration",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_relationshipconfigurationid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_SyncErrors",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_DuplicateMatchingRecord",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "duplicaterecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_DuplicateBaseRecord",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "duplicaterecord",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "baserecordid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_AsyncOperations",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_MailboxTrackingFolders",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_UserEntityInstanceDatas",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_ProcessSession",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_BulkDeleteFailures",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_ldcaudittrail_DeletedItemReferences",
+      "referencedEntity": "sk_ldcaudittrail",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_ldcaudittrailid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_SyncErrors",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_AsyncOperations",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_MailboxTrackingFolders",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_UserEntityInstanceDatas",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_ProcessSession",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_BulkDeleteFailures",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_Annotations",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "annotation",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_testingghy_DeletedItemReferences",
+      "referencedEntity": "sk_testingghy",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_testingghyid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_SyncErrors",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "syncerror",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_AsyncOperations",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "asyncoperation",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_MailboxTrackingFolders",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "mailboxtrackingfolder",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_UserEntityInstanceDatas",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "userentityinstancedata",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_ProcessSession",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "processsession",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_BulkDeleteFailures",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "bulkdeletefailure",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "regardingobjectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_PrincipalObjectAttributeAccesses",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "principalobjectattributeaccess",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_Annotations",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "annotation",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "objectid",
+      "type": "OneToMany"
+    },
+    {
+      "schemaName": "sk_newtabletest_DeletedItemReferences",
+      "referencedEntity": "sk_newtabletest",
+      "referencingEntity": "deleteditemreference",
+      "referencedAttribute": "sk_newtabletestid",
+      "referencingAttribute": "deletedobject",
+      "type": "OneToMany"
+    }
+  ]
+}

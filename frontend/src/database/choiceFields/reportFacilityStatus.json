@@ -1,0 +1,12 @@
+{
+  "fieldName": "sk_reportfacilitystatus",
+  "displayName": "Report / Facility Status",
+  "description": "Status of report or facility operation",
+  "options": [
+    { "value": 126480000, "label": "Completed" },
+    { "value": 126480002, "label": "Rejected" },
+    { "value": 126480004, "label": "Pending" },
+    { "value": 126480003, "label": "N/A" },
+    { "value": 126480005, "label": "Deleted" }
+  ]
+}

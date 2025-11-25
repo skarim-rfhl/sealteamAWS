@@ -1,0 +1,36 @@
+{
+  "staffEntry": {
+    "logicalName": "sk_staff_entry",
+    "displayName": "Staff Entry",
+    "displayCollectionName": "Staff Entries",
+    "description": "Main staff entry table for tracking work activities",
+    "ownershipType": "UserOwned",
+    "isActivity": false,
+    "hasNotes": true,
+    "hasActivities": true
+  },
+  "staffManagement": {
+    "logicalName": "sk_staff_management",
+    "displayName": "Staff Management",
+    "displayCollectionName": "Staff Members",
+    "description": "Staff member information and roles",
+    "ownershipType": "UserOwned",
+    "isActivity": false,
+    "hasNotes": true,
+    "hasActivities": true
+  },
+  "auditTrail": {
+    "logicalName": "sk_ldcaudittrail",
+    "displayName": "Audit Trail",
+    "displayCollectionName": "Audit Records",
+    "description": "Audit trail for tracking changes to staff entries",
+    "ownershipType": "UserOwned",
+    "isActivity": false,
+    "hasNotes": false,
+    "hasActivities": false
+  }
+}
+
+
+
+

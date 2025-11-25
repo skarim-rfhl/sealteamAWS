@@ -1,0 +1,113 @@
+[
+  {
+    "sk_ldcaudittrailid": "audit-001",
+    "sk_entrylookup": "staff-entry-001",
+    "sk_actiontype": "Create",
+    "sk_user": "user-001",
+    "sk_userrole": "Supervisor",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-15T09:30:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-002",
+    "sk_entrylookup": "staff-entry-001",
+    "sk_actiontype": "Update",
+    "sk_user": "user-001",
+    "sk_userrole": "Supervisor",
+    "sk_fieldchanges": "Updated amount from 20000.00 to 25000.00",
+    "sk_createdon": "2025-01-15T10:15:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-003",
+    "sk_entrylookup": "staff-entry-002",
+    "sk_actiontype": "Create",
+    "sk_user": "user-002",
+    "sk_userrole": "Manager",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-14T14:20:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-004",
+    "sk_entrylookup": "staff-entry-003",
+    "sk_actiontype": "Create",
+    "sk_user": "user-003",
+    "sk_userrole": "Clerical",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-13T11:45:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-005",
+    "sk_entrylookup": "staff-entry-003",
+    "sk_actiontype": "Update",
+    "sk_user": "user-003",
+    "sk_userrole": "Clerical",
+    "sk_fieldchanges": "Updated status from Pending to Completed",
+    "sk_createdon": "2025-01-13T12:30:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-006",
+    "sk_entrylookup": "staff-entry-004",
+    "sk_actiontype": "Create",
+    "sk_user": "user-004",
+    "sk_userrole": "Developer",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-12T16:10:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-007",
+    "sk_entrylookup": "staff-entry-005",
+    "sk_actiontype": "Create",
+    "sk_user": "user-005",
+    "sk_userrole": "Manager",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-11T08:30:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-008",
+    "sk_entrylookup": "staff-entry-005",
+    "sk_actiontype": "Update",
+    "sk_user": "user-005",
+    "sk_userrole": "Manager",
+    "sk_fieldchanges": "Updated status from Pending to Rejected",
+    "sk_createdon": "2025-01-11T09:45:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-009",
+    "sk_entrylookup": "staff-entry-006",
+    "sk_actiontype": "Create",
+    "sk_user": "user-006",
+    "sk_userrole": "Supervisor",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-10T13:15:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  },
+  {
+    "sk_ldcaudittrailid": "audit-010",
+    "sk_entrylookup": "staff-entry-007",
+    "sk_actiontype": "Create",
+    "sk_user": "user-007",
+    "sk_userrole": "Clerical",
+    "sk_fieldchanges": "Created new staff entry",
+    "sk_createdon": "2025-01-09T10:20:00Z",
+    "createdby": "system",
+    "modifiedby": "system"
+  }
+]
+

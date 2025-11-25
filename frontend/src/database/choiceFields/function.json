@@ -1,0 +1,25 @@
+{
+  "fieldName": "sk_reportfacilitytype",
+  "displayName": "Function",
+  "description": "Functional activities and work types",
+  "options": [
+    { "value": 126480000, "label": "Audit Confirmations RRP" },
+    { "value": 126480001, "label": "Credit Checks" },
+    { "value": 126480002, "label": "CSU Reports" },
+    { "value": 126480003, "label": "DSX Reports" },
+    { "value": 126480004, "label": "Filing/E-Filing" },
+    { "value": 126480005, "label": "Letter Requests RRP" },
+    { "value": 126480006, "label": "Loan Funding" },
+    { "value": 126480007, "label": "Queries" },
+    { "value": 126480008, "label": "Staff Meeting" },
+    { "value": 126480009, "label": "System Downtime" },
+    { "value": 126480010, "label": "Team Building Exercise" },
+    { "value": 126480011, "label": "Uploading RRP Letters to Repository" },
+    { "value": 126480012, "label": "Printing Letters/Envelopes" },
+    { "value": 126480013, "label": "Follow up" },
+    { "value": 126480014, "label": "Cross Training" },
+    { "value": 126480015, "label": "ROLA" },
+    { "value": 126480016, "label": "Batches" }
+  ]
+}
+

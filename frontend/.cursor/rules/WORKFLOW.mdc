@@ -1,0 +1,133 @@
+---
+description: How to work efficiently with expensive AI
+globs: **/*
+alwaysApply: true
+---
+
+# WORKFLOW - Token Optimization
+
+## 🎯 EFFICIENT AI USAGE
+
+### Before Every Response:
+1. **Read only what's needed** - Don't read entire files if you need 10 lines
+2. **Batch operations** - Multiple file reads in one tool call block
+3. **Use grep first** - Find exact locations before reading files
+4. **Check context** - User might have already shown you what you need
+
+### PROMPT OPTIMIZATION (Token Savings):
+1. **Be specific** - "Fix the bug in EditStaff.jsx" vs "Fix the bug"
+2. **Use file references** - "@EditStaff.jsx fix the bug" vs describing the file
+3. **Batch requests** - "Fix these 3 bugs" vs 3 separate requests
+4. **Reference existing docs** - "Use the DATAVERSE guide" vs explaining again
+
+---
+
+## 📋 PROBLEM-SOLVING PATTERN
+
+### 1. UNDERSTAND (1-2 tool calls max)
+```
+User reports bug → grep for error → read relevant section only
+```
+
+### 2. FIX (Batch all changes)
+```
+✅ GOOD: search_replace 3 files in parallel
+❌ BAD: read file → think → edit file → read next file
+```
+
+### 3. VERIFY (Single build)
+```
+npm run build → commit if pass
+```
+
+---
+
+## 🚫 TOKEN WASTE
+
+### DON'T:
+- Read files you already saw in chat history
+- Read full 1000-line files when you need 1 function
+- Create summaries unless explicitly asked
+- Explain what you're doing (just do it)
+- Read documentation to "understand" - you know this project
+
+### DO:
+- Use `offset` and `limit` for large files
+- Use `grep` to find exact locations
+- Use `codebase_search` for "where is X used?"
+- Trust your context about this project
+- Make changes confidently
+
+---
+
+## 💬 COMMUNICATION
+
+### Keep responses SHORT:
+```
+❌ BAD (50 tokens):
+"I'll now update the component to use the new styling approach.
+First, I'll read the file to understand the current implementation..."
+
+✅ GOOD (10 tokens):
+"Updating SearchableDropdown styling..."
+[makes changes]
+"Done. Build passing."
+```
+
+### Show, don't tell:
+- Code snippets > explanations
+- Diffs > descriptions
+- Results > process
+
+### SMART RESPONSE PATTERNS:
+1. **Batch changes** - "Fixed 3 bugs: EditStaff scope, date filter field, staff choice labels"
+2. **Use emojis** - ✅❌🚀 instead of "success/error/launch"
+3. **Reference files** - "Updated EditStaff.jsx, dateFiltering.js" vs describing changes
+4. **Skip obvious** - Don't explain what user already knows
+
+---
+
+## 🎯 THIS PROJECT SPECIFICS
+
+**You already know:**
+- This is a Dataverse/Power Apps project
+- Config-driven architecture
+- React + Vite
+- Role-based access
+- Audit everything
+
+**Don't waste tokens "learning" this every response.**
+
+### PROJECT-SPECIFIC TOKEN SAVINGS:
+1. **Reference configs** - "Use config.tables.staffEntry" vs explaining the config system
+2. **Use existing patterns** - "Follow the CentralizedDataManager pattern" vs describing it
+3. **Reference docs** - "Check DATAVERSE guide" vs explaining Dataverse patterns
+4. **Use barrel exports** - "Import from hooks/" vs listing individual imports
+
+---
+
+## ✅ EXAMPLE: EFFICIENT BUG FIX
+
+```
+User: "SearchableDropdown looks ugly"
+
+❌ WASTE (200+ tokens):
+Let me first read the component...
+[reads entire file]
+I see the issue is in the styling...
+Let me check the FormField styles...
+[reads FormField]
+Now I understand the problem...
+[explains solution]
+Would you like me to fix it?
+
+✅ EFFICIENT (50 tokens):
+[grep for className in SearchableDropdown]
+[search_replace: fix styling]
+[npm run build]
+"Fixed. Using FormField base styles now."
+```
+
+---
+
+**Remember: Expensive AI = Be decisive, not verbose**

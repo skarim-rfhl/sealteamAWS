@@ -1,0 +1,117 @@
+/**
+ * @file FormGrid.module.css - Scoped styles for FormGrid component
+ * @purpose Provide responsive grid layouts for form organization
+ */
+
+.formGrid {
+  display: grid;
+  gap: var(--grid-gap, 1rem);
+  width: 100%;
+}
+
+/* Column Configurations */
+.columns1 {
+  grid-template-columns: 1fr;
+}
+
+.columns2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.columns3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.columns4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Alignment Options */
+.alignStart {
+  align-items: start;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.alignEnd {
+  align-items: end;
+}
+
+.alignStretch {
+  align-items: stretch;
+}
+
+/* Equal Height */
+.equalHeight {
+  grid-auto-rows: 1fr;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .columns4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .columns4,
+  .columns3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .columns4,
+  .columns3,
+  .columns2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile-first responsive approach */
+@media (min-width: 640px) {
+  .columns2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .columns3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .columns4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Grid item styling */
+.formGrid > * {
+  min-width: 0; /* Prevent grid blowout */
+}
+
+/* Ensure form fields take full width within grid */
+.formGrid .formField {
+  width: 100%;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  /* No specific dark mode styles needed for grid layout */
+}
+
+/* Print Styles */
+@media print {
+  .formGrid {
+    display: block;
+  }
+  
+  .formGrid > * {
+    margin-bottom: 1rem;
+    break-inside: avoid;
+  }
+}

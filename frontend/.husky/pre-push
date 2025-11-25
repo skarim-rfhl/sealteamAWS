@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Build check before push
+echo "🔨 Running build check before push..."
+pnpm build
+
+if [ $? -ne 0 ]; then
+  echo "❌ Build failed! Fix errors before pushing."
+  exit 1
+fi
+
+echo "✅ Build passed!"
+

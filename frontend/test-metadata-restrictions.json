@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "timestamp": "2025-10-20T06:52:43.044Z",
+    "source": "DataverseSchemaInspector",
+    "environment": "dataverse",
+    "solution": "LDC_Rejected",
+    "publisher": "sk",
+    "projectName": "LDC Portal - TEST",
+    "filters": {
+      "searchTerm": "",
+      "prefixFilter": "sk",
+      "solutionFilter": "LDC_Rejected",
+      "publisherName": "sk",
+      "solutionName": "LDC_Rejected"
+    }
+  },
+  "choiceFields": [],
+  "tables": [
+    {
+      "schemaName": "sk_test_metadata_restrictions",
+      "displayName": "Test Metadata Restrictions",
+      "pluralName": "Test Metadata Restrictions",
+      "description": "Testing what works vs what's blocked in Dataverse metadata operations",
+      "ownershipType": "UserOwned",
+      "primaryNameField": "sk_test_name",
+      "fields": [
+        {
+          "schemaName": "sk_test_name",
+          "displayName": "Test Name",
+          "type": "String",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "schemaName": "sk_test_local_picklist",
+          "displayName": "Test Local Picklist",
+          "type": "Choice",
+          "required": false,
+          "isGlobal": false,
+          "options": [
+            { "value": 126480000, "label": "Option 1" },
+            { "value": 126480001, "label": "Option 2" },
+            { "value": 126480002, "label": "Option 3" }
+          ]
+        },
+        {
+          "schemaName": "sk_test_global_picklist",
+          "displayName": "Test Global Picklist (WILL FAIL)",
+          "type": "Choice",
+          "required": false,
+          "isGlobal": true,
+          "globalOptionSetName": "sk_report_facilitytype"
+        }
+      ]
+    }
+  ],
+  "relationships": []
+}
+

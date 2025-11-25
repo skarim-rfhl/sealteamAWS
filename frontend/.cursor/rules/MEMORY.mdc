@@ -1,0 +1,141 @@
+---
+description: Memory system usage for ADRs, glossary, and project context
+globs: memory/**, .ai/**
+alwaysApply: false
+---
+
+# MEMORY SYSTEM USAGE
+
+## 📚 **At START of EVERY Session:**
+
+1. **Read `memory/project.yml`** (30 seconds)
+   - Understand project context, status, tech stack
+   - Check current phase and goals
+
+2. **Scan `memory/decisions.md`** (if making architectural changes)
+   - Review recent ADRs (Architecture Decision Records)
+   - Understand why decisions were made
+
+3. **Check `memory/glossary.md`** (if encountering unfamiliar terms)
+   - Look up domain-specific terms
+   - Understand project-specific acronyms
+
+---
+
+## 📝 **DURING Session:**
+
+### **If Making Architectural Decision:**
+→ Add ADR to `memory/decisions.md`:
+```markdown
+## ADR-XXX: [Title]
+**Date**: YYYY-MM-DD  
+**Status**: Accepted
+
+### Context
+What problem are we solving?
+
+### Decision
+What are we doing?
+
+### Rationale
+Why this approach?
+
+### Consequences
+- ✅ Pros
+- ⚠️ Trade-offs
+```
+
+### **If Introducing New Term/Acronym:**
+→ Add to `memory/glossary.md`:
+```markdown
+**Term Name**  
+Definition and context for the project.
+```
+
+### **If Project Status Changes:**
+→ Update `memory/project.yml`:
+- Change `status:` field
+- Update `updated:` date
+- Add to completed/in-progress lists
+
+### **If Architecture Changes (Major Only):**
+→ Update `.ai/architecture.md`:
+- Added/removed major folders or layers
+- Changed state management approach
+- Modified build/deployment process
+- New data flow patterns
+- Security model changes
+
+**Examples:**
+- ✅ YES: Switch from Context to Zustand → Update architecture
+- ✅ YES: Add server-side pagination → Update data flow section
+- ✅ YES: Change from single-file to multi-page build → Update build section
+- ❌ NO: Add new component → Don't update (minor change)
+- ❌ NO: Fix bug in service → Don't update (implementation detail)
+
+---
+
+## ✅ **BEFORE Ending Session:**
+
+**Quick check:**
+- [ ] Did I make architectural decisions? → Document in `decisions.md`
+- [ ] Did I introduce new terms? → Add to `glossary.md`
+- [ ] Did project status change significantly? → Update `project.yml`
+- [ ] Did architecture change significantly? → Update `.ai/architecture.md`
+
+---
+
+## 🎯 **Why This Matters:**
+
+**Without memory:**
+- AI starts fresh every session (no context)
+- Team members don't understand decisions
+- Project knowledge lives in chat history (lost)
+
+**With memory:**
+- ✅ AI has instant context
+- ✅ Team understands "why"
+- ✅ Knowledge persists across sessions
+- ✅ New developers onboard faster
+
+---
+
+## 📍 **Memory Files Reference:**
+
+| File | Purpose | When to Update |
+|------|---------|----------------|
+| `project.yml` | Project identity, status, tech stack | Major milestones, status changes |
+| `decisions.md` | Architecture decisions (ADRs) | Architectural choices, breaking changes |
+| `glossary.md` | Terms, acronyms, definitions | New terms, domain concepts |
+| `README.md` | Explains memory system | When memory system itself changes |
+
+---
+
+## 🚫 **What NOT to Put in Memory:**
+
+- ❌ Chat transcripts (too long)
+- ❌ Implementation details (goes in code comments)
+- ❌ Bug fixes (goes in git commits)
+- ❌ Temporary decisions (use code comments)
+
+**Only document decisions that will matter 6 months from now!**
+
+---
+
+## 💡 **Examples:**
+
+### **Good ADR:**
+"We chose React Context over Zustand because the app is small and Context is simpler. We'll migrate to Zustand if performance becomes an issue."
+
+### **Bad ADR:**
+"Fixed bug where button was blue instead of red" ❌ (Too detailed, use git commit)
+
+### **Good Glossary Entry:**
+"**LDC** - Loan Documentation Center, the reference app in this baseline"
+
+### **Bad Glossary Entry:**
+"**React** - JavaScript library for building UIs" ❌ (Too generic, everyone knows)
+
+---
+
+**Remember: Memory is for CONTEXT and DECISIONS, not implementation details!**

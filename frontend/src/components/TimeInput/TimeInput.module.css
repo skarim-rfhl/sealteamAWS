@@ -1,0 +1,172 @@
+/**
+ * @file TimeInput.module.css - Scoped styles for TimeInput component
+ * @purpose Provide consistent time input styling with AM/PM selector
+ */
+
+.timeInput {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #374151);
+  line-height: 1.25rem;
+}
+
+.required {
+  color: var(--color-danger, #ef4444);
+  margin-left: 0.25rem;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.timeField {
+  flex: 1;
+  min-width: 0;
+}
+
+.amPmSelect {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg-primary, #ffffff);
+  color: var(--color-text-primary, #374151);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 4rem;
+}
+
+.amPmSelect:hover:not(:disabled) {
+  border-color: var(--color-border-hover, #9ca3af);
+}
+
+.amPmSelect:focus {
+  outline: none;
+  border-color: var(--color-primary, #1e99c6);
+  box-shadow: 0 0 0 1px var(--color-primary, #1e99c6);
+}
+
+.amPmSelect:disabled {
+  background-color: var(--color-bg-disabled, #f9fafb);
+  color: var(--color-text-disabled, #9ca3af);
+  cursor: not-allowed;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  color: var(--color-danger, #ef4444);
+  line-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.errorMessage::before {
+  content: "!";
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+/* Error State */
+.error .label {
+  color: var(--color-danger, #ef4444);
+}
+
+.error .timeField {
+  border-color: var(--color-danger, #ef4444);
+  box-shadow: 0 0 0 1px var(--color-danger, #ef4444);
+}
+
+.error .amPmSelect {
+  border-color: var(--color-danger, #ef4444);
+}
+
+/* Disabled State */
+.disabled .label {
+  color: var(--color-text-disabled, #9ca3af);
+}
+
+.disabled .timeField {
+  background-color: var(--color-bg-disabled, #f9fafb);
+  color: var(--color-text-disabled, #9ca3af);
+  cursor: not-allowed;
+}
+
+/* Focus State */
+.timeInput:focus-within .label {
+  color: var(--color-primary, #1e99c6);
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .label {
+    color: var(--color-text-primary-dark, #f9fafb);
+  }
+  
+  .amPmSelect {
+    background-color: var(--color-bg-primary-dark, #1f2937);
+    color: var(--color-text-primary-dark, #f9fafb);
+    border-color: var(--color-border-dark, #374151);
+  }
+  
+  .amPmSelect:hover:not(:disabled) {
+    border-color: var(--color-border-hover-dark, #6b7280);
+  }
+  
+  .amPmSelect:focus {
+    border-color: var(--color-primary, #1e99c6);
+  }
+  
+  .amPmSelect:disabled {
+    background-color: var(--color-bg-disabled-dark, #374151);
+    color: var(--color-text-disabled-dark, #6b7280);
+  }
+  
+  .error .label {
+    color: var(--color-danger, #ef4444);
+  }
+  
+  .disabled .label {
+    color: var(--color-text-disabled-dark, #6b7280);
+  }
+  
+  .timeInput:focus-within .label {
+    color: var(--color-primary, #1e99c6);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .timeInput {
+    gap: 0.375rem;
+  }
+  
+  .label {
+    font-size: 0.8125rem;
+  }
+  
+  .inputContainer {
+    gap: 0.375rem;
+  }
+  
+  .amPmSelect {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.8125rem;
+    min-width: 3.5rem;
+  }
+  
+  .errorMessage {
+    font-size: 0.6875rem;
+  }
+}

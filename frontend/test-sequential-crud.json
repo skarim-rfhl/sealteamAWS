@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "timestamp": "2025-10-20T07:15:39.539Z",
+    "source": "DataverseSchemaInspector",
+    "environment": "dataverse",
+    "solution": "LDC_Rejected",
+    "publisher": "sk",
+    "projectName": "LDC Portal - TEST",
+    "filters": {
+      "searchTerm": "",
+      "prefixFilter": "sk",
+      "solutionFilter": "LDC_Rejected",
+      "publisherName": "sk",
+      "solutionName": "LDC_Rejected"
+    }
+  },
+  "choiceFields": [
+    {
+      "logicalName": "test_priority",
+      "displayName": "Test Priority",
+      "description": "Test priority levels",
+      "options": [
+        { "value": 126480000, "label": "Low" },
+        { "value": 126480001, "label": "Medium" },
+        { "value": 126480002, "label": "High" },
+        { "value": 126480003, "label": "Critical" }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "schemaName": "test_metadata_restrictions",
+      "displayName": "Test Metadata Restrictions",
+      "pluralName": "Test Metadata Restrictions",
+      "description": "Testing what works vs what's blocked in Dataverse metadata operations",
+      "fields": [
+        {
+          "schemaName": "test_name",
+          "displayName": "Test Name",
+          "type": "String",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "schemaName": "test_local_picklist",
+          "displayName": "Test Local Picklist",
+          "type": "Picklist",
+          "required": false,
+          "options": [
+            { "value": 126480000, "label": "Option 1" },
+            { "value": 126480001, "label": "Option 2" },
+            { "value": 126480002, "label": "Option 3" }
+          ]
+        },
+        {
+          "schemaName": "test_integer",
+          "displayName": "Test Integer",
+          "type": "Integer",
+          "required": false,
+          "minValue": 0,
+          "maxValue": 1000
+        },
+        {
+          "schemaName": "test_decimal",
+          "displayName": "Test Decimal",
+          "type": "Decimal",
+          "required": false,
+          "precision": 2,
+          "minValue": 0,
+          "maxValue": 999999.99
+        },
+        {
+          "schemaName": "test_datetime",
+          "displayName": "Test DateTime",
+          "type": "DateTime",
+          "required": false,
+          "format": "DateOnly"
+        },
+        {
+          "schemaName": "test_boolean",
+          "displayName": "Test Boolean",
+          "type": "Boolean",
+          "required": false,
+          "trueLabel": "Active",
+          "falseLabel": "Inactive"
+        }
+      ]
+    }
+  ],
+  "relationships": []
+}
+

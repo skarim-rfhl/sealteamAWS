@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dataverse Metadata: Tables (Env/Solution + Prefix Filter + CRUD)</title>
+<meta http-equiv="x-ua-compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --bg:#0b0c10; --panel:#111318; --muted:#9aa3b2; --text:#e8eef9; --accent:#4da3ff; --ok:#35c759; --warn:#ffcc00; --err:#ff453a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+  header { padding:14px 16px; border-bottom:1px solid #1a1d24; position:sticky; top:0; background:rgba(11,12,16,.9); backdrop-filter: blur(6px); z-index: 10;}
+  h1 { margin:0; font-size:16px; font-weight:600; letter-spacing:.2px; }
+  .sub { color:var(--muted); font-size:12px; margin-top:2px; }
+  main { padding:16px; display:grid; grid-template-columns: 380px 1fr; gap:16px; }
+  .card { background:var(--panel); border:1px solid #1a1d24; border-radius:10px; }
+  .card h2 { font-size:14px; margin:0 0 10px; }
+  .pad { padding:14px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  input[type="text"], select { background:#0d0f14; color:var(--text); border:1px solid #222734; border-radius:8px; padding:10px 12px; width:100%; }
+  .small { font-size:12px; color:var(--muted); }
+  button { background:#0f131b; color:var(--text); border:1px solid #263146; border-radius:8px; padding:9px 12px; cursor:pointer; }
+  button:hover { border-color:#33405a; }
+  button.primary { background:linear-gradient(180deg,#1d3354,#16283f); border-color:#2a4061; }
+  .muted { color:var(--muted); }
+  .list { max-height: 70vh; overflow:auto; border-top:1px solid #1a1d24; }
+  .item { padding:12px 14px; border-bottom:1px solid #161922; display:grid; grid-template-columns: 1fr auto; gap:8px; }
+  .name { font-weight:600; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid #2a3141; color:#b9c4d6; }
+  .pill.custom { border-color:#295a3b; color:#aee3bf; }
+  .pill.system { border-color:#5a2b29; color:#f2b0a8; }
+  .tiny { font-size:12px; color:var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .badge { font-size:11px; padding:2px 6px; border-radius:6px; background:#172033; color:#bcd6ff; border:1px solid #243457; }
+  footer { padding:10px 16px; border-top:1px solid #1a1d24; color:#muted; display:flex; gap:8px; align-items:center; }
+  .log { max-height: 22vh; overflow:auto; font-size:12px; background:#0d0f14; border:1px solid #1a1d24; border-radius:8px; padding:8px; }
+  .log .ok { color:var(--ok); }
+  .log .warn { color:var(--warn); }
+  .log .err { color:var(--err); }
+  .rightHead { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  .btnrow { display:flex; gap:8px; }
+  .fieldBtn { font-size:12px; padding:4px 8px; border-radius:6px; }
+  .kbd { font-size:11px; border:1px solid #2a3141; padding:1px 6px; border-radius:6px; color:#b9c4d6; }
+  .count { font-weight:600; color:#cfe3ff; }
+  label.inline { display:flex; align-items:center; gap:8px; }
+  .danger { border-color:#5a2b29 !important; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Dataverse Metadata Explorer — Tables (Environment / Solution + CRUD)</h1>
+    <div class="sub">Browse tables from the current environment or a specific solution, filter by publisher prefix, and (carefully!) create / rename / delete tables.</div>
+  </header>
+
+  <main>
+    <!-- Left: Controls -->
+    <section class="card">
+      <div class="pad">
+        <h2>Controls</h2>
+
+        <div class="row" style="margin-top:6px;">
+          <button id="btnLoadEnv" class="primary">Load ALL tables (environment)</button>
+          <button id="btnExport" title="Export current list to JSON">Export JSON</button>
+        </div>
+
+        <div class="card pad" style="margin-top:10px;">
+          <div class="row" style="width:100%;">
+            <div style="flex:1; min-width:180px;">
+              <label class="tiny" for="txtSolution">Solution unique name</label>
+              <input id="txtSolution" type="text" placeholder="e.g., LDC_Rejected" />
+            </div>
+            <div>
+              <button id="btnLoadSolution">Load tables for solution</button>
+            </div>
+          </div>
+          <div class="small" style="margin-top:6px;">Loads only entity components from the given solution.</div>
+        </div>
+
+        <div class="card pad" style="margin-top:10px;">
+          <div class="row" style="width:100%;">
+            <div style="flex:1; min-width:160px;">
+              <label class="tiny" for="txtPrefix">Prefix / publisher filter</label>
+              <input id="txtPrefix" type="text" placeholder="e.g., sk (no underscore)" />
+            </div>
+            <div style="flex:1; min-width:160px;">
+              <label class="tiny" for="txtSearch">Quick search (name/logical/schema/otc)</label>
+              <input id="txtSearch" type="text" placeholder="e.g., account" />
+            </div>
+          </div>
+          <div class="small" style="margin-top:6px;">Prefix filter matches <span class="mono">SchemaName</span> like <span class="mono">sk_*</span>. Publisher is inferred from the prefix.</div>
+        </div>
+
+        <div class="grid" style="display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px;">
+          <div class="card pad">
+            <div class="tiny">Totals</div>
+            <div style="margin-top:4px;">
+              <span class="badge">All: <span id="statAll" class="count">0</span></span>
+              <span class="badge">Custom: <span id="statCustom" class="count">0</span></span>
+              <span class="badge">System: <span id="statSystem" class="count">0</span></span>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="tiny">Status</div>
+            <div id="status" style="margin-top:4px;" class="muted">Idle</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <h2>CRUD (⚠️ sandbox first)</h2>
+          <div class="card pad" style="margin-bottom:10px;">
+            <div class="tiny">Create custom table</div>
+            <div class="row">
+              <div style="flex:1; min-width:140px;">
+                <label class="tiny">Schema prefix</label>
+                <input id="crPrefix" type="text" placeholder="e.g., sk" />
+              </div>
+              <div style="flex:1; min-width:160px;">
+                <label class="tiny">Schema name (PascalCase)</label>
+                <input id="crName" type="text" placeholder="e.g., StaffAudit" />
+              </div>
+            </div>
+            <div class="row">
+              <div style="flex:1; min-width:220px;">
+                <label class="tiny">Display name</label>
+                <input id="crDisplay" type="text" placeholder="e.g., Staff Audit" />
+              </div>
+              <div style="flex:1; min-width:160px;">
+                <label class="tiny">Ownership</label>
+                <select id="crOwnership">
+                  <option value="UserOwned">User (Owner) Owned</option>
+                  <option value="OrganizationOwned">Organization Owned</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div style="flex:1; min-width:220px;">
+                <label class="tiny">Primary name attribute (schema suffix)</label>
+                <input id="crPrimaryName" type="text" placeholder="e.g., name" />
+              </div>
+              <div>
+                <button id="btnCreate" class="primary">Create table</button>
+              </div>
+            </div>
+            <div class="small" style="margin-top:6px;">We'll create <span class="mono">SchemaName = &lt;prefix&gt;_&lt;name&gt;</span> with a primary text attribute <span class="mono">&lt;prefix&gt;_&lt;primarySuffix&gt;</span> and add it to your solution.</div>
+          </div>
+
+          <div class="card pad" style="margin-bottom:10px;">
+            <div class="tiny">Rename table (display name)</div>
+            <div class="row">
+              <div style="flex:1; min-width:180px;">
+                <label class="tiny">Logical name</label>
+                <input id="rnLogical" type="text" placeholder="e.g., sk_staffaudit" />
+              </div>
+              <div style="flex:1; min-width:200px;">
+                <label class="tiny">New display name</label>
+                <input id="rnDisplay" type="text" placeholder="e.g., Staff Audit Log" />
+              </div>
+              <div>
+                <button id="btnRename">Rename</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="tiny">Delete table</div>
+            <div class="row">
+              <div style="flex:1; min-width:180px;">
+                <label class="tiny">Logical name</label>
+                <input id="delLogical" type="text" placeholder="e.g., sk_staffaudit" />
+              </div>
+              <div>
+                <button id="btnDelete" class="danger">Delete</button>
+              </div>
+            </div>
+            <div class="small" style="margin-top:6px; color:#f2b0a8;">Irreversible. This completely removes the table and its data.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <h2>Log</h2>
+          <div id="log" class="log mono" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Results -->
+    <section class="card">
+      <div class="pad rightHead">
+        <h2>Tables</h2>
+        <div class="btnrow tiny">
+          <span class="pill">Showing <span id="visibleCount">0</span></span>
+          <span class="pill custom">Custom</span>
+          <span class="pill system">System</span>
+        </div>
+      </div>
+      <div id="list" class="list" role="list" aria-label="Tables list"></div>
+      <footer>
+        <span class="tiny">Tip: Press <span class="kbd">L</span> to reload environment, <span class="kbd">S</span> to load the solution, <span class="kbd">/</span> to focus search.</span>
+      </footer>
+    </section>
+  </main>
+
+<script>
+(function () {
+  // -------- State + DOM --------
+  const $ = (id) => document.getElementById(id);
+  const logEl = $("log");
+  const statusEl = $("status");
+  const listEl = $("list");
+  const statAll = $("statAll");
+  const statCustom = $("statCustom");
+  const statSystem = $("statSystem");
+  const visibleCountEl = $("visibleCount");
+  const searchEl = $("txtSearch");
+  const prefixEl = $("txtPrefix");
+  const solutionEl = $("txtSolution");
+
+  // CRUD inputs
+  const crPrefix = $("crPrefix");
+  const crName = $("crName");
+  const crDisplay = $("crDisplay");
+  const crOwnership = $("crOwnership");
+  const crPrimaryName = $("crPrimaryName");
+  const rnLogical = $("rnLogical");
+  const rnDisplay = $("rnDisplay");
+  const delLogical = $("delLogical");
+
+  // convenience
+  solutionEl.value = "LDC_Rejected";
+
+  let rawTables = [];
+  let filtered = [];
+  let publishers = []; // { customizationprefix, friendlyname }
+
+  // -------- Utilities --------
+  const log = (msg, cls = "") => {
+    const line = document.createElement("div");
+    if (cls) line.className = cls;
+    line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  };
+  const setStatus = (msg) => statusEl.textContent = msg;
+
+  function getWebApiUrlSafe() {
+    try {
+      const ctx = (window.Xrm?.Utility?.getGlobalContext?.()) || (parent?.Xrm?.Utility?.getGlobalContext?.());
+      if (ctx) return ctx.getClientUrl() + "/api/data/v9.2";
+    } catch {}
+    return window.location.origin + "/api/data/v9.2";
+  }
+
+  async function fetchJsonSafe(url, { retrySansQuery = false } = {}) {
+    const headers = {
+      "OData-MaxVersion": "4.0",
+      "OData-Version": "4.0",
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Prefer": "odata.maxpagesize=500"
+    };
+    const res = await fetch(url, { headers, credentials: "same-origin" });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => "");
+      if (!retrySansQuery && res.status === 400 && /\bquery parameter\b.+not supported/i.test(txt)) {
+        const bare = url.split("?")[0];
+        const minimal = bare + "?$select=LogicalName,SchemaName,DisplayName,IsCustomEntity,ObjectTypeCode";
+        return fetchJsonSafe(minimal, { retrySansQuery: true });
+      }
+      throw new Error(`HTTP ${res.status} ${res.statusText} — ${txt}`);
+    }
+    return res.json();
+  }
+
+  async function sendJson(method, url, body = null, extraHeaders = {}) {
+    const headers = {
+      "OData-MaxVersion": "4.0",
+      "OData-Version": "4.0",
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      // ensure metadata writes go to the active solution if provided
+      ...(solutionEl.value ? { "MSCRM.SolutionUniqueName": solutionEl.value.trim() } : {}),
+      ...extraHeaders
+    };
+    const res = await fetch(url, {
+      method,
+      headers,
+      credentials: "same-origin",
+      body: body ? JSON.stringify(body) : null
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => "");
+      throw new Error(`HTTP ${res.status} ${res.statusText} — ${txt}`);
+    }
+    try { return await res.json(); } catch { return null; }
+  }
+
+  const escapeODataString = (s) => String(s).replace(/'/g,"''");
+  const toBareGuid = (g) => String(g).replace(/[{}]/g, "").toLowerCase();
+
+  // -------- Publishers (prefix → friendly name) --------
+  async function loadPublishers() {
+    try {
+      const base = getWebApiUrlSafe();
+      let url = `${base}/publishers?$select=customizationprefix,friendlyname`;
+      const all = [];
+      while (url) {
+        const data = await fetchJsonSafe(url);
+        (data.value || []).forEach(p => {
+          if (p.customizationprefix) {
+            all.push({ customizationprefix: p.customizationprefix.toLowerCase(), friendlyname: p.friendlyname });
+          }
+        });
+        url = data["@odata.nextLink"] || null;
+      }
+      publishers = all;
+      log(`Loaded ${publishers.length} publishers (prefix map).`, "ok");
+    } catch (e) {
+      log(`Publishers load failed (optional): ${e.message}`, "warn");
+    }
+  }
+  function prefixToPublisher(prefix) {
+    const p = publishers.find(x => x.customizationprefix === String(prefix || "").toLowerCase());
+    return p ? p.friendlyname : null;
+  }
+
+  // -------- Loaders: Environment --------
+  async function loadAllTables() {
+    const base = getWebApiUrlSafe();
+    let url = `${base}/EntityDefinitions?$select=LogicalName,SchemaName,DisplayName,IsCustomEntity,ObjectTypeCode`;
+    const all = [];
+    setStatus("Loading tables (environment) …");
+    log("Loading EntityDefinitions (environment) …");
+
+    while (url) {
+      const data = await fetchJsonSafe(url);
+      (data.value || []).forEach(e => {
+        const schema = e.SchemaName || "";
+        const prefix = schema.includes("_") ? schema.split("_")[0] : "";
+        all.push(makeRow(e, prefix));
+      });
+      url = data["@odata.nextLink"] || null;
+    }
+
+    log(`Loaded ${all.length} tables from environment.`, "ok");
+    setStatus(`Loaded ${all.length} tables`);
+    return all;
+  }
+
+  // -------- Loaders: Solution --------
+  async function resolveSolutionId(uniqueName) {
+    const base = getWebApiUrlSafe();
+    const url = `${base}/solutions?$select=solutionid,uniquename,friendlyname&$filter=uniquename eq '${escapeODataString(uniqueName)}'`;
+    const data = await fetchJsonSafe(url);
+    const sol = (data.value || [])[0];
+    if (!sol) throw new Error(`Solution '${uniqueName}' not found`);
+    return { id: sol.solutionid, name: sol.friendlyname || sol.uniquename };
+  }
+
+  // componenttype 1 = Entity
+  async function loadSolutionEntityIds(solutionId) {
+    const base = getWebApiUrlSafe();
+    let url = `${base}/solutioncomponents`
+            + `?$select=objectid,componenttype`
+            + `&$filter=_solutionid_value eq ${toBareGuid(solutionId)} and componenttype eq 1`;
+
+    const ids = [];
+    while (url) {
+      const data = await fetchJsonSafe(url);
+      (data.value || []).forEach(c => { if (c.objectid) ids.push(c.objectid); });
+      url = data["@odata.nextLink"] || null;
+    }
+    return ids;
+  }
+
+  // -------- Common helpers --------
+  function makeRow(e, prefix) {
+    const publisherName = prefixToPublisher(prefix) || "";
+    return {
+      logicalName: e.LogicalName || "",
+      schemaName: e.SchemaName || "",
+      displayName: e.DisplayName?.UserLocalizedLabel?.Label ?? e.LogicalName,
+      isCustom: !!e.IsCustomEntity,
+      objectTypeCode: e.ObjectTypeCode,
+      prefix,
+      publisherName
+    };
+  }
+
+  async function loadFieldsForTable(logicalName) {
+    const base = getWebApiUrlSafe();
+    let url = `${base}/EntityDefinitions(LogicalName='${escapeODataString(logicalName)}')/Attributes?$select=LogicalName,AttributeType,DisplayName`;
+    log(`Loading fields for ${logicalName}…`);
+    const all = [];
+    while (url) {
+      const data = await fetchJsonSafe(url);
+      (data.value || []).forEach(a => {
+        all.push({
+          logicalName: a.LogicalName,
+          type: a.AttributeType,
+          displayName: a.DisplayName?.UserLocalizedLabel?.Label ?? a.LogicalName
+        });
+      });
+      url = data["@odata.nextLink"] || null;
+    }
+    log(`Fields loaded for ${logicalName}: ${all.length}`, "ok");
+    return all;
+  }
+
+  // -------- Filtering + Rendering --------
+  function applyFilter() {
+    const q = (searchEl.value || "").trim().toLowerCase();
+    const pf = (prefixEl.value || "").trim().toLowerCase().replace(/_+$/,"");
+    filtered = rawTables.filter(t => {
+      const matchesPrefix = !pf ? true : (t.prefix.toLowerCase() === pf);
+      const matchesText = !q ? true : (
+        (t.displayName || "").toLowerCase().includes(q) ||
+        (t.logicalName || "").toLowerCase().includes(q) ||
+        (t.schemaName || "").toLowerCase().includes(q) ||
+        String(t.objectTypeCode || "").includes(q) ||
+        (t.publisherName || "").toLowerCase().includes(q)
+      );
+      return matchesPrefix && matchesText;
+    });
+    renderStats();
+    renderList();
+  }
+
+  function renderStats() {
+    statAll.textContent = rawTables.length;
+    statCustom.textContent = rawTables.filter(t => t.isCustom).length;
+    statSystem.textContent = rawTables.filter(t => !t.isCustom).length;
+    visibleCountEl.textContent = filtered.length;
+  }
+
+  function renderList() {
+    listEl.innerHTML = "";
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "pad muted";
+      empty.textContent = "No tables match the current filters.";
+      listEl.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    filtered.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "item";
+      row.setAttribute("role", "listitem");
+
+      const left = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "name";
+      title.textContent = t.displayName || t.logicalName;
+
+      const meta = document.createElement("div");
+      meta.className = "tiny mono";
+      const pub = t.publisherName ? ` · publisher: ${t.publisherName}` : "";
+      meta.textContent = `${t.logicalName} · ${t.schemaName} · otc: ${t.objectTypeCode ?? "—"}${pub}`;
+
+      const chip = document.createElement("span");
+      chip.className = `pill ${t.isCustom ? "custom" : "system"}`;
+      chip.textContent = t.isCustom ? (t.prefix ? `Custom (${t.prefix})` : "Custom") : "System";
+
+      left.appendChild(title);
+      left.appendChild(meta);
+      left.appendChild(chip);
+
+      const right = document.createElement("div");
+      const btn = document.createElement("button");
+      btn.className = "fieldBtn";
+      btn.textContent = "Load fields";
+      btn.addEventListener("click", async () => {
+        try {
+          btn.disabled = true;
+          btn.textContent = "Loading…";
+          const fields = await loadFieldsForTable(t.logicalName);
+          showFieldsInline(row, fields);
+        } catch (e) {
+          log(`Error loading fields for ${t.logicalName}: ${e.message}`, "err");
+          alert(`Failed to load fields: ${e.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Load fields";
+        }
+      });
+      right.appendChild(btn);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      frag.appendChild(row);
+    });
+    listEl.appendChild(frag);
+  }
+
+  function showFieldsInline(containerRow, fields) {
+    const existing = containerRow.querySelector("details");
+    if (existing) existing.remove();
+
+    const details = document.createElement("details");
+    details.open = true;
+    const summary = document.createElement("summary");
+    summary.textContent = `Fields (${fields.length})`;
+    details.appendChild(summary);
+
+    if (!fields.length) {
+      const none = document.createElement("div");
+      none.className = "tiny muted pad";
+      none.textContent = "No fields returned.";
+      details.appendChild(none);
+    } else {
+      const wrap = document.createElement("div");
+      wrap.className = "pad";
+      const ul = document.createElement("div");
+      ul.style.display = "grid";
+      ul.style.gridTemplateColumns = "repeat(2,minmax(0,1fr))";
+      ul.style.gap = "8px";
+
+      fields.forEach(f => {
+        const li = document.createElement("div");
+        li.className = "card pad";
+        const dn = document.createElement("div");
+        dn.textContent = f.displayName;
+        dn.style.fontWeight = "600";
+        const meta = document.createElement("div");
+        meta.className = "tiny mono muted";
+        meta.textContent = `${f.logicalName} · ${f.type}`;
+        li.appendChild(dn);
+        li.appendChild(meta);
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      details.appendChild(wrap);
+    }
+    containerRow.appendChild(details);
+  }
+
+  function exportJson() {
+    const out = JSON.stringify(filtered, null, 2);
+    const blob = new Blob([out], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "dataverse_tables.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    log("Exported current view to dataverse_tables.json", "ok");
+  }
+
+  // -------- Solution table loader (bare GUID filters) --------
+  async function loadTablesForSolution(solutionUniqueName) {
+    setStatus("Resolving solution …");
+    log(`Resolving solution '${solutionUniqueName}' …`);
+    const sol = await resolveSolutionId(solutionUniqueName);
+    log(`Solution resolved: ${sol.name} (${sol.id})`, "ok");
+
+    setStatus("Loading solution components …");
+    const entityMetadataIds = await loadSolutionEntityIds(sol.id);
+    if (!entityMetadataIds.length) {
+      log("No entity components found in that solution.", "warn");
+      return [];
+    }
+    log(`Found ${entityMetadataIds.length} entity components in solution. Fetching metadata …`);
+
+    const base = getWebApiUrlSafe();
+    const all = [];
+    const chunkSize = 20;
+
+    for (let i = 0; i < entityMetadataIds.length; i += chunkSize) {
+      const orClause = entityMetadataIds
+        .slice(i, i + chunkSize)
+        .map(id => `MetadataId eq ${toBareGuid(id)}`)
+        .join(" or ");
+
+      let url = `${base}/EntityDefinitions?$select=LogicalName,SchemaName,DisplayName,IsCustomEntity,ObjectTypeCode&$filter=${orClause}`;
+      while (url) {
+        const data = await fetchJsonSafe(url);
+        (data.value || []).forEach(e => {
+          const schema = e.SchemaName || "";
+          const prefix = schema.includes("_") ? schema.split("_")[0] : "";
+          all.push(makeRow(e, prefix));
+        });
+        url = data["@odata.nextLink"] || null;
+      }
+    }
+    log(`Loaded ${all.length} tables from solution '${sol.name}'.`, "ok");
+    setStatus(`Loaded ${all.length} tables`);
+    return all;
+  }
+
+  // -------- CRUD: Create / Rename / Delete --------
+  function labelObj(label) {
+    return { LocalizedLabels: [{ Label: label, LanguageCode: 1033 }] };
+  }
+
+  // Check if entity already exists by SchemaName or LogicalName
+  async function entityExists({ schemaName, logicalName }) {
+    const base = getWebApiUrlSafe();
+    const parts = [];
+    if (schemaName) parts.push(`SchemaName eq '${escapeODataString(schemaName)}'`);
+    if (logicalName) parts.push(`LogicalName eq '${escapeODataString(logicalName)}'`);
+    const filter = parts.join(" or ");
+    const url = `${base}/EntityDefinitions?$select=LogicalName,SchemaName&$filter=${filter}`;
+    const data = await fetchJsonSafe(url);
+    return (data.value || []).length > 0;
+  }
+
+  // Build a StringAttributeMetadata marked as the primary name
+  function stringPrimaryAttribute(schemaName, display) {
+    return {
+      "@odata.type":"Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "SchemaName": schemaName,
+      "DisplayName": labelObj(display),
+      "Description": labelObj("Primary name"),
+      "AttributeType": "String",
+      "AttributeTypeName": { "Value": "StringType" },
+      "MaxLength": 100,
+      "IsPrimaryName": true,
+      "RequiredLevel": { "Value": "ApplicationRequired" }
+    };
+  }
+
+  async function createTable() {
+    const prefix = (crPrefix.value || "").trim();
+    const name = (crName.value || "").trim();
+    const display = (crDisplay.value || "").trim();
+    const ownership = crOwnership.value || "UserOwned";
+    const primarySuffix = (crPrimaryName.value || "name").trim();
+    const solutionName = (solutionEl.value || "").trim(); // used in header
+
+    if (!prefix || !name || !display || !primarySuffix) {
+      alert("Please fill Schema prefix, Schema name, Display name, and Primary name attribute suffix.");
+      return;
+    }
+
+    const schemaName = `${prefix}_${name}`;                 // e.g., sk_Testtable
+    const primaryNameSchema = `${prefix}_${primarySuffix}`; // e.g., sk_name
+    const logicalName = schemaName.toLowerCase(); // e.g., sk_testtable
+
+    // Preflight: block duplicates by SchemaName or LogicalName
+    if (await entityExists({ schemaName, logicalName })) {
+      const msg = `A table with SchemaName '${schemaName}' (or LogicalName '${logicalName}') already exists. ` +
+                  `Pick a different name (e.g., ${schemaName}_2).`;
+      log(msg, "warn");
+      alert(msg);
+      return;
+    }
+
+    const displayPlural = display.endsWith("s") ? display : `${display}s`;
+    const base = getWebApiUrlSafe();
+    const url = `${base}/EntityDefinitions`;
+
+    // EntityMetadata + deep-insert primary name attribute (supported path)
+    const body = {
+      "@odata.type":"Microsoft.Dynamics.CRM.EntityMetadata",
+      "SchemaName": schemaName,
+      "DisplayName": labelObj(display),
+      "DisplayCollectionName": labelObj(displayPlural),
+      "Description": labelObj("Created via Web API"),
+      "OwnershipType": ownership,             // "UserOwned" | "OrganizationOwned"
+      "HasActivities": false,
+      "HasNotes": true,
+      "IsActivity": false,
+      // tell the platform which attribute is the primary name
+      "PrimaryNameAttribute": primaryNameSchema,
+      // deep insert the primary name attribute
+      "Attributes": [ stringPrimaryAttribute(primaryNameSchema, `${display} Name`) ]
+    };
+
+    log(`Creating table ${schemaName} …`);
+    setStatus("Creating table …");
+    try {
+      await sendJson("POST", url, body, solutionName ? { "MSCRM.SolutionUniqueName": solutionName } : {});
+      log(`Created table ${schemaName}`, "ok");
+      setStatus("Table created");
+      // refresh view
+      rawTables = await loadAllTables();
+      filtered = rawTables.slice();
+      renderStats(); renderList();
+    } catch (e) {
+      log(`Create failed: ${e.message}`, "err");
+      alert(e.message);
+    }
+  }
+
+  async function renameTableDisplay() {
+    const logical = (rnLogical.value || "").trim();
+    const newDisplay = (rnDisplay.value || "").trim();
+    if (!logical || !newDisplay) {
+      alert("Enter logical name and new display name.");
+      return;
+    }
+    const base = getWebApiUrlSafe();
+    const url = `${base}/EntityDefinitions(LogicalName='${escapeODataString(logical)}')`;
+    const body = { DisplayName: labelObj(newDisplay) };
+
+    log(`Renaming ${logical} …`);
+    setStatus("Renaming …");
+    await sendJson("PATCH", url, body, { "If-Match": "*" });
+    log(`Renamed ${logical} display name -> ${newDisplay}`, "ok");
+    setStatus("Renamed");
+  }
+
+  async function deleteTable() {
+    const logical = (delLogical.value || "").trim();
+    if (!logical) { alert("Enter logical name to delete."); return; }
+    if (!confirm(`Delete table '${logical}'? This cannot be undone.`)) return;
+
+    const base = getWebApiUrlSafe();
+    const url = `${base}/EntityDefinitions(LogicalName='${escapeODataString(logical)}')`;
+    log(`Deleting ${logical} …`);
+    setStatus("Deleting …");
+    await sendJson("DELETE", url);
+    log(`Deleted ${logical}`, "ok");
+    setStatus("Deleted");
+  }
+
+  // -------- Events --------
+  $("btnLoadEnv").addEventListener("click", async () => {
+    try {
+      $("btnLoadEnv").disabled = true;
+      setStatus("Initializing …");
+      await loadPublishers(); // optional
+      rawTables = await loadAllTables();
+      searchEl.value = ""; prefixEl.value = "";
+      filtered = rawTables.slice();
+      renderStats(); renderList();
+    } catch (e) {
+      log(`Load failed: ${e.message}`, "err");
+      setStatus("Error — see log");
+      alert(`Failed to load tables:\n\n${e.message}`);
+    } finally {
+      $("btnLoadEnv").disabled = false;
+    }
+  });
+
+  $("btnLoadSolution").addEventListener("click", async () => {
+    const name = (solutionEl.value || "").trim();
+    if (!name) { alert("Enter a solution unique name (e.g., LDC_Rejected)."); return; }
+    try {
+      $("btnLoadSolution").disabled = true;
+      setStatus("Initializing …");
+      await loadPublishers(); // optional
+      rawTables = await loadTablesForSolution(name);
+      searchEl.value = "";
+      filtered = rawTables.slice();
+      renderStats(); renderList();
+    } catch (e) {
+      log(`Solution load failed: ${e.message}`, "err");
+      setStatus("Error — see log");
+      alert(`Failed to load solution tables:\n\n${e.message}`);
+    } finally {
+      $("btnLoadSolution").disabled = false;
+    }
+  });
+
+  $("btnExport").addEventListener("click", exportJson);
+  $("btnCreate").addEventListener("click", async () => {
+    try { await createTable(); } catch (e) { log(`Create failed: ${e.message}`, "err"); alert(e.message); }
+  });
+  $("btnRename").addEventListener("click", async () => {
+    try { await renameTableDisplay(); } catch (e) { log(`Rename failed: ${e.message}`, "err"); alert(e.message); }
+  });
+  $("btnDelete").addEventListener("click", async () => {
+    try { await deleteTable(); } catch (e) { log(`Delete failed: ${e.message}`, "err"); alert(e.message); }
+  });
+
+  searchEl.addEventListener("input", applyFilter);
+  prefixEl.addEventListener("input", applyFilter);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "l" || e.key === "L") { $("btnLoadEnv").click(); }
+    if (e.key === "s" || e.key === "S") { $("btnLoadSolution").click(); }
+    if (e.key === "/") { e.preventDefault(); searchEl.focus(); }
+  });
+
+  // Auto-init sanity notice
+  setTimeout(() => {
+    const hasXrm = !!(window.Xrm || (parent && parent.Xrm));
+    if (!hasXrm) {
+      log("Xrm not detected — host this inside Dataverse for auth/session.", "warn");
+    }
+  }, 250);
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

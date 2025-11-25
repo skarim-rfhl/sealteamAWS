@@ -1,0 +1,78 @@
+---
+description: "Bar chart implementation guidelines using GenericBarChart component. Load when: user asks to add/create/modify bar charts."
+globs: src/pages/InteractiveCharts.jsx, src/components/charts/**
+alwaysApply: false
+---
+
+# BAR CHART IMPLEMENTATION RULE
+
+## When This Rule Applies
+
+**Trigger this rule when user asks to:**
+- "Add a bar chart"
+- "Create a chart showing [X] by [Y]"
+- "Visualize [data] in a bar chart"
+- "Make a chart for [metric]"
+- "Show [breakdown] by [category]"
+- Any request involving bar chart creation
+
+---
+
+## MANDATORY: Read Documentation FIRST
+
+**BEFORE doing ANYTHING, you MUST:**
+
+1. **Read:** `docs/reference/GENERIC-BARCHART-GUIDE.md`
+2. **Understand:** All props, examples, and patterns
+3. **Ask:** The 10 questions from the guide
+
+**DO NOT start coding until you've asked all required questions!**
+
+---
+
+## Quick Process
+
+1. **Ask Discovery Questions** - Use the 10 questions from GENERIC-BARCHART-GUIDE.md
+2. **Verify Data Availability** - Check fields exist in data
+3. **Implement Following Pattern** - Use examples from guide
+4. **Update filteredData** - Add click interactions if needed
+5. **Build & Test** - Verify chart works correctly
+
+---
+
+## Common Mistakes to AVOID
+
+1. **DON'T** start coding before asking questions
+2. **DON'T** hardcode colors - use config.colors
+3. **DON'T** use `params.data.name` in click handler - use `params.name`
+4. **DON'T** forget to add `selectedItems` to filteredData dependencies
+5. **DON'T** add `$` to tooltip formatters - formatSmartAmount includes it
+6. **DON'T** use null for selectedItems - use empty array `[]`
+7. **DON'T** skip reading the guide - it has all the answers!
+
+---
+
+## Success Checklist
+
+- [ ] Read GENERIC-BARCHART-GUIDE.md
+- [ ] Asked all 10 discovery questions
+- [ ] Implemented following guide patterns
+- [ ] Used semantic colors for status
+- [ ] Enabled click interactions (if requested)
+- [ ] Updated filteredData logic
+- [ ] Build passes
+- [ ] Chart displays correctly
+- [ ] User confirmed it meets requirements
+
+---
+
+## Quick Reference
+
+**Guide:** `docs/reference/GENERIC-BARCHART-GUIDE.md`  
+**Component:** `src/components/charts/GenericBarChart/GenericBarChart.jsx`  
+**Example:** `src/pages/InteractiveCharts.jsx` (Currency Amount Chart)  
+**Color Config:** `configs/visual/colors.js`
+
+---
+
+**Remember: The guide has EVERYTHING. Read it first, ask questions, then implement!**

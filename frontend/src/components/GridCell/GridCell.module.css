@@ -1,0 +1,166 @@
+/**
+ * GridCell Component Styles
+ * Excel-style grid cell with variant-specific styling
+ */
+
+/* Base grid cell styles */
+.gridCell {
+  border-right: 1px solid #d1d5db; /* border-gray-300 */
+  border-bottom: 1px solid #d1d5db;
+  padding: 0;
+  position: relative;
+  vertical-align: top;
+  /* Removed transition for instant, snappy navigation */
+}
+
+/* Variant: Default (read-only display) */
+.default {
+  cursor: default;
+}
+
+/* Variant: Dropdown cell */
+.dropdown {
+  cursor: pointer;
+}
+
+.dropdown:hover {
+  background-color: #f3f4f6; /* bg-gray-100 */
+}
+
+/* Variant: Text input cell */
+.text {
+  cursor: pointer;
+}
+
+.text:hover {
+  background-color: #f3f4f6;
+}
+
+/* Variant: Textarea cell */
+.textarea {
+  cursor: pointer;
+}
+
+.textarea:hover {
+  background-color: #f3f4f6;
+}
+
+/* Variant: Readonly cell (non-editable) */
+.readonly {
+  cursor: default;
+  background-color: #f9fafb; /* bg-gray-50 */
+}
+
+/* Variant: Timer cell */
+.timer {
+  cursor: default;
+}
+
+/* Focused cell state (keyboard navigation) - Subtle gray border */
+.focused {
+  box-shadow: inset 0 0 0 2px #374151; /* ring-2 ring-gray-700 */
+  z-index: 1;
+}
+
+/* Active row cell state - Removed blue background */
+.active {
+  /* No cell-level active styling - rely on row colors */
+}
+
+/* Selected cell state (range selection) */
+.selected {
+  background-color: #dbeafe !important; /* bg-blue-100 */
+  border: 1px solid #3b82f6 !important; /* border-blue-500 */
+  position: relative;
+  user-select: none; /* Prevent text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Selection range indicator */
+.selected::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border: 2px solid #3b82f6;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Prevent text selection in selected cell inputs */
+.selected input,
+.selected textarea,
+.selected select {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* Resize handle for row height */
+.resizeHandle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: transparent;
+  cursor: row-resize;
+  opacity: 0;
+  transition: opacity 150ms ease-in-out, background-color 150ms ease-in-out;
+  z-index: 10;
+}
+
+.resizeHandle:hover {
+  opacity: 1;
+  background-color: #3b82f6; /* bg-blue-500 */
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .gridCell {
+    border-right-color: #4b5563; /* border-gray-600 */
+    border-bottom-color: #4b5563;
+  }
+
+  .dropdown:hover,
+  .text:hover,
+  .textarea:hover {
+    background-color: #374151; /* bg-gray-700 */
+  }
+
+  .readonly {
+    background-color: #1f2937; /* bg-gray-800 */
+  }
+
+  .focused {
+    box-shadow: inset 0 0 0 2px #9ca3af; /* ring-2 ring-gray-400 in dark mode */
+  }
+
+  .active {
+    /* No active styling in dark mode either */
+  }
+
+  .resizeHandle:hover {
+    background-color: #60a5fa; /* bg-blue-400 */
+  }
+}
+
+/* Accessibility: Focus visible for keyboard users - Gray outline */
+.gridCell:focus-visible {
+  outline: 2px solid #374151;
+  outline-offset: -2px;
+}
+
+
+
+
+
+

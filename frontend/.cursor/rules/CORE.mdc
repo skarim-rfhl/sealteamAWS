@@ -1,0 +1,175 @@
+---
+description: "Core project rules - config-driven architecture, check-first patterns, documentation rules. These drive everything."
+globs: **/*
+alwaysApply: true
+---
+
+# CORE RULES - RFHL Portals Baseline
+
+## PRIMARY GOAL - READ THIS FIRST!
+
+**This is a BASELINE PROJECT for creating new Dataverse portals in 5 minutes.**
+
+**CRITICAL SUCCESS METRIC:** Can a developer copy this folder, change ONE config line, and have a working portal for their new app?
+
+**EVERYTHING must be config-driven** to make rebranding effortless:
+- Table names → config
+- Field names → config
+- Colors, branding → config
+- Features, routes → config
+- Page sizes, defaults → config
+- Messages, labels → config
+- NEVER hardcode anything that varies between apps!
+
+**Example Use Case:**
+```bash
+# Copy baseline
+cp -r RFHL_Portals_Baseline My_ATS_Portal
+
+# Change ONE line in configs/core/identity.js
+PREFIX = "ats_"  # Was: "sk_"
+
+# Done! New portal ready in 5 minutes
+pnpm install && pnpm dev
+```
+
+**If you're adding code, ask:** "Will this be easy to rebrand for a new app?"
+
+---
+
+## PROJECT CONTEXT
+
+**What**: Reusable baseline for Power Platform Portals - Turn into ANY app in 5 minutes  
+**Stack**: React + Vite + Dataverse + Power Apps integration  
+**Key Feature**: Config-driven, role-based, fully audited CRUD operations  
+**Current Instance**: LDC Portal (Loan Documentation Center) as example
+
+---
+
+## 1. CHECK FIRST, CREATE NEVER
+
+**Before ANY new code:**
+1. Check `src/components/index.js` - all 60+ components listed
+2. Check `src/services/` - all data operations
+3. Check `src/utils/` - all helpers
+4. Check `configs/` - all settings
+
+**Only create if genuinely missing.**
+
+---
+
+## 2. CONFIG DRIVES EVERYTHING
+
+```javascript
+// NEVER
+const table = 'sk_staff_entries';
+const field = 'sk_customername';
+
+// ALWAYS
+const table = config.tables.staffEntry;
+const field = config.fields.staffEntry.customerName.logicalName;
+```
+
+**All settings in `configs/`** - No exceptions.
+
+---
+
+## 3. DOCUMENTATION: CHECK FIRST, CORRECT LOCATION
+
+**MANDATORY BEFORE creating ANY .md file:**
+1. Check `.cursor/rules/DOCUMENTATION.mdc` - Learn where files go
+2. Search docs/ folder - Use `list_dir` and `glob_file_search` 
+3. Check for similar files - Look for related topics/analyses
+4. UPDATE existing file instead of creating new one
+
+**Placement Rules:**
+- Behavioral guides → docs/guides/behavioral/
+- Technical guides → docs/guides/technical/
+- Setup guides → docs/guides/setup/
+- Session summaries → docs/archive-session-summaries/
+- Reference material → docs/reference/
+- NEVER create at docs/ root (8 files max - it's FULL!)
+
+**Only create NEW docs if:**
+- User explicitly requests it
+- No similar/related doc exists after thorough search
+- You know the CORRECT location (see DOCUMENTATION.mdc)
+
+---
+
+## 4. COMPONENT STRUCTURE
+
+**Complex component** (has styles/tests):
+```
+ComponentName/
+  ComponentName.jsx
+  ComponentName.module.css
+  index.js
+```
+
+**Simple component** (< 100 lines, no styles):
+```
+ComponentName.jsx
+```
+
+**When in doubt: single file.**
+
+---
+
+## 5. AUTO VERSION BUMPING FOR TEST BUILDS
+
+**For Dataverse cache busting:**
+```bash
+# Regular build (auto-bumps version)
+pnpm run build
+
+# Production build (no version bump)
+pnpm run build:prod
+```
+
+**Why:** Dataverse caches aggressively - version bump ensures refresh shows changes.
+
+---
+
+## 6. SELF-HEALING CODE
+
+**If you find missing core functionality:**
+1. Add it to the appropriate location (don't ask permission)
+2. Follow existing patterns exactly
+3. Update exports/imports
+4. Build to verify
+5. Commit with clear message
+
+**Examples:**
+- Missing field in schema → Add to `configs/schema/fields/`
+- Missing component export → Add to `src/components/index.js`
+- Missing utility → Add to `src/utils/`
+- Missing validation → Add to validation config
+
+**Don't ask "should I add this?" - If it's core to the pattern, add it.**
+
+---
+
+## NEVER
+
+1. Hardcode table/field names
+2. Assume Dataverse field types
+3. Store numeric IDs in audit trail
+4. Remove working features
+5. Skip error handling
+6. Create components without checking existing
+7. Use inline styles (use CSS Modules)
+8. Create temp .md files you don't clean up
+9. Ask permission to fix obvious missing pieces
+
+---
+
+## Quick References
+
+**See `INDEX.mdc` for navigation links**
+
+**For UI/UX patterns:** `.cursor/rules/UI-UX-RULES.mdc`  
+**For Dataverse basics:** `.cursor/rules/DATAVERSE-BASICS.mdc`  
+**For Dataverse integration:** `.cursor/rules/DATAVERSE.mdc`  
+**For field addition:** `.cursor/rules/FIELD-ADDITION.mdc`  
+**For documentation:** `.cursor/rules/DOCUMENTATION.mdc`

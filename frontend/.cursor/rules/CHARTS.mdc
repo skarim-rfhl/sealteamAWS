@@ -1,0 +1,140 @@
+---
+description: "Interactive charts development patterns for ECharts integration. Load when: adding/modifying charts in InteractiveCharts.jsx or debugging chart issues."
+globs: src/pages/InteractiveCharts.jsx, src/components/charts/**
+alwaysApply: false
+---
+
+# CHARTS - MANDATORY READING BEFORE ANY CHART WORK
+
+## BEFORE TOUCHING InteractiveCharts.jsx
+
+**IF you're working on ANY chart-related task:**
+
+1. **READ `docs/guides/development/INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md` FIRST**
+2. **COPY patterns from existing working charts**
+3. **NEVER invent new patterns**
+
+---
+
+## When This Rule Applies
+
+**Any time you:**
+- Add a new chart to `InteractiveCharts.jsx`
+- Modify existing chart options
+- Debug chart rendering issues
+- Add chart interactions/filtering
+- Change chart data processing
+
+**You MUST read the guide first!**
+
+---
+
+## The Problem (What Happens When You Don't Read the Guide)
+
+```javascript
+// WRONG - What AI does without reading guide
+const myChartOption = useMemo(() => {
+  const data = filteredData.map(e => e.value);
+  return { series: [{ type: 'bar', data }] };
+}, [filteredData]); // Missing selection dependencies!
+
+// Result: Filters don't work, cross-filtering broken, no selection states
+```
+
+---
+
+## The Solution (What Guide Teaches)
+
+```javascript
+// CORRECT - Following documented pattern
+const myChartOption = useMemo(() => {
+  // STEP 1: Build data aggregation object
+  const data = {};
+  filteredData.forEach(entry => {
+    const key = entry.someField || 'Not Set';
+    if (!data[key]) data[key] = { count: 0, total: 0 };
+    data[key].count++;
+    data[key].total += parseFloat(entry.amount) || 0;
+  });
+
+  // STEP 2: Convert to sorted array
+  const sortedData = Object.entries(data)
+    .map(([name, data]) => ({ name, ...data }))
+    .sort((a, b) => b.total - a.total);
+
+  // STEP 3: Create complex data objects with selection states
+  const seriesData = sortedData.map((item) => {
+    const isSelected = selectedItems.includes(item.name);
+    return {
+      name: item.name,
+      value: item.total,
+      itemStyle: {
+        color: config.colors.primary,
+        borderColor: isSelected ? config.colors.primary : config.colors.grayDark,
+        borderWidth: isSelected ? 3 : 1
+      }
+    };
+  });
+
+  return { series: [{ type: 'bar', data: seriesData }] };
+}, [filteredData, selectedItems]); // INCLUDES SELECTION STATE!
+```
+
+---
+
+## Quick Checklist
+
+**Before starting ANY chart work:**
+
+- [ ] Read `docs/guides/development/INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md`
+- [ ] Find a similar working chart in `InteractiveCharts.jsx`
+- [ ] Copy its exact structure
+- [ ] Replace only field names and metrics
+- [ ] Keep all styling, selection, animation logic
+- [ ] Add proper dependencies: `[filteredData, selectedXYZ]`
+- [ ] Test that filters work
+
+---
+
+## What NOT To Do
+
+**DON'T "make it simpler"** - The complexity is necessary for selection states, cross-filtering, consistent styling, animation, tooltips
+
+**DON'T "use a different component"** - All charts use `BaseChart` with `option` prop
+
+**DON'T "optimize the data structure"** - The structure is already optimized and tested
+
+**DON'T skip reading the guide** - This isn't about ECharts, it's about OUR patterns
+
+---
+
+## How To Find Similar Charts
+
+**In `InteractiveCharts.jsx`, search for:**
+- Bar charts: `reportTypesOption`, `functionPerformanceOption`
+- Pie charts: `statusDistributionOption`
+- Line charts: `timeTrendOption`
+- Sunburst: `rejectedSunburstOption`, `completedSunburstOption`
+- Gauge: `loanFundingDominanceOption`
+- Bubble: `branchPerformanceBubbleOption`
+- Heatmap: `territoryHeatmapOption`
+
+**All these charts follow the EXACT same pattern!**
+
+---
+
+## Guide Location
+
+`docs/guides/development/INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md`
+
+**Contains:**
+- Working chart implementation patterns
+- Data processing patterns (4 steps)
+- Click handler patterns
+- Selection state integration
+- What made previous charts succeed/fail
+- Exact useMemo dependency patterns
+
+---
+
+**Remember: The guide exists because we already solved these problems. Don't reinvent the wheel. Read it first!**

@@ -1,0 +1,77 @@
+/**
+ * @file Flex.module.css - Scoped styles for Flex component
+ * @purpose Provide flexbox utility classes with comprehensive options
+ */
+
+.flex {
+  display: flex;
+  gap: var(--flex-gap);
+  row-gap: var(--flex-row-gap);
+  column-gap: var(--flex-column-gap);
+}
+
+.inline {
+  display: inline-flex;
+}
+
+/* Direction */
+.directionRow { flex-direction: row; }
+.directionColumn { flex-direction: column; }
+.directionRowReverse { flex-direction: row-reverse; }
+.directionColumnReverse { flex-direction: column-reverse; }
+
+/* Wrap */
+.wrapNowrap { flex-wrap: nowrap; }
+.wrapWrap { flex-wrap: wrap; }
+.wrapWrapReverse { flex-wrap: wrap-reverse; }
+
+/* Justify Content */
+.justifyStart { justify-content: flex-start; }
+.justifyCenter { justify-content: center; }
+.justifyEnd { justify-content: flex-end; }
+.justifySpaceBetween { justify-content: space-between; }
+.justifySpaceAround { justify-content: space-around; }
+.justifySpaceEvenly { justify-content: space-evenly; }
+
+/* Align Items */
+.alignStart { align-items: flex-start; }
+.alignCenter { align-items: center; }
+.alignEnd { align-items: flex-end; }
+.alignStretch { align-items: stretch; }
+.alignBaseline { align-items: baseline; }
+
+/* Align Content */
+.alignContentStart { align-content: flex-start; }
+.alignContentCenter { align-content: center; }
+.alignContentEnd { align-content: flex-end; }
+.alignContentStretch { align-content: stretch; }
+.alignContentSpaceBetween { align-content: space-between; }
+.alignContentSpaceAround { align-content: space-around; }
+
+/* Flex item styling */
+.flex > * {
+  min-width: 0; /* Prevent flex blowout */
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  /* No specific dark mode styles needed for flex layout */
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  /* Responsive behavior can be handled by parent components */
+  /* or by using different flex props at different breakpoints */
+}
+
+/* Print Styles */
+@media print {
+  .flex {
+    display: block;
+  }
+  
+  .flex > * {
+    margin-bottom: 0.5rem;
+    break-inside: avoid;
+  }
+}

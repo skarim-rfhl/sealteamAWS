@@ -1,0 +1,13 @@
+{
+  "fieldName": "sk_position",
+  "displayName": "Position",
+  "description": "Staff position levels and roles",
+  "options": [
+    { "value": 126480000, "label": "Clerical" },
+    { "value": 126480002, "label": "Manager" },
+    { "value": 126480003, "label": "Supervisor" },
+    { "value": 126480004, "label": "Developer" },
+    { "value": 126480005, "label": "SUPER_DUPER_BESTEST_USER_EVA" }
+  ]
+}
+

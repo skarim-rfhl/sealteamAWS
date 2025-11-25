@@ -1,0 +1,92 @@
+---
+description: Start here - Quick routing only
+globs: **/*
+alwaysApply: true
+---
+
+# START HERE
+
+## 🎯 **USER COMMANDS - RECOGNIZE THESE!**
+
+### **If user says: "update handoff" or "prepare for next session"**
+→ Update `docs/NEXT-SESSION-HANDOFF.md` with:
+- What we accomplished this session
+- Current project status
+- What next AI should do (PRIMARY TASK)
+
+→ Then commit all changes with a detailed description:
+- Use `git add -A` to stage everything
+- Write a comprehensive commit message explaining what was accomplished
+- Include session highlights and next session priority
+
+### **If user @mentions these files at start:**
+- `@memory/project.yml` + `@docs/NEXT-SESSION-HANDOFF.md`
+- **ACTION:** Read both carefully, start the priority task from handoff doc
+
+---
+
+## 🚀 New Session?
+1. `memory/project.yml` - Project context (read this FIRST - 30 sec)
+2. `docs/NEXT-SESSION-HANDOFF.md` - Current state & priorities
+3. `.cursor/rules/CORE.mdc` - 9 essential rules
+4. `.cursor/rules/COMPREHENSIVE-GUIDES.mdc` - Guide to all 12 comprehensive references
+5. `.cursor/rules/DATAVERSE.mdc` - Dataverse integration rules (CRITICAL!)
+6. `.cursor/rules/DATAVERSE-BASICS.mdc` - **NEW!** Dataverse type safety and audit patterns
+7. `.cursor/rules/FIELD-ADDITION.mdc` - Field/table addition lifecycle (CRITICAL!)
+8. `.cursor/rules/UI-UX-RULES.mdc` - **NEW!** UI/UX patterns and component guidelines
+9. `.cursor/rules/MEMORY.mdc` - How to use memory system
+10. `.cursor/rules/DOCUMENTATION.mdc` - Documentation placement with self-healing
+11. `.cursor/rules/WORKFLOW.mdc` - Token optimization
+12. `.cursor/rules/REFACTOR-SAFETY.mdc` - CRITICAL: Refactoring protection
+13. `.cursor/rules/DEBUG-CONTROL.mdc` - Debug logging control system
+14. `.cursor/rules/REACT-BEST-PRACTICES.mdc` - React focus and event management
+15. `.cursor/rules/CHARTS.mdc` - Interactive charts development patterns
+16. `.cursor/rules/BAR-CHART.mdc` - Bar chart implementation guidelines
+
+## 📋 Quick Refs - **12 COMPREHENSIVE GUIDES** (MUST USE!)
+
+### Core References:
+- Components: `src/components/index.js`
+- Config: `configs/index.js`
+- UI/UX: `docs/UI-UX-DESIGN-SYSTEM.md`
+
+### 🔥 Comprehensive Technical Guides (Read BEFORE working):
+1. **Dataverse**: `docs/reference/DATAVERSE-COMPLETE-GUIDE.md`
+2. **Config-Driven**: `docs/reference/CONFIG-DRIVEN-COMPLETE-GUIDE.md`
+3. **Performance**: `docs/reference/PERFORMANCE-OPTIMIZATION-GUIDE.md`
+4. **State Management**: `docs/reference/STATE-MANAGEMENT-GUIDE.md`
+5. **Components**: `docs/reference/COMPONENT-SYSTEM-GUIDE.md`
+6. **Theme/Styling**: `docs/reference/THEME-SYSTEM-GUIDE.md`
+7. **Interactive Charts**: `docs/guides/development/INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md`
+8. **Form Fields**: `docs/reference/FORM-FIELD-CHECKLIST.md`
+9. **Form Styling**: `docs/reference/FORM-FIELD-STYLING-GUIDE.md`
+10. **React Best Practices**: `.cursor/rules/REACT-BEST-PRACTICES.mdc`
+11. **Generic Bar Chart**: `docs/reference/GENERIC-BARCHART-GUIDE.md` **NEW!**
+12. **Field Addition**: `docs/reference/FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md` **NEW!**
+
+### 📖 Quick Troubleshooting:
+- `docs/reference/TROUBLESHOOTING-QUICK.md` (Check FIRST for bugs!)
+
+### 👨‍💻 For Humans (YOU!):
+- `docs/DEVELOPER-COMMANDS.md` (Commands to control AI)
+- `docs/AI-PROMPTING-GUIDE.md` **NEW!** (How to write effective prompts)
+
+### 🐛 Debugging & Troubleshooting:
+- `.cursor/rules/DEBUG-CONTROL.mdc` **NEW!** (Debug logging control system)
+- `docs/reference/TROUBLESHOOTING-QUICK.md` (Check FIRST for bugs!)
+
+## 🎯 Working on Specific Feature?
+- **Dataverse**: READ `DATAVERSE-COMPLETE-GUIDE.md` FIRST!
+- **Config changes**: READ `CONFIG-DRIVEN-COMPLETE-GUIDE.md` FIRST!
+- **Performance**: READ `PERFORMANCE-OPTIMIZATION-GUIDE.md` FIRST!
+- **State/Context**: READ `STATE-MANAGEMENT-GUIDE.md` FIRST!
+- **UI/Components**: READ `COMPONENT-SYSTEM-GUIDE.md` FIRST!
+- **Colors/Theme**: READ `THEME-SYSTEM-GUIDE.md` FIRST!
+- **Charts/InteractiveCharts**: READ `INTERACTIVE-CHARTS-DEVELOPMENT-GUIDE.md` FIRST! (See `.cursor/rules/CHARTS.mdc`)
+- **Form Styling/Centering**: READ `FORM-FIELD-STYLING-GUIDE.md` FIRST!
+- **Adding Bar Charts**: READ `GENERIC-BARCHART-GUIDE.md` FIRST! (See `.cursor/rules/BAR-CHART.mdc`) **NEW!**
+- **Adding Fields/Tables**: READ `FIELD-TABLE-ADDITION-COMPLETE-GUIDE.md` FIRST! (See `.cursor/rules/FIELD-ADDITION.mdc`) **NEW!**
+
+**Rule:** ALWAYS read relevant guide BEFORE starting work!
+
+**That's it. No routing maze.**
